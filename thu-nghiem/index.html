@@ -18,7 +18,7 @@ window.VSTEP_CONFIG = {
   studentName: "",                // tên học viên (tuỳ chọn) — để "" thì web dùng chung cho mọi người
   examDate: "",                   // ngày thi chung, dạng "2026-12-12" — để "" thì học viên tự chọn
   sheetUrl: "https://script.google.com/macros/s/AKfycbxhfwW38SPBM_9dNByoZGWit1UgbYJ09HL-6flLWFGBdILOjrPivxFXYeByyDwF7iWSuQ/exec",                   // link Ứng dụng web Google Sheet (…/exec) của RIÊNG trang này để nhận kết quả — để "" thì kết quả chỉ lưu trên máy học viên
-  teacherName: "thầy Hoàng",      // tên người chữa bài, ví dụ "cô Lan" — để "" sẽ hiện là "giáo viên"
+  teacherName: "",                // tên người chữa bài, ví dụ "cô Lan" — để "" sẽ hiện là "giáo viên" (02/12: để trống theo yêu cầu, học viên không thấy tên thầy)
   teacherEmail: "",               // email nhận bài Viết/Nói của học viên (để "" nếu không dùng)
 
   // CÁC FILE CỦA TRANG — đặt chung một thư mục, giữ nguyên tên
@@ -1052,11 +1052,12 @@ h1,h2,h3,p{margin:0}
     var reload = (V.sheetOn() && V.learnerName()) ? h('button', { class: 'btn small', type: 'button', style: { marginTop: '10px' }, disabled: remoteState === 'loading', onclick: function () { loadRemote(); } }, remoteState === 'loading' ? 'Đang tải…' : 'Tải lại') : null;
 
     return [table,
-      // khung "Điểm và nhận xét của thầy" đã bỏ theo yêu cầu (02/12/2026)
-      h('div', { style: { marginTop: '22px' } }, h('h3', null, 'Bài làm gần đây'), recent),
+      h('div', { class: 'two', style: { marginTop: '22px' } },
+        h('div', null, h('h3', null, 'Bài làm gần đây'), recent),
+        h('div', null, h('h3', null, 'Điểm và nhận xét của ' + V.teacher()), fb, reload)),
       h('ul', { class: 'how' },
         h('li', null, 'Nghe và Đọc: máy chấm ngay khi bạn nộp bài' + (V.sheetOn() ? ', kết quả tự gửi cho ' + V.teacher() + '.' : '.')),
-        h('li', null, 'Nói và Viết: bấm Nộp bài' + (V.sheetOn() ? ', bài được gửi cho ' + V.teacher() + ' chấm.' : '.')),
+        h('li', null, 'Nói và Viết: bấm Nộp bài, ' + V.teacher() + ' chấm rồi điểm sẽ hiện ở cột "' + V.cap(V.teacher()) + ' chấm".'),
         h('li', null, 'Kết quả lưu theo họ tên trên máy này. Đổi máy hoặc xoá dữ liệu trình duyệt thì phần lưu trên máy sẽ mất, phần đã gửi vẫn còn ở bảng điểm.'))];
   }
 
