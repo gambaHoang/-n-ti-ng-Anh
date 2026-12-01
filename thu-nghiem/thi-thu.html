@@ -281,6 +281,21 @@ body.doing .nav{position:static}
 .chips button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .chips button .done{font-weight:400;font-size:.85rem;margin-left:6px;opacity:.8}
 .testpick{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:14px;font-weight:600}
+/* ôn thẻ ngắt quãng (bản thử nghiệm) */
+.srs{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue-600);border-radius:16px;padding:18px 20px;margin:14px 0 18px;max-width:760px}
+.srs-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.srs-h h2{font-size:1.15rem;margin:0}
+.srs p{margin:6px 0;max-width:70ch}
+.srs-st{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:8px 0 14px}
+.srs-st b{font-size:1.1rem}
+.pill.exp{background:#fff4d6;color:#7a5200}
+.words.one{grid-template-columns:minmax(0,420px)}
+.qword.vi{font-size:1.25rem;font-weight:600;margin:4px 0 8px}
+.qword.vi .pos{font-weight:400;font-size:.85rem;margin-left:8px;color:var(--muted)}
+.srs-ex{font-style:italic;color:var(--muted)}
+.srs-form{display:grid;gap:10px;margin-top:12px}
+.srs-in{font-size:1.15rem;padding:10px 12px;max-width:420px;width:100%}
+.srs-hint{min-height:1em}
 /* ===== TRANG ĐỌC ===== */
 .wrap.wide{max-width:1280px}
 .dobar .clock{margin-left:14px;font-weight:700;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);padding:3px 10px;border-radius:8px;white-space:nowrap}
@@ -340,6 +355,23 @@ body.doing .nav{position:static}
   .wbox{min-height:220px;padding:12px 12px}
   .wbox.long{min-height:340px}
 }
+/* bản thử nghiệm: soát lỗi, mã lỗi, bản sửa */
+.chkbox{background:var(--warn-soft);border:1px solid #ecd9a4;border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.chk-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chk-h h2{font-size:1.1rem;margin:0}
+.chk-clock{font-variant-numeric:tabular-nums;font-size:1.1rem}
+.chkbox > p{margin:6px 0 10px;max-width:72ch}
+.chklist{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;line-height:1.45}
+.chk input{margin-top:4px;width:18px;height:18px;flex:none}
+.chk .ex,.errs .ex{display:block;color:var(--muted);font-size:.92rem}
+.chk .hit{display:block;margin-top:2px;color:var(--warn);font-size:.92rem;font-weight:600}
+.ecode{display:inline-block;min-width:2.2em;text-align:center;padding:1px 6px;border-radius:6px;background:#1b2130;color:#fff;font:600 .8rem/1.5 ui-monospace,Menlo,Consolas,monospace;margin-right:4px}
+.codes{margin-top:6px}
+.errs{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.calib{margin:8px 0 0;font-size:.95rem}
+.calib.far{color:var(--warn);font-weight:600}
+.q.fixed .opt{align-items:center}
 /* ===== TRANG NÓI: lượt nói có ghi âm, sơ đồ chủ đề, bài nói mẫu, tự chấm ===== */
 .sq{padding:14px 0 6px;border-top:1px solid var(--line)}
 .item h3 + .sq{border-top:0;padding-top:2px}
@@ -644,6 +676,26 @@ mark.hl{background:#ffec99;color:inherit;padding:0 2px;border-radius:3px}
   }
   function lvPill(lv) { return EXP && lv ? h('span', { class: 'pill lv' + lv }, 'Bậc ' + lv) : null; }
   // thêm cột riêng của bản thử nghiệm vào dòng gửi Sheet
+  /* ---------- ôn thẻ từ ngắt quãng (bản thử nghiệm) ----------
+     Mỗi kỹ năng một bộ thẻ: store 'srs.<skill>' = { từ: {b: hộp 0–6, due: ngày đến hạn, n: số lần ôn, bad: số lần quên} }.
+     Nhớ đúng: lên một hộp, lần ôn sau cách 1, 3, 7, 14, 21 rồi 30 ngày. Quên: về hộp 0, ôn lại ngày mai.   */
+  var SRS_GAP = [1, 3, 7, 14, 21, 30];
+  var srs = {
+    GAP: SRS_GAP,
+    today: function () { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); },
+    get: function (skill) { var x = store.get('srs.' + skill, {}); return x && typeof x === 'object' ? x : {}; },
+    save: function (skill, data) { store.set('srs.' + skill, data); },
+    due: function (skill) { var d = this.get(skill), t = this.today(); return Object.keys(d).filter(function (w) { return d[w].due <= t; }); },
+    // nhớ đúng (ok = true), quên (ok = false) hoặc gần đúng (ok = null: giữ hộp, ôn lại ngày mai)
+    grade: function (skill, word, ok) {
+      var d = this.get(skill), c = d[word] || { b: 0, due: 0, n: 0, bad: 0 }, t = this.today();
+      c.n++;
+      if (ok === true) { c.due = t + SRS_GAP[Math.min(c.b, SRS_GAP.length - 1)]; c.b = Math.min(c.b + 1, SRS_GAP.length); }
+      else if (ok === false) { c.b = 0; c.bad++; c.due = t + 1; }
+      else c.due = t + 1;
+      d[word] = c; this.save(skill, d); return c;
+    }
+  };
   function expRow(row, rec, extra) {
     if (!EXP) return row;
     row['Phiên bản'] = 'Thử nghiệm';
@@ -935,7 +987,7 @@ mark.hl{background:#ffec99;color:inherit;padding:0 2px;border-radius:3px}
     if (!sheetOn()) { cb && cb(false); return; }
     var ordered = { 'Học viên': learnerName() || '(chưa nhập tên)' };
     Object.keys(row || {}).forEach(function (k) { ordered[k] = row[k]; });
-    var ma = uid() + '-' + Date.now().toString(36);
+    var ma = (row && row['Mã']) || (uid() + '-' + Date.now().toString(36));
     ordered['Mã'] = ma;
     postSheet({ skill: skill, cols: Object.keys(ordered), row: ordered, audio: audio || [] }, function (ok) {
       if (!ok) { cb && cb(false); return; }
@@ -982,7 +1034,7 @@ mark.hl{background:#ffec99;color:inherit;padding:0 2px;border-radius:3px}
     mount: mount, pageHead: pageHead, section: section, pager: pager, teacher: teacher, cap: cap,
     audioUrl: audioUrl, isSlow: isSlow, playClip: playClip, stopClip: stopClip, clipButton: clipButton, speedToggle: speedToggle, wordCard: wordCard,
     sheetOn: sheetOn, send: send, postSheet: postSheet, jsonp: jsonp, feedback: feedback,
-    exp: EXP, attemptNote: attemptNote, levelReport: levelReport, lvPill: lvPill, expRow: expRow
+    srs: srs, exp: EXP, attemptNote: attemptNote, levelReport: levelReport, lvPill: lvPill, expRow: expRow
   };
 })();
 </script>

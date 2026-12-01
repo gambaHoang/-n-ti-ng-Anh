@@ -278,6 +278,8 @@ h1,h2,h3,p{margin:0}
 .chk input:checked + span{color:var(--muted);text-decoration:line-through}
 .tips{margin:0;padding:6px 20px 6px 38px;background:#fff;border:1px solid var(--line);border-radius:14px}
 .tips li{padding:7px 0}
+.srsline{margin:10px 0 0;font-size:.92rem;color:var(--muted)}
+.srsline.due a{font-weight:600}
 </style>
 </head>
 <body>
@@ -448,6 +450,26 @@ h1,h2,h3,p{margin:0}
   }
   function lvPill(lv) { return EXP && lv ? h('span', { class: 'pill lv' + lv }, 'Bậc ' + lv) : null; }
   // thêm cột riêng của bản thử nghiệm vào dòng gửi Sheet
+  /* ---------- ôn thẻ từ ngắt quãng (bản thử nghiệm) ----------
+     Mỗi kỹ năng một bộ thẻ: store 'srs.<skill>' = { từ: {b: hộp 0–6, due: ngày đến hạn, n: số lần ôn, bad: số lần quên} }.
+     Nhớ đúng: lên một hộp, lần ôn sau cách 1, 3, 7, 14, 21 rồi 30 ngày. Quên: về hộp 0, ôn lại ngày mai.   */
+  var SRS_GAP = [1, 3, 7, 14, 21, 30];
+  var srs = {
+    GAP: SRS_GAP,
+    today: function () { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); },
+    get: function (skill) { var x = store.get('srs.' + skill, {}); return x && typeof x === 'object' ? x : {}; },
+    save: function (skill, data) { store.set('srs.' + skill, data); },
+    due: function (skill) { var d = this.get(skill), t = this.today(); return Object.keys(d).filter(function (w) { return d[w].due <= t; }); },
+    // nhớ đúng (ok = true), quên (ok = false) hoặc gần đúng (ok = null: giữ hộp, ôn lại ngày mai)
+    grade: function (skill, word, ok) {
+      var d = this.get(skill), c = d[word] || { b: 0, due: 0, n: 0, bad: 0 }, t = this.today();
+      c.n++;
+      if (ok === true) { c.due = t + SRS_GAP[Math.min(c.b, SRS_GAP.length - 1)]; c.b = Math.min(c.b + 1, SRS_GAP.length); }
+      else if (ok === false) { c.b = 0; c.bad++; c.due = t + 1; }
+      else c.due = t + 1;
+      d[word] = c; this.save(skill, d); return c;
+    }
+  };
   function expRow(row, rec, extra) {
     if (!EXP) return row;
     row['Phiên bản'] = 'Thử nghiệm';
@@ -739,7 +761,7 @@ h1,h2,h3,p{margin:0}
     if (!sheetOn()) { cb && cb(false); return; }
     var ordered = { 'Học viên': learnerName() || '(chưa nhập tên)' };
     Object.keys(row || {}).forEach(function (k) { ordered[k] = row[k]; });
-    var ma = uid() + '-' + Date.now().toString(36);
+    var ma = (row && row['Mã']) || (uid() + '-' + Date.now().toString(36));
     ordered['Mã'] = ma;
     postSheet({ skill: skill, cols: Object.keys(ordered), row: ordered, audio: audio || [] }, function (ok) {
       if (!ok) { cb && cb(false); return; }
@@ -786,7 +808,7 @@ h1,h2,h3,p{margin:0}
     mount: mount, pageHead: pageHead, section: section, pager: pager, teacher: teacher, cap: cap,
     audioUrl: audioUrl, isSlow: isSlow, playClip: playClip, stopClip: stopClip, clipButton: clipButton, speedToggle: speedToggle, wordCard: wordCard,
     sheetOn: sheetOn, send: send, postSheet: postSheet, jsonp: jsonp, feedback: feedback,
-    exp: EXP, attemptNote: attemptNote, levelReport: levelReport, lvPill: lvPill, expRow: expRow
+    srs: srs, exp: EXP, attemptNote: attemptNote, levelReport: levelReport, lvPill: lvPill, expRow: expRow
   };
 })();
 </script>
@@ -965,6 +987,12 @@ h1,h2,h3,p{margin:0}
     return h('div', { class: 'scale-foot' }, h('label', { for: 'exam-date' }, 'Ngày thi của bạn'), inp, out);
   }
 
+  // bản thử nghiệm: số thẻ từ đến hạn ôn hôm nay ở kỹ năng này
+  function srsLine(key) {
+    var due = V.srs.due(key).length, n = Object.keys(V.srs.get(key)).length;
+    if (!n) return h('p', { class: 'srsline' }, 'Ôn thẻ từ: chưa bắt đầu.');
+    return h('p', { class: 'srsline' + (due ? ' due' : '') }, due ? V.link(key + '#tu-vung', null, due + ' thẻ từ đến hạn ôn hôm nay') : 'Thẻ từ: hôm nay đã ôn xong (' + n + ' từ đang theo dõi).');
+  }
   /* ---------- 4 ô kỹ năng ---------- */
   function tiles() {
     return h('div', { class: 'tiles' }, SKILLS.map(function (s) {
@@ -976,7 +1004,8 @@ h1,h2,h3,p{margin:0}
         h('p', { class: 'fmt' }, s.fmt), st,
         h('div', { class: 'acts' },
           V.link(s.key + '#luyen-tap', { class: 'btn blue', 'aria-label': 'Luyện tập ' + s.t }, 'Luyện tập'),
-          V.link(s.key + '#tu-vung', { class: 'btn', 'aria-label': 'Từ vựng mới phần ' + s.t }, 'Từ vựng mới')));
+          V.link(s.key + '#tu-vung', { class: 'btn', 'aria-label': 'Từ vựng mới phần ' + s.t }, 'Từ vựng mới')),
+        V.exp && V.srs ? srsLine(s.key) : null);
     }));
   }
 
