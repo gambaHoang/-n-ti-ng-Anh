@@ -26,6 +26,7 @@ window.VSTEP_CONFIG = {
   files: { home: "index.html", nghe: "nghe.html", noi: "noi.html", doc: "doc.html", viet: "viet.html" },
   audioBase: "audio/"             // thư mục chứa file nghe và file phát âm, đặt cạnh các file .html
 };
+Object.assign(window.VSTEP_CONFIG, { exp: true });
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -415,9 +416,11 @@ h1,h2,h3,p{margin:0}
      1. Điểm thật là điểm lần làm đầu tiên của mỗi đề: làm lại thì đã quen đề nên điểm cao lên giả.
      2. Mỗi câu Nghe/Đọc gắn bậc 3, 4, 5 theo tỉ lệ của đặc tả đề (Nghe 14/12/9, Đọc 15/15/10);
         học viên B1 xem riêng tỉ lệ đúng câu bậc 3.                                              */
-  var EXP = !!C.exp;
+  // C.exp: các tính năng mới (bậc câu hỏi, ôn thẻ, vòng phản hồi Viết, Thi thử) – bật ở cả trang chính và bản thử nghiệm.
+  // C.trial: riêng bản thử nghiệm – điểm tính là lần làm đầu tiên, dải "Bản thử nghiệm", cột Phiên bản = Thử nghiệm.
+  var EXP = !!C.exp, TRIAL = !!C.trial;
   function attemptNote(rec, skill, fmt) {
-    if (!EXP || !rec) return null;
+    if (!TRIAL || !rec) return null;
     if (rec.attempt <= 1) return h('p', { class: 'attempt first' }, h('b', null, 'Lần làm đầu tiên. '), 'Điểm này được tính vào tiến độ trên trang chủ.');
     var f = results.first(skill, rec.title, function (x) { return x.ts !== rec.ts; });
     return h('p', { class: 'attempt' }, h('b', null, 'Lần làm thứ ' + rec.attempt + '. '),
@@ -471,7 +474,7 @@ h1,h2,h3,p{margin:0}
   };
   function expRow(row, rec, extra) {
     if (!EXP) return row;
-    row['Phiên bản'] = 'Thử nghiệm';
+    if (TRIAL) row['Phiên bản'] = 'Thử nghiệm';
     if (rec) row['Lần làm'] = String(rec.attempt || 1);
     for (var k in (extra || {})) row[k] = extra[k];
     return row;
@@ -593,7 +596,7 @@ h1,h2,h3,p{margin:0}
     var setNavH = function () { document.documentElement.style.setProperty('--navh', navEl.offsetHeight + 'px'); };
     setNavH(); window.addEventListener('resize', setNavH); window.addEventListener('load', setNavH);
     body.appendChild(root);
-    if (EXP) root.appendChild(h('div', { class: 'expbar' }, h('b', null, 'Bản thử nghiệm. '),
+    if (TRIAL) root.appendChild(h('div', { class: 'expbar' }, h('b', null, 'Bản thử nghiệm. '),
       'Điểm tính tiến độ là điểm lần làm đầu tiên của mỗi đề; câu Nghe và Đọc có gắn bậc 3, 4, 5. Kết quả ở bản này lưu riêng, không lẫn với trang chính.'));
     render(root);
     audioCheck(root);
@@ -807,7 +810,7 @@ h1,h2,h3,p{margin:0}
     mount: mount, pageHead: pageHead, section: section, pager: pager, teacher: teacher, cap: cap,
     audioUrl: audioUrl, isSlow: isSlow, playClip: playClip, stopClip: stopClip, clipButton: clipButton, speedToggle: speedToggle, wordCard: wordCard,
     sheetOn: sheetOn, send: send, postSheet: postSheet, jsonp: jsonp, feedback: feedback,
-    srs: srs, exp: EXP, attemptNote: attemptNote, levelReport: levelReport, lvPill: lvPill, expRow: expRow
+    srs: srs, exp: EXP, trial: TRIAL, attemptNote: attemptNote, levelReport: levelReport, lvPill: lvPill, expRow: expRow
   };
 })();
 </script>
@@ -918,7 +921,7 @@ h1,h2,h3,p{margin:0}
   // Nói/Viết lấy trung bình 3 bài giáo viên chấm gần nhất
   function skillScore(key) {
     // bản thử nghiệm: chỉ tính lần làm đầu tiên của mỗi bài (làm lại đã quen đề)
-    var scored = (V.exp ? V.results.firsts(key) : practice(key)).filter(function (r) { return typeof r.score10 === 'number'; });
+    var scored = (V.trial ? V.results.firsts(key) : practice(key)).filter(function (r) { return typeof r.score10 === 'number'; });
     var fulls = scored.filter(function (r) { return r.full; });       // có bài làm trọn đề thì chỉ tính bài trọn đề
     var local = (fulls.length ? fulls.slice(0, 3) : scored.slice(0, 5)).map(function (r) { return r.score10; });
     var tch = graded(key).slice(0, 3).map(function (it) { return num(it.diem); });
@@ -958,7 +961,7 @@ h1,h2,h3,p{margin:0}
         'Tính từ ' + have.map(function (x) { return x[0] + ' ' + V.fmtScore(x[1]); }).join(', ') + '. ',
         miss.length ? 'Chưa có điểm: ' + miss.join(', ') + '. ' : '',
         r < tg.min ? 'Cần thêm ' + V.fmtScore(tg.min - r) + ' điểm để chạm mốc ' + tg.t + '. ' : 'Bạn đang đạt mốc mục tiêu ' + tg.t + '. ',
-        V.exp ? 'Chỉ tính điểm lần làm đầu tiên của mỗi đề. ' : '',
+        V.trial ? 'Chỉ tính điểm lần làm đầu tiên của mỗi đề. ' : '',
         V.exp && tg.key === 'b1' ? 'Nên nhắm 4,5 ở mỗi kỹ năng để có khoảng an toàn. ' : '',
         'Đây là điểm ước lượng từ bài luyện, không phải điểm thi.']);
     }

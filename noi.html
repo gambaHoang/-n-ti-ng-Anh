@@ -26,6 +26,7 @@ window.VSTEP_CONFIG = {
   files: { home: "index.html", nghe: "nghe.html", noi: "noi.html", doc: "doc.html", viet: "viet.html" },
   audioBase: "audio/"             // thư mục chứa file nghe và file phát âm, đặt cạnh các file .html
 };
+Object.assign(window.VSTEP_CONFIG, { exp: true });
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -511,9 +512,11 @@ mark.hl{background:#ffec99;color:inherit;padding:0 2px;border-radius:3px}
      1. Điểm thật là điểm lần làm đầu tiên của mỗi đề: làm lại thì đã quen đề nên điểm cao lên giả.
      2. Mỗi câu Nghe/Đọc gắn bậc 3, 4, 5 theo tỉ lệ của đặc tả đề (Nghe 14/12/9, Đọc 15/15/10);
         học viên B1 xem riêng tỉ lệ đúng câu bậc 3.                                              */
-  var EXP = !!C.exp;
+  // C.exp: các tính năng mới (bậc câu hỏi, ôn thẻ, vòng phản hồi Viết, Thi thử) – bật ở cả trang chính và bản thử nghiệm.
+  // C.trial: riêng bản thử nghiệm – điểm tính là lần làm đầu tiên, dải "Bản thử nghiệm", cột Phiên bản = Thử nghiệm.
+  var EXP = !!C.exp, TRIAL = !!C.trial;
   function attemptNote(rec, skill, fmt) {
-    if (!EXP || !rec) return null;
+    if (!TRIAL || !rec) return null;
     if (rec.attempt <= 1) return h('p', { class: 'attempt first' }, h('b', null, 'Lần làm đầu tiên. '), 'Điểm này được tính vào tiến độ trên trang chủ.');
     var f = results.first(skill, rec.title, function (x) { return x.ts !== rec.ts; });
     return h('p', { class: 'attempt' }, h('b', null, 'Lần làm thứ ' + rec.attempt + '. '),
@@ -567,7 +570,7 @@ mark.hl{background:#ffec99;color:inherit;padding:0 2px;border-radius:3px}
   };
   function expRow(row, rec, extra) {
     if (!EXP) return row;
-    row['Phiên bản'] = 'Thử nghiệm';
+    if (TRIAL) row['Phiên bản'] = 'Thử nghiệm';
     if (rec) row['Lần làm'] = String(rec.attempt || 1);
     for (var k in (extra || {})) row[k] = extra[k];
     return row;
@@ -689,7 +692,7 @@ mark.hl{background:#ffec99;color:inherit;padding:0 2px;border-radius:3px}
     var setNavH = function () { document.documentElement.style.setProperty('--navh', navEl.offsetHeight + 'px'); };
     setNavH(); window.addEventListener('resize', setNavH); window.addEventListener('load', setNavH);
     body.appendChild(root);
-    if (EXP) root.appendChild(h('div', { class: 'expbar' }, h('b', null, 'Bản thử nghiệm. '),
+    if (TRIAL) root.appendChild(h('div', { class: 'expbar' }, h('b', null, 'Bản thử nghiệm. '),
       'Điểm tính tiến độ là điểm lần làm đầu tiên của mỗi đề; câu Nghe và Đọc có gắn bậc 3, 4, 5. Kết quả ở bản này lưu riêng, không lẫn với trang chính.'));
     render(root);
     audioCheck(root);
@@ -903,7 +906,7 @@ mark.hl{background:#ffec99;color:inherit;padding:0 2px;border-radius:3px}
     mount: mount, pageHead: pageHead, section: section, pager: pager, teacher: teacher, cap: cap,
     audioUrl: audioUrl, isSlow: isSlow, playClip: playClip, stopClip: stopClip, clipButton: clipButton, speedToggle: speedToggle, wordCard: wordCard,
     sheetOn: sheetOn, send: send, postSheet: postSheet, jsonp: jsonp, feedback: feedback,
-    srs: srs, exp: EXP, attemptNote: attemptNote, levelReport: levelReport, lvPill: lvPill, expRow: expRow
+    srs: srs, exp: EXP, trial: TRIAL, attemptNote: attemptNote, levelReport: levelReport, lvPill: lvPill, expRow: expRow
   };
 })();
 </script>
@@ -4274,7 +4277,7 @@ window.NOI_DATA = {
         st.total - st.fresh ? h('b', null, 'Hôm nay không còn thẻ nào đến hạn.' + (next !== null ? ' Lần ôn tới: ' + (next - t === 1 ? 'ngày mai' : 'sau ' + (next - t) + ' ngày') + '.' : '')) :
         h('b', null, 'Bạn chưa học thẻ nào ở phần này.');
       return h('section', { class: 'srs' },
-        h('div', { class: 'srs-h' }, h('h2', null, 'Ôn thẻ từ mỗi ngày'), h('span', { class: 'pill exp' }, 'Thử nghiệm')),
+        h('div', { class: 'srs-h' }, h('h2', null, 'Ôn thẻ từ mỗi ngày'), V.trial ? h('span', { class: 'pill exp' }, 'Thử nghiệm') : null),
         h('p', { class: 'muted' }, 'Mỗi từ được hỏi theo ba cách: nghe rồi chọn nghĩa, nhìn nghĩa rồi gõ từ, nghe rồi chép lại. Nhớ đúng thì lần ôn sau giãn ra 1, 3, 7, 14, 21 ngày; quên thì ôn lại từ ngày mai. Mỗi ngày 15–20 phút là đủ.'),
         h('p', null, line),
         h('ul', { class: 'srs-st' },
@@ -4410,9 +4413,9 @@ window.NOI_DATA = {
         var st = stats(), title = kind === 'due' ? 'Ôn thẻ đến hạn' : 'Học từ mới';
         if (!graded) { view(); return; }
         V.results.add({ skill: o.skill, kind: 'tu-vung', title: 'Ôn thẻ từ: ' + title.toLowerCase(), correct: right, total: graded, sent: false });
-        if (V.sheetOn()) V.send(o.skill, { 'Đề': 'Ôn thẻ từ', 'Phần': title, 'Kết quả': right + '/' + graded,
+        if (V.sheetOn()) V.send(o.skill, V.expRow({ 'Đề': 'Ôn thẻ từ', 'Phần': title, 'Kết quả': right + '/' + graded,
           'Chi tiết đáp án': missed.length ? 'Chưa nhớ: ' + missed.map(function (w) { return w.w; }).join(', ') : 'Nhớ hết',
-          'Tiến độ thẻ': st.known + ' đã thuộc, ' + st.learning + ' đang học, ' + st.fresh + ' chưa học / ' + st.total, 'Mục tiêu': V.target().t, 'Phiên bản': 'Thử nghiệm' }, function () { });
+          'Tiến độ thẻ': st.known + ' đã thuộc, ' + st.learning + ' đang học, ' + st.fresh + ' chưa học / ' + st.total, 'Mục tiêu': V.target().t }, null), function () { });
         panel.appendChild(h('div', { class: 'score' },
           h('div', { class: 'big' }, right + '/' + graded, h('span', null, ' thẻ nhớ đúng')),
           h('div', null, h('b', null, title), h('p', null, (missed.length ? 'Các từ chưa nhớ sẽ được hỏi lại từ ngày mai. ' : 'Bạn nhớ hết các thẻ trong lượt này. ') +
@@ -4493,7 +4496,7 @@ window.NOI_DATA = {
   function shown(score) { return V.fmtScore(V.round05(score)); }
   function lastResult(title) {
     var r = V.results.of('noi').filter(function (x) { return x.title === title && typeof x.score10 === 'number'; })[0];
-    if (r && V.exp) {
+    if (r && V.trial) {
       var f = V.results.first('noi', title, function (x) { return typeof x.score10 === 'number'; }), n = V.results.count('noi', title);
       return 'lần đầu tự chấm ' + shown(f.score10) + ' điểm (' + V.dateShort(f.ts) + ')' + (n > 1 ? '; đã làm ' + n + ' lần, gần nhất ' + shown(r.score10) : '');
     }
@@ -4713,7 +4716,7 @@ window.NOI_DATA = {
     panel.appendChild(h('p', { class: 'notice', style: { marginBottom: '16px' } }, tip));
     var cur = Math.min(V.store.get('noi.de', 0), D.tests.length - 1);
     panel.appendChild(h('div', { class: 'testpick' }, 'Chọn đề', h('div', { class: 'chips', role: 'group', 'aria-label': 'Chọn đề' }, D.tests.map(function (t, i) {
-      var w = V.exp ? V.results.first('noi', t.title + ', cả đề', function (x) { return typeof x.score10 === 'number'; }) : V.results.of('noi').filter(function (x) { return x.title === t.title + ', cả đề' && typeof x.score10 === 'number'; })[0];
+      var w = V.trial ? V.results.first('noi', t.title + ', cả đề', function (x) { return typeof x.score10 === 'number'; }) : V.results.of('noi').filter(function (x) { return x.title === t.title + ', cả đề' && typeof x.score10 === 'number'; })[0];
       return h('button', { type: 'button', 'aria-pressed': i === cur ? 'true' : 'false', onclick: function () { V.store.set('noi.de', i); listView(); } },
         t.title, w ? h('span', { class: 'done' }, shown(w.score10)) : null);
     }))));
@@ -4722,13 +4725,13 @@ window.NOI_DATA = {
       var title = t.title + ', ' + p.title, last = lastResult(title);
       return h('li', null,
         h('div', { class: 'pt' }, h('b', null, p.title), h('span', { class: 'pill blue' }, p.level)),
-        h('div', { class: 'pd' }, h('b', { style: { color: 'var(--ink)' } }, p.name + '. '), partDesc(t, p), last ? h('span', { class: 'last' }, (V.exp ? 'Điểm tính: ' : 'Lần gần nhất: ') + last) : null),
+        h('div', { class: 'pd' }, h('b', { style: { color: 'var(--ink)' } }, p.name + '. '), partDesc(t, p), last ? h('span', { class: 'last' }, (V.trial ? 'Điểm tính: ' : 'Lần gần nhất: ') + last) : null),
         h('button', { class: 'btn blue', type: 'button', onclick: function () { start(t, [p], title); } }, 'Luyện ' + p.title));
     });
     var whole = t.title + ', cả đề', lastW = lastResult(whole);
     rows.push(h('li', null,
       h('div', { class: 'pt' }, h('b', null, 'Cả đề'), h('span', { class: 'pill blue' }, 'B1–C1')),
-      h('div', { class: 'pd' }, 'Nói liền ba phần như thi thật, khoảng 12 phút. Xong thì nghe lại, so với bài mẫu và tự chấm theo 5 tiêu chí.', lastW ? h('span', { class: 'last' }, (V.exp ? 'Điểm tính: ' : 'Lần gần nhất: ') + lastW) : null),
+      h('div', { class: 'pd' }, 'Nói liền ba phần như thi thật, khoảng 12 phút. Xong thì nghe lại, so với bài mẫu và tự chấm theo 5 tiêu chí.', lastW ? h('span', { class: 'last' }, (V.trial ? 'Điểm tính: ' : 'Lần gần nhất: ') + lastW) : null),
       h('button', { class: 'btn primary', type: 'button', onclick: function () { start(t, PARTS, whole); } }, 'Luyện cả đề')));
     panel.appendChild(h('section', { class: 'test' }, h('h2', null, t.title), h('ul', { class: 'parts' }, rows)));
     panel.appendChild(h('div', { class: 'row', style: { margin: '-4px 0 18px' } },
