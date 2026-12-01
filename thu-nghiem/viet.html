@@ -1,0 +1,3393 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thử nghiệm – Luyện Viết – Luyện thi VSTEP B1–C1</title>
+<meta name="description" content="Luyện Viết VSTEP B1–C1: đề viết thư và bài luận có bấm giờ, đếm từ, bài viết mẫu để so sánh và từ vựng mới có phát âm giọng nam, giọng nữ.">
+<script>
+/* ================================================================
+   CÀI ĐẶT — chỉ cần sửa phần này (giữ nguyên dấu ngoặc kép "")
+   Phần này giống nhau ở cả 5 trang: sửa ở trang nào thì sửa luôn 4 trang còn lại.
+   ================================================================ */
+window.VSTEP_CONFIG = {
+  brand: "Luyện thi VSTEP",          // tên hiện ở góc trái thanh menu
+  levelName: "Bậc 3–5",           // các bậc khoá học luyện
+  level: "B1–C1",
+  defaultTarget: "b1",            // bậc mục tiêu khi học viên chưa tự chọn: "b1", "b2" hoặc "c1"
+  studentName: "",                // tên học viên (tuỳ chọn) — để "" thì web dùng chung cho mọi người
+  examDate: "",                   // ngày thi chung, dạng "2026-12-12" — để "" thì học viên tự chọn
+  sheetUrl: "https://script.google.com/macros/s/AKfycbxhfwW38SPBM_9dNByoZGWit1UgbYJ09HL-6flLWFGBdILOjrPivxFXYeByyDwF7iWSuQ/exec",                   // link Ứng dụng web Google Sheet (…/exec) của RIÊNG trang này để nhận kết quả — để "" thì kết quả chỉ lưu trên máy học viên
+  teacherName: "thầy Hoàng",      // tên người chữa bài, ví dụ "cô Lan" — để "" sẽ hiện là "giáo viên"
+  teacherEmail: "",               // email nhận bài Viết/Nói của học viên (để "" nếu không dùng)
+
+  // CÁC FILE CỦA TRANG — đặt chung một thư mục, giữ nguyên tên
+  linkMode: "file",
+  files: { home: "index.html", nghe: "nghe.html", noi: "noi.html", doc: "doc.html", viet: "viet.html" },
+  audioBase: "audio/"             // thư mục chứa file nghe và file phát âm, đặt cạnh các file .html
+};
+Object.assign(window.VSTEP_CONFIG, { exp: true, storeNs: "vstep2tn", audioBase: "../audio/" });
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== GIAO DIỆN DÙNG CHUNG (giống nhau ở mọi trang) ===== */
+:root{
+  --bg:#f4f5f9; --grid:#e6e9f0; --card:#fff; --ink:#1b2130; --muted:#5d6577; --line:#dfe3ea;
+  --blue-50:#e6f0ff; --blue-100:#d6e6ff; --blue-200:#b7cff5; --blue-400:#6f9fe6; --blue-600:#2563eb; --blue-700:#1d4ed8; --blue-900:#123a7a;
+  --red:#c62828; --ok:#15803d; --ok-soft:#e8f6ec; --bad:#b42318; --bad-soft:#fdecea; --warn:#8a4f06; --warn-soft:#fff5e0;
+  --font:"Be Vietnam Pro","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue-700)}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--blue-600);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+
+/* thanh menu */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1040px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.12rem;color:var(--ink);text-decoration:none;white-space:nowrap;padding:6px 0;background:none;border:0;cursor:pointer}
+.brand .lvl{color:var(--red);font-weight:400;margin-left:7px}
+.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-a{white-space:nowrap;padding:8px 14px;border-radius:999px;font-weight:600;font-size:.98rem;color:var(--ink);text-decoration:none;border:1px solid transparent;background:none;cursor:pointer;line-height:1.3}
+.nav-a:hover{background:var(--blue-50);border-color:var(--blue-200)}
+.nav-a.on{background:var(--ink);color:#fff}
+.nav-who{font-size:.9rem;color:var(--muted);white-space:nowrap;max-width:230px;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.nav-who b{color:var(--ink);font-weight:600}
+@media(max-width:700px){
+  .nav-in{padding:6px 14px}
+  .nav-links{order:3;width:100%;margin-left:-6px}
+  .nav-who{display:none}
+  .brand{padding:4px 0}
+  .nav-a{padding:7px 12px}
+}
+
+/* nút */
+.btn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;line-height:1.25;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:#aeb7c7}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:#000}
+.btn.blue{background:var(--blue-600);border-color:var(--blue-600);color:#fff}
+.btn.blue:hover{background:var(--blue-700);border-color:var(--blue-700)}
+.btn.small{min-height:36px;padding:6px 12px;font-size:.9rem;border-radius:9px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn svg{width:18px;height:18px;flex:0 0 auto}
+
+/* khối nội dung */
+.sec{padding:34px 0 0}
+.sec > h2{font-size:1.45rem;font-weight:800;letter-spacing:-.01em;line-height:1.25;margin-bottom:6px}
+.sec > .sub{color:var(--muted);margin-bottom:14px;max-width:68ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.notice{border-radius:12px;padding:10px 14px;background:var(--blue-50);color:var(--blue-900);font-size:.95rem}
+.notice.warn{background:var(--warn-soft);color:var(--warn)}
+.notice.ok{background:var(--ok-soft);color:#14532d}
+.notice.bad{background:var(--bad-soft);color:#7f1d1d}
+.pill{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;background:#eceef4;font-weight:600;font-size:.85rem;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.blue{background:var(--blue-50);color:var(--blue-900)}
+.field{border:1px solid #b9c1cf;border-radius:10px;padding:9px 12px;min-height:44px;background:#fff;min-width:0}
+.field:focus{outline:3px solid var(--blue-200);outline-offset:0;border-color:var(--blue-600)}
+
+/* bảng */
+.tblwrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:.98rem}
+.tbl th,.tbl td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{font-size:.88rem;color:var(--muted);font-weight:600;background:#fafbfd;white-space:nowrap}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.hl td{background:var(--blue-50)}
+.tbl td.nw{white-space:nowrap}
+/* màn hình hẹp: mỗi dòng của bảng thành một khối xếp dọc */
+@media(max-width:700px){
+  .tbl.stack thead{display:none}
+  .tbl.stack,.tbl.stack tbody{display:block}
+  .tbl.stack tr{display:block;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .tbl.stack tr:last-child{border-bottom:0}
+  .tbl.stack td{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:3px 0;border:0;text-align:right;white-space:normal}
+  .tbl.stack td::before{content:attr(data-label);color:var(--muted);font-size:.88rem;text-align:left;flex:0 0 auto}
+  .tbl.stack td:first-child{font-size:1.05rem;padding-bottom:5px}
+  .tbl.stack td:first-child::before,.tbl.stack td.long::before{content:none}
+  .tbl.stack td.long{display:block;text-align:left;padding-top:6px}
+}
+
+/* tiêu đề trang con + thẻ chuyển phần */
+.pagehead{padding:30px 0 6px}
+.pagehead h1{font-size:clamp(2rem,5vw,2.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.pagehead h1 .lvl{color:var(--red);font-weight:400;font-size:.62em;margin-left:12px;letter-spacing:0}
+.pagehead p{color:var(--muted);font-size:1.05rem;margin-top:8px;max-width:64ch}
+.tabs{display:flex;gap:6px;margin:18px 0 16px;border-bottom:1px solid var(--line)}
+.tab{padding:10px 18px;border:1px solid transparent;border-bottom:0;border-radius:12px 12px 0 0;font-weight:700;color:var(--muted);text-decoration:none;background:none;cursor:pointer;margin-bottom:-1px}
+.tab:hover{color:var(--ink)}
+.tab.on{background:#fff;border-color:var(--line);color:var(--ink)}
+.empty{background:#fff;border:1px dashed #b9c1cf;border-radius:14px;padding:28px 22px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:4px}
+
+/* ô nhập họ tên học viên */
+.learner{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.learner .lb-label{font-weight:700;width:100%}
+.learner .lb-row{display:flex;gap:8px;width:100%}
+.learner .lb-row .field{flex:1 1 auto}
+.learner .btn{white-space:nowrap}
+.learner .lb-name{display:flex;flex-direction:column;line-height:1.35}
+.learner .lb-name b{font-size:1.15rem}
+.learner p{width:100%}
+.ipa{color:var(--blue-900);font-family:"Segoe UI","Lucida Sans Unicode","Arial Unicode MS",sans-serif}
+
+/* nhóm nút chọn một trong vài mục */
+.pick{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:.95rem;font-weight:600}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{appearance:none;border:0;border-left:1.5px solid var(--ink);background:#fff;padding:6px 16px;font-weight:700;cursor:pointer;min-height:38px;min-width:54px}
+.seg button:first-child{border-left:0}
+.seg button:hover{background:var(--blue-50)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline-offset:-3px}
+
+/* thẻ từ vựng có nút nghe phát âm */
+.words{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.word{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.word .w{font-size:1.3rem;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.word .pos{font-size:.82rem;color:var(--muted);font-weight:400;margin-left:6px}
+.word .ipa{color:var(--blue-900);font-family:"Segoe UI","Lucida Sans Unicode","Arial Unicode MS",sans-serif;font-size:.98rem}
+.word .vi{font-weight:600;margin-top:4px}
+.word .ex{color:var(--muted);font-size:.92rem;line-height:1.5;margin-top:2px}
+.word .say{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.word .say .btn{white-space:nowrap;padding:6px 10px}
+.btn.playing{background:var(--blue-50);border-color:var(--blue-400)}
+
+/* chuyển trang trước / sau */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:36px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.pager a,.pager button{display:flex;flex-direction:column;gap:0;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:140px;cursor:pointer;text-align:left}
+.pager a:hover,.pager button:hover{border-color:var(--blue-400);background:var(--blue-50)}
+.pager .dir{font-size:.82rem;color:var(--muted)}
+.pager .nm{font-weight:700}
+.pager .next{text-align:right;margin-left:auto}
+
+.foot{margin-top:44px;padding:18px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:99;max-width:92vw;font-size:.95rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.nav,.pager,.btn{display:none!important}body{background:#fff}}
+.audiowarn{margin-top:16px;padding:14px 18px}
+.audiowarn ul{margin:6px 0 6px;padding-left:20px}
+.audiowarn li{margin-top:4px}
+/* ===== bản thử nghiệm: dải báo, lần làm, bậc câu hỏi ===== */
+.expbar{margin:14px 0 4px;padding:10px 14px;border:1px dashed var(--blue-400);border-radius:12px;background:var(--blue-50);color:var(--blue-900);font-size:.92rem;line-height:1.5}
+.attempt{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:.93rem;line-height:1.5}
+.attempt.first{background:var(--ok-soft);color:var(--ok)}
+.lvrep{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.lvrep .row{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.lvrep p{margin-top:8px;max-width:74ch;line-height:1.55}
+.lvrep .warnline{color:var(--bad);font-weight:600}
+.pill.lv3{background:#e8f6ec;color:#15603a}
+.pill.lv4{background:#fff1dc;color:#8a4f06}
+.pill.lv5{background:#f1e6fb;color:#5b2a86}
+.pill.lv3.no,.pill.lv4.no,.pill.lv5.no{box-shadow:inset 0 0 0 1.5px var(--bad)}
+.pill.lv3.ok,.pill.lv4.ok,.pill.lv5.ok{box-shadow:inset 0 0 0 1.5px var(--ok)}
+.q .qt .pill + .pill{margin-left:6px}
+.chips .first{font-size:.75rem;opacity:.8;margin-left:2px}
+/* ===== LUYỆN TẬP: danh sách bài, làm bài, chấm, chữa (dùng chung cho Nghe và Đọc) ===== */
+.test{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px 8px;margin-bottom:18px}
+.test h2{font-size:1.35rem;font-weight:800;margin-bottom:4px}
+.parts{list-style:none;margin:0;padding:0}
+.parts li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:10px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.parts li:first-child{border-top:0}
+.parts .pt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.parts .pt b{font-size:1.08rem}
+.parts .pd{color:var(--muted);font-size:.95rem}
+.parts .last{display:block;color:var(--blue-900);font-weight:600;margin-top:2px}
+.parts .btn{min-width:128px}
+@media(max-width:700px){.parts li{grid-template-columns:1fr}.parts .btn{width:100%}}
+
+.dobar{position:sticky;top:calc(var(--navh, 57px) + 8px);z-index:10;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;margin-bottom:16px}
+.dobar .count{margin-left:12px;font-size:.92rem;opacity:.85;font-variant-numeric:tabular-nums}
+.dobar .btn.primary{background:#fff;color:var(--ink);border-color:#fff}
+.dobar .btn.small{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.parthead{font-size:1.3rem;font-weight:800;margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+.item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px 18px;margin-bottom:14px}
+.item h3{font-size:1.02rem;font-weight:700;margin-bottom:10px}
+.player audio{width:100%;max-width:560px;display:block;height:44px}
+.player .notice{margin-top:8px}
+.q{border:0;margin:16px 0 0;padding:0;min-width:0}
+.q legend,.q .qt{font-weight:600;padding:0;margin-bottom:8px;line-height:1.45}
+.q .qn{color:var(--blue-900);font-weight:800}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer;line-height:1.4}
+label.opt:hover{border-color:var(--blue-400);background:var(--blue-50)}
+.opt input{width:19px;height:19px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--blue-600)}
+.opt:has(input:checked){border-color:var(--blue-600);background:var(--blue-50)}
+.opt .lt{font-weight:800;min-width:1.1em}
+.q.rev .opt{cursor:default}
+.q.rev .qt .pill{margin-left:8px;vertical-align:1px}
+.pill.no{background:var(--bad-soft);color:var(--bad)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt .tag{margin-left:auto;font-size:.82rem;font-weight:700;white-space:nowrap;padding-left:10px}
+.opt.right .tag{color:var(--ok)}
+.opt.wrong .tag{color:var(--bad)}
+.why{margin-top:8px;padding:10px 14px;border-left:3px solid var(--blue-400);background:#f7f9fd;border-radius:0 10px 10px 0;font-size:.95rem}
+.why .ev{font-style:italic;color:var(--blue-900);margin-bottom:4px}
+.script{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.script summary{cursor:pointer;font-weight:700;color:var(--blue-700)}
+.script p{margin-top:8px;max-width:72ch}
+
+.score{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:18px 22px}
+.score .big{font-size:2.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.score .big span{font-size:1rem;font-weight:600;letter-spacing:0;color:var(--muted)}
+.score > div:last-child{flex:1 1 300px}
+.score p{margin-top:2px;max-width:66ch}
+
+.vbar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.vbar .seg button{padding:6px 12px;font-size:.92rem}
+.quiz{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;max-width:640px}
+.quiz .qhead{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
+.quiz > p{margin-bottom:12px}
+.qopts{display:grid;gap:8px;margin-top:16px}
+.qopts .btn{justify-content:flex-start;text-align:left}
+.qopts .btn.right{border-color:var(--ok);background:var(--ok-soft);opacity:1}
+.qopts .btn.wrong{border-color:var(--bad);background:var(--bad-soft);opacity:1}
+.qfb{margin-top:14px}
+.qfb p{margin-bottom:10px}
+.qfb .qw{font-weight:800}
+.qword{font-size:1.9rem;font-weight:800;letter-spacing:-.01em;margin:2px 0 12px}
+/* đang làm bài: thanh menu không dính nữa để dành chỗ cho bài */
+body.doing{--navh:0px}
+body.doing .nav{position:static}
+@media(max-width:700px){
+  .dobar{padding:8px 12px;flex-wrap:nowrap}
+  .dobar b,.dobar .count .long{display:none}
+  .dobar .count{margin-left:0}
+  .dobar .btn{min-height:38px;padding:6px 12px}
+}
+@media(max-width:700px){
+  .dobar > div{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap}
+  .dobar .clock{margin-left:0}
+}
+@media(max-width:700px){
+  .dobar{gap:6px}
+  .dobar .row{gap:6px;flex-wrap:nowrap}
+  .dobar .btn{padding:6px 10px}
+}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{appearance:none;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;min-height:38px}
+.chips button:hover{background:var(--blue-50)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chips button .done{font-weight:400;font-size:.85rem;margin-left:6px;opacity:.8}
+.testpick{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:14px;font-weight:600}
+/* ===== TRANG NÓI: lượt nói có ghi âm, sơ đồ chủ đề, bài nói mẫu, tự chấm ===== */
+.sq{padding:14px 0 6px;border-top:1px solid var(--line)}
+.item h3 + .sq{border-top:0;padding-top:2px}
+.sq .qt{font-weight:600;line-height:1.45;margin-bottom:10px}
+.sq .qn{color:var(--blue-900);font-weight:800}
+.qx.veil{filter:blur(7px);cursor:pointer;user-select:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.speak{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;min-height:44px;flex:1 1 280px;min-width:0}
+.item > .speak{margin-top:12px}
+.speak audio,.mine audio{height:40px;flex:1 1 220px;min-width:0;max-width:420px}
+.speak .clock,.prep .clock{font-variant-numeric:tabular-nums;font-weight:800}
+.speak .lim{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.btn.rec{border-color:var(--bad);color:var(--bad)}
+.btn.rec:hover{background:var(--bad-soft);border-color:var(--bad)}
+.btn.stop{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.stop:hover{border-color:var(--bad)}
+.speak .dot,.btn .dot{width:11px;height:11px;border-radius:50%;background:var(--bad);display:inline-block;flex:0 0 auto}
+.btn .sqr{width:11px;height:11px;border-radius:2px;background:#fff;display:inline-block;flex:0 0 auto}
+.speak.live > .dot{animation:noi-pulse 1.1s ease-in-out infinite}
+@keyframes noi-pulse{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.speak.live > .dot{animation:none}}
+.recbar{flex:1 1 120px;height:8px;border-radius:99px;background:#eceef4;overflow:hidden;min-width:80px;max-width:320px}
+.recbar i{display:block;height:100%;width:0;background:var(--bad)}
+.prep{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600}
+.btn.small svg{width:16px;height:16px}
+
+.sit{font-size:1.05rem;max-width:70ch}
+.opts3{margin:10px 0 14px;padding:0;list-style:none;display:grid;gap:6px;counter-reset:o;max-width:560px}
+.opts3 li{counter-increment:o;border:1.5px solid var(--ink);border-radius:10px;padding:8px 14px;background:#fff;font-weight:600;display:flex;gap:10px}
+.opts3 li::before{content:counter(o) ".";font-weight:800;color:var(--blue-900)}
+
+.mind{margin:6px 0 16px}
+.mm-topic{border:2px solid var(--ink);border-radius:14px;padding:12px 18px;font-weight:800;font-size:1.1rem;line-height:1.35;text-align:center;max-width:520px;margin:0 auto;background:var(--blue-50)}
+.mm-ideas{list-style:none;margin:0;padding:26px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+.mm-ideas::before{content:"";position:absolute;left:calc(12.5% - 3px);right:calc(12.5% - 5px);top:10.5px;border-top:2px solid var(--ink)}
+.mm-ideas::after{content:"";position:absolute;left:50%;top:0;height:10.5px;border-left:2px solid var(--ink)}
+.mm-ideas li{position:relative;border:1.5px solid var(--ink);border-radius:12px;padding:10px 10px;text-align:center;background:#fff;font-weight:600;line-height:1.35;display:flex;align-items:center;justify-content:center}
+.mm-ideas li::before{content:"";position:absolute;left:50%;top:-15.5px;height:15.5px;border-left:2px solid var(--ink)}
+.mm-ideas li.own{border-style:dashed;color:var(--muted);font-weight:400;font-style:italic}
+@media(max-width:700px){
+  .mm-ideas{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:12px}
+  .mm-ideas::before,.mm-ideas::after,.mm-ideas li::before{display:none}
+}
+
+.hint{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.hint summary{cursor:pointer;font-weight:700;color:var(--blue-700)}
+.hint ul{margin:8px 0 0;padding-left:20px;max-width:72ch}
+.hint .frame{margin-top:8px;padding:8px 12px;border-radius:10px;background:#f7f9fd;color:var(--blue-900);font-style:italic}
+
+.mine{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
+.mine .lab{font-weight:700;white-space:nowrap}
+.model{margin-top:12px;border:1px solid var(--line);border-left:3px solid var(--blue-400);border-radius:0 12px 12px 0;padding:12px 16px 14px;background:#f7f9fd}
+.model .mh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.model .mh b{margin-right:auto}
+.model .seg button{padding:5px 12px;font-size:.9rem;min-height:36px}
+.model .mtext p{margin-top:8px;max-width:72ch}
+mark.hl{background:#ffec99;color:inherit;padding:0 2px;border-radius:3px}
+.phr{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.phr li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:.9rem;line-height:1.45}
+.rq{font-weight:600;line-height:1.45}
+
+.assess{background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:18px 20px 20px;margin-top:26px}
+.assess h2{font-size:1.3rem;font-weight:800;margin-bottom:4px}
+.assess .q legend{font-weight:800}
+.assess .opt .lv{font-weight:800;min-width:4.3em;color:var(--blue-900)}
+.assess .send{display:flex;gap:10px;align-items:flex-start;margin-top:16px;line-height:1.45}
+.assess .send input{width:19px;height:19px;margin-top:2px;flex:0 0 auto;accent-color:var(--blue-600)}
+.fb{list-style:none;margin:0;padding:0}
+.fb li{padding:10px 0;border-top:1px solid var(--line)}
+.fb li:first-child{border-top:0}
+.fb .when{color:var(--muted);font-size:.9rem;margin-right:8px}
+.steps{margin:0 0 16px;padding-left:22px;max-width:74ch}
+.steps li{margin-top:2px}
+@media(max-width:700px){
+  .dobar .btn .long{display:none}
+  .speak{flex-basis:100%}
+  .assess{padding:14px 14px 16px}
+  .assess .opt{flex-wrap:wrap}
+  .assess .opt .lv{min-width:0}
+}
+/* ===== TRANG VIẾT: đề bài, ô viết có đếm từ, bài viết của học viên, máy soát nhanh ===== */
+.dobar .clock{margin-left:12px;font-variant-numeric:tabular-nums;font-weight:800}
+.dobar .clock.late{color:#ffb4a8}
+.prompt p{max-width:72ch;margin-top:8px}
+.prompt p:first-child{margin-top:0}
+.prompt .ask{font-weight:700}
+.prompt ul{margin:6px 0 0;padding-left:22px;max-width:70ch}
+.prompt .req{color:var(--muted);font-size:.93rem}
+.msg{margin:10px 0 2px;padding:10px 16px;border-left:3px solid var(--ink);background:#f7f9fd;border-radius:0 10px 10px 0;font-style:italic;max-width:68ch}
+.wbox{display:block;width:100%;min-height:260px;margin-top:14px;padding:14px 16px;border:1.5px solid var(--ink);border-radius:12px;font:inherit;font-size:1.02rem;line-height:1.7;resize:vertical;background:#fff;color:var(--ink)}
+.wbox.long{min-height:440px}
+.wbox:focus{outline:3px solid var(--blue-200);outline-offset:1px;border-color:var(--blue-600)}
+.wcount{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px;font-weight:700;font-variant-numeric:tabular-nums}
+.wcount .need{color:var(--muted);font-weight:400}
+.mytext{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fff;margin-top:8px;max-width:76ch;line-height:1.7}
+.mytext.none{color:var(--muted)}
+.lab2{font-weight:800;margin-top:16px;display:block}
+.qc{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;max-width:76ch}
+.qc li{display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+.qc li::before{flex:0 0 22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;color:#fff;margin-top:1px}
+.qc li.ok::before{content:"✓";background:var(--ok)}
+.qc li.no::before{content:"!";background:var(--bad)}
+.qc li.tip::before{content:"i";background:var(--blue-600)}
+.model .mtext p{white-space:pre-line}
+.assess h3{font-size:1.08rem;font-weight:800;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.assess h3:first-of-type{border-top:0;padding-top:0}
+@media(max-width:700px){
+  .wbox{min-height:220px;padding:12px 12px}
+  .wbox.long{min-height:340px}
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:20px">Trang này cần bật JavaScript để hoạt động.</p></noscript>
+<script>window.VSTEP_PAGE = "viet";</script>
+<script>
+/* ===== LÕI DÙNG CHUNG (giống nhau ở mọi trang, không cần sửa) ===== */
+(function () {
+  'use strict';
+  var C = window.VSTEP_CONFIG || {};
+  var PAGE = window.VSTEP_PAGE || 'home';
+  var PAGES = [
+    { key: 'home', t: 'Trang chủ', en: 'Home' },
+    { key: 'nghe', t: 'Nghe', en: 'Listening' },
+    { key: 'noi', t: 'Nói', en: 'Speaking' },
+    { key: 'doc', t: 'Đọc', en: 'Reading' },
+    { key: 'viet', t: 'Viết', en: 'Writing' }
+  ];
+  var ICON = {
+    nghe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6"/></svg>',
+    noi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13C17 4.5 14 5 12 6.500z"/><path d="M12 6.500v13"/></svg>',
+    viet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.500L16.5 4.200l3.3 3.300L8.5 18.800z"/><path d="M14 6.700l3.3 3.3"/></svg>',
+    loa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500l5 4v-13l-5 4z"/><path d="M16 9a4.2 4.2 0 0 1 0 6"/><path d="M18.5 6.500a8 8 0 0 1 0 11"/></svg>'
+  };
+
+  /* ---------- DOM ---------- */
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) {
+      for (var k in attrs) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) continue;
+        if (k === 'class') el.className = v;
+        else if (k === 'html') el.innerHTML = v;
+        else if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2), v);
+        else if (k === 'style' && typeof v === 'object') { for (var s in v) el.style[s] = v[s]; }
+        else el.setAttribute(k, v === true ? '' : v);
+      }
+    }
+    for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
+    return el;
+  }
+  function add(el, kid) {
+    if (kid === null || kid === undefined || kid === false) return;
+    if (Array.isArray(kid)) { kid.forEach(function (k) { add(el, k); }); return; }
+    if (typeof kid === 'string' || typeof kid === 'number') el.appendChild(document.createTextNode(String(kid)));
+    else el.appendChild(kid);
+  }
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); return el; }
+  var toastEl = null;
+  function toast(msg) {
+    if (toastEl) toastEl.remove();
+    toastEl = h('div', { class: 'toast', role: 'status' }, msg);
+    document.body.appendChild(toastEl);
+    var el = toastEl; setTimeout(function () { el.remove(); }, 4200);
+  }
+
+  /* ---------- lưu trên máy (an toàn khi trình duyệt chặn) ---------- */
+  var mem = {};
+  var GLOBAL_KEYS = { learner: 1, slow: 1, uid: 1 };
+  function slug(t) {
+    return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  var store = {
+    who: '',
+    // mỗi học viên (theo tên) có kho kết quả riêng trên cùng một máy; cả 5 trang dùng chung kho này
+    full: function (k, who) { var w = GLOBAL_KEYS[k] ? '' : (who === undefined ? this.who : who); return (C.storeNs || 'vstep2') + '.' + (w ? 'u_' + w + '.' : '') + k; },
+    raw: function (fk, d) {
+      try { var v = localStorage.getItem(fk); if (v !== null) return JSON.parse(v); } catch (e) { }
+      return (fk in mem) ? mem[fk] : d;
+    },
+    get: function (k, d) { return this.raw(this.full(k), d); },
+    set: function (k, v) { var fk = this.full(k); mem[fk] = v; try { localStorage.setItem(fk, JSON.stringify(v)); } catch (e) { } }
+  };
+  store.who = slug(store.get('learner', '') || C.studentName || '');
+  function learnerName() { return String(store.get('learner', '') || C.studentName || '').trim(); }
+  function setLearner(n) {
+    n = String(n || '').trim().replace(/\s+/g, ' ');
+    var anon = store.raw(store.full('results', ''), []), anonTarget = store.raw(store.full('target', ''), '');
+    store.set('learner', n); store.who = slug(n);
+    if (n && anonTarget && !store.get('target', '')) store.set('target', anonTarget);
+    // bài làm trước khi nhập tên được chuyển sang tên vừa nhập
+    if (n && anon.length && !store.get('results', []).length) {
+      store.set('results', anon);
+      try { localStorage.removeItem(store.full('results', '')); } catch (e) { }
+      delete mem[store.full('results', '')];
+    }
+    return n;
+  }
+  function uid() { var u = store.get('uid', ''); if (!u) { u = Math.random().toString(36).slice(2, 8); store.set('uid', u); } return u; }
+
+  /* ---------- kết quả làm bài ----------
+     Mỗi bài làm xong, trang kỹ năng gọi V.results.add({...}) với:
+       skill: 'nghe' | 'noi' | 'doc' | 'viet'
+       kind:  'luyen-tap' | 'tu-vung'
+       title: tên bài, ví dụ "Bài 1 – Phần 1"
+       correct, total: số câu đúng / tổng số câu (nếu có)
+       score10: điểm quy về thang 10 (nếu chấm được)                       */
+  var results = {
+    all: function () { return store.get('results', []); },
+    of: function (skill) { return this.all().filter(function (r) { return r.skill === skill; }); },
+    // sửa một kết quả đã lưu (tìm theo ts), ví dụ đánh dấu đã gửi: V.results.mark(rec.ts, {sent: true})
+    mark: function (ts, patch) {
+      var a = this.all();
+      a.forEach(function (r) { if (r.ts === ts) for (var k in patch) r[k] = patch[k]; });
+      store.set('results', a);
+    },
+    add: function (r) {
+      var rec = { ts: Date.now() }; for (var k in r) rec[k] = r[k];
+      var a = this.all();
+      // lần làm thứ mấy của cùng một bài (cùng kỹ năng, cùng tên bài)
+      rec.attempt = 1 + a.filter(function (x) { return x.skill === rec.skill && x.kind === rec.kind && x.title === rec.title; }).length;
+      a.unshift(rec); if (a.length > 300) a.length = 300;
+      store.set('results', a); return rec;
+    },
+    // lần làm đầu tiên của một bài (bản ghi cũ nhất cùng tên); điều kiện thêm tuỳ chọn
+    first: function (skill, title, ok) {
+      var a = this.of(skill).filter(function (x) { return x.title === title && x.kind !== 'tu-vung' && (!ok || ok(x)); });
+      return a.length ? a[a.length - 1] : null;
+    },
+    count: function (skill, title) { return this.of(skill).filter(function (x) { return x.title === title && x.kind !== 'tu-vung'; }).length; },
+    // chỉ giữ lần làm đầu tiên của mỗi bài (mới nhất trước)
+    firsts: function (skill) {
+      var seen = {}, out = [];
+      this.of(skill).slice().reverse().forEach(function (x) { if (x.kind !== 'tu-vung' && !seen[x.title]) { seen[x.title] = 1; out.push(x); } });
+      return out.reverse();
+    }
+  };
+
+  /* ---------- BẢN THỬ NGHIỆM (C.exp) ----------
+     1. Điểm thật là điểm lần làm đầu tiên của mỗi đề: làm lại thì đã quen đề nên điểm cao lên giả.
+     2. Mỗi câu Nghe/Đọc gắn bậc 3, 4, 5 theo tỉ lệ của đặc tả đề (Nghe 14/12/9, Đọc 15/15/10);
+        học viên B1 xem riêng tỉ lệ đúng câu bậc 3.                                              */
+  var EXP = !!C.exp;
+  function attemptNote(rec, skill, fmt) {
+    if (!EXP || !rec) return null;
+    if (rec.attempt <= 1) return h('p', { class: 'attempt first' }, h('b', null, 'Lần làm đầu tiên. '), 'Điểm này được tính vào tiến độ trên trang chủ.');
+    var f = results.first(skill, rec.title, function (x) { return x.ts !== rec.ts; });
+    return h('p', { class: 'attempt' }, h('b', null, 'Lần làm thứ ' + rec.attempt + '. '),
+      'Bạn đã quen đề này nên điểm lần này chỉ để luyện, không tính vào tiến độ.' + (f ? ' Điểm được tính là lần đầu: ' + fmt(f) + ' (' + dateShort(f.ts) + ').' : ''));
+  }
+  // tóm tắt theo bậc câu hỏi: qs = [{lv, n}], answers = {n: lựa chọn}
+  var LV_GOAL = { b1: [3, 0.8], b2: [4, 0.6], c1: [5, 0.6] };
+  function levelReport(qs, answers) {
+    var by = { 3: [0, 0], 4: [0, 0], 5: [0, 0] }, blank = 0;
+    qs.forEach(function (q) { var b = by[q.lv]; if (!b) return; b[1]++; if (answers[q.n] === q.a) b[0]++; if (answers[q.n] === undefined) blank++; });
+    var lvs = [3, 4, 5].filter(function (l) { return by[l][1]; });
+    var text = lvs.map(function (l) { return 'Bậc ' + l + ': ' + by[l][0] + '/' + by[l][1]; }).join('; ');
+    var tg = target(), g = LV_GOAL[tg.key], gb = by[g[0]], tip;
+    if (gb && gb[1]) {
+      var need = Math.ceil(gb[1] * g[1] - 1e-9), okGoal = gb[0] >= need;
+      tip = (tg.key === 'b1' ? 'Với mục tiêu B1, phần quyết định là câu bậc 3: đúng chắc các câu này và không bỏ trống câu nào là đủ qua mốc 4,0. ' :
+        tg.key === 'b2' ? 'Với mục tiêu B2, câu bậc 3 phải gần như đúng hết và câu bậc 4 cần đúng phần lớn. ' :
+        'Với mục tiêu C1, điểm khác biệt nằm ở câu bậc 5. ') +
+        'Đích gợi ý: đúng từ ' + need + '/' + gb[1] + ' câu bậc ' + g[0] + '. ' + (okGoal ? 'Lần này bạn đã đạt.' : 'Lần này bạn đúng ' + gb[0] + '/' + gb[1] + '.');
+    } else tip = 'Phần này không có câu bậc ' + g[0] + ', là bậc quyết định với mục tiêu ' + tg.t + '.';
+    var el = h('div', { class: 'types lvrep' }, h('b', null, 'Theo bậc câu hỏi'),
+      h('div', { class: 'row' }, lvs.map(function (l) {
+        var x = by[l]; return h('span', { class: 'pill lv' + l + (x[0] === x[1] ? ' ok' : x[0] * 2 < x[1] ? ' no' : '') }, 'Bậc ' + l + ': ' + x[0] + '/' + x[1]);
+      })),
+      h('p', { class: 'small' }, tip),
+      blank ? h('p', { class: 'small warnline' }, 'Bạn bỏ trống ' + blank + ' câu. Câu bỏ trống chắc chắn mất điểm; chọn đại một đáp án vẫn còn 1/4 cơ hội đúng.') : null,
+      h('p', { class: 'small muted' }, 'Bậc của từng câu là ước tính theo tỉ lệ trong đặc tả đề thi (Nghe 14/12/9 câu, Đọc 15/15/10 câu cho bậc 3/4/5).'));
+    return { el: el, text: text, blank: blank };
+  }
+  function lvPill(lv) { return EXP && lv ? h('span', { class: 'pill lv' + lv }, 'Bậc ' + lv) : null; }
+  // thêm cột riêng của bản thử nghiệm vào dòng gửi Sheet
+  function expRow(row, rec, extra) {
+    if (!EXP) return row;
+    row['Phiên bản'] = 'Thử nghiệm';
+    if (rec) row['Lần làm'] = String(rec.attempt || 1);
+    for (var k in (extra || {})) row[k] = extra[k];
+    return row;
+  }
+  function round05(x) { return Math.round(x * 2) / 2; }
+  function fmtScore(x) { return (Math.round(x * 10) / 10).toFixed(1); }
+  // quy điểm trung bình (đã làm tròn 0,5) ra bậc VSTEP.3-5
+  function bandOf(score) {
+    var s = round05(score);
+    if (s >= 8.5) return { key: 'c1', t: 'C1', name: 'Bậc 5' };
+    if (s >= 6) return { key: 'b2', t: 'B2', name: 'Bậc 4' };
+    if (s >= 4) return { key: 'b1', t: 'B1', name: 'Bậc 3' };
+    return { key: 'none', t: 'Chưa đạt B1', name: '' };
+  }
+  // bậc mục tiêu học viên tự chọn (lưu theo tên học viên)
+  var TARGETS = [
+    { key: 'b1', t: 'B1', name: 'Bậc 3', min: 4, range: '4.0 – 5.5' },
+    { key: 'b2', t: 'B2', name: 'Bậc 4', min: 6, range: '6.0 – 8.0' },
+    { key: 'c1', t: 'C1', name: 'Bậc 5', min: 8.5, range: '8.5 – 10' }
+  ];
+  function target() {
+    var k = store.get('target', '') || String(C.defaultTarget || 'b1').toLowerCase(), out = TARGETS[0];
+    TARGETS.forEach(function (t) { if (t.key === k) out = t; });
+    return out;
+  }
+  function setTarget(k) { store.set('target', k); }
+  function dateShort(ts) { var d = new Date(ts); return d.getDate() + '/' + (d.getMonth() + 1); }
+
+  /* ---------- liên kết giữa các trang ---------- */
+  function onSites() {
+    try { return /(^|\.)googleusercontent\.com$/i.test(location.hostname) || /sites\.google\.com/i.test(document.referrer || ''); } catch (e) { return false; }
+  }
+  function linkMode() { var m = C.linkMode || 'auto'; return m === 'auto' ? (onSites() ? 'site' : 'file') : m; }
+  function linkFor(key, hash) {
+    var u = '';
+    if (linkMode() === 'site') {
+      u = String((C.links || {})[key] || '').trim();
+      if (u && !/^https?:\/\//i.test(u)) { var base = String(C.siteUrl || '').trim().replace(/\/+$/, ''); u = base ? base + '/' + u.replace(/^\/+/, '') : ''; }
+      return u;                       // Google Sites không chuyển được phần #... vào trang nhúng
+    }
+    u = String((C.files || {})[key] || '').trim();
+    return u ? u + (hash ? '#' + hash : '') : '';
+  }
+  // Trong Google Sites: thử chuyển trang ngay trong tab; nếu bị chặn thì sau 0,45 giây mở tab mới.
+  function go(url) {
+    var left = false, mark = function () { left = true; };
+    window.addEventListener('beforeunload', mark); window.addEventListener('pagehide', mark);
+    var framed = true;
+    try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    try { if (framed) window.top.location.href = url; else { window.location.href = url; return; } } catch (e) { }
+    setTimeout(function () {
+      if (left) return;
+      var w = null;
+      try { w = window.open(url, '_blank'); if (w) w.opener = null; } catch (e2) { }
+      if (!w) toast('Trình duyệt chặn mở trang. Hãy chọn trang ở menu phía trên của site.');
+    }, 450);
+  }
+  // tạo một liên kết tới trang khác: V.link('nghe', {class:'btn'}, 'Luyện tập') hoặc V.link('nghe#tu-vung', ...)
+  function link(target, attrs) {
+    var parts = String(target).split('#'), key = parts[0], hash = parts[1] || '';
+    var url = linkFor(key, hash), kids = Array.prototype.slice.call(arguments, 2), a;
+    attrs = attrs || {};
+    if (!url) {
+      attrs.type = 'button';
+      a = h('button', attrs, kids);
+      a.addEventListener('click', function () { toast('Trang này chưa được gắn link. Hãy chọn trang ở menu phía trên của site.'); });
+      return a;
+    }
+    attrs.href = url;
+    if (linkMode() === 'site') { attrs.target = '_top'; attrs.rel = 'noopener'; }
+    a = h('a', attrs, kids);
+    if (linkMode() === 'site') a.addEventListener('click', function (e) { e.preventDefault(); go(url); });
+    return a;
+  }
+  function pageInfo(key) { for (var i = 0; i < PAGES.length; i++) if (PAGES[i].key === key) return PAGES[i]; return PAGES[0]; }
+
+  /* ---------- khung trang: menu, tiêu đề, chuyển trang, chân trang ---------- */
+  var whoEl = null;
+  function drawWho() {
+    if (!whoEl) return;
+    clear(whoEl); var n = learnerName();
+    if (n) add(whoEl, ['Học viên: ', h('b', null, n)]);
+  }
+  function nav() {
+    whoEl = h('span', { class: 'nav-who' });
+    drawWho();
+    return h('header', { class: 'nav' }, h('div', { class: 'nav-in' },
+      link('home', { class: 'brand' }, C.brand || 'Luyện thi VSTEP', h('span', { class: 'lvl' }, C.level || 'B1–C1')),
+      whoEl,
+      h('nav', { class: 'nav-links', 'aria-label': 'Các trang' }, PAGES.map(function (p) {
+        return link(p.key, { class: 'nav-a' + (p.key === PAGE ? ' on' : ''), 'aria-current': p.key === PAGE ? 'page' : null }, p.t);
+      }))));
+  }
+  function pageHead(title, tag, sub) {
+    return h('div', { class: 'pagehead' },
+      h('h1', null, title, tag ? h('span', { class: 'lvl' }, tag) : null),
+      sub ? h('p', null, sub) : null);
+  }
+  function section(title, sub) {
+    var s = h('section', { class: 'sec' }, h('h2', null, title), sub ? h('p', { class: 'sub' }, sub) : null);
+    for (var i = 2; i < arguments.length; i++) add(s, arguments[i]);
+    return s;
+  }
+  function pager() {
+    var i = 0; PAGES.forEach(function (p, k) { if (p.key === PAGE) i = k; });
+    var prev = PAGES[i - 1], next = PAGES[i + 1];
+    return h('nav', { class: 'pager', 'aria-label': 'Trang trước và trang sau' },
+      prev ? link(prev.key, { class: 'prev' }, h('span', { class: 'dir' }, 'Trang trước'), h('span', { class: 'nm' }, prev.t)) : null,
+      next ? link(next.key, { class: 'next' }, h('span', { class: 'dir' }, 'Trang sau'), h('span', { class: 'nm' }, next.t)) : null);
+  }
+  function teacher() { return String(C.teacherName || '').trim() || 'giáo viên'; }
+  function cap(s) { s = String(s); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function mount(render) {
+    var body = document.body; clear(body);
+    var root = h('main', { class: 'wrap', id: 'app' });
+    var navEl = nav();
+    body.appendChild(navEl);
+    // chiều cao thanh menu, để các thanh dính bên dưới không bị che
+    var setNavH = function () { document.documentElement.style.setProperty('--navh', navEl.offsetHeight + 'px'); };
+    setNavH(); window.addEventListener('resize', setNavH); window.addEventListener('load', setNavH);
+    body.appendChild(root);
+    if (EXP) root.appendChild(h('div', { class: 'expbar' }, h('b', null, 'Bản thử nghiệm. '),
+      'Điểm tính tiến độ là điểm lần làm đầu tiên của mỗi đề; câu Nghe và Đọc có gắn bậc 3, 4, 5. Kết quả ở bản này lưu riêng, không lẫn với trang chính.'));
+    render(root);
+    audioCheck(root);
+    root.appendChild(h('footer', { class: 'foot' },
+      (C.brand || 'Luyện thi VSTEP') + ' ' + (C.level || 'B1–C1') + '. Kết quả làm bài được lưu trên máy này' + (sheetOn() ? ' và gửi về bảng điểm của ' + teacher() + '.' : '.')));
+  }
+
+  /* ---------- ô nhập tên học viên ---------- */
+  function learnerBox(onChange) {
+    var box = h('div', { class: 'learner' });
+    function draw(edit) {
+      clear(box);
+      var name = learnerName();
+      if (name && !edit) {
+        add(box, [h('div', { class: 'lb-name' }, h('span', { class: 'muted small' }, 'Học viên'), h('b', null, name)),
+          h('button', { class: 'btn small', type: 'button', onclick: function () { draw(true); } }, 'Đổi tên')]);
+        return;
+      }
+      var inp = h('input', { class: 'field', type: 'text', id: 'lb-inp', maxlength: '60', autocomplete: 'name', placeholder: 'Nguyễn Văn An – lớp K12', value: name });
+      var save = function () {
+        var v = inp.value.trim();
+        if (v.length < 2) { toast('Hãy nhập họ tên (ít nhất 2 ký tự).'); inp.focus(); return; }
+        setLearner(v); drawWho(); draw(false); onChange && onChange();
+      };
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') save(); });
+      add(box, [h('label', { for: 'lb-inp', class: 'lb-label' }, 'Họ tên của bạn'),
+        h('div', { class: 'lb-row' }, inp, h('button', { class: 'btn primary', type: 'button', onclick: save }, 'Lưu tên')),
+        h('p', { class: 'small muted' }, 'Tên dùng để lưu bài làm và để ' + teacher() + ' biết bài của ai. Ghi thêm lớp để không trùng tên.')]);
+    }
+    draw(false);
+    return box;
+  }
+
+  /* ---------- âm thanh: file ghi sẵn trong thư mục audio/ ---------- */
+  function audioUrl(path) { return String(C.audioBase === undefined ? 'audio/' : C.audioBase) + path; }
+  function isSlow() { return !!store.get('slow', false); }
+  // dự phòng khi thiếu file: dùng giọng tiếng Anh có sẵn của trình duyệt
+  var TTS = {
+    ok: 'speechSynthesis' in window, voice: null,
+    pick: function () {
+      if (!this.ok) return null;
+      var v = speechSynthesis.getVoices().filter(function (x) { return /^en[-_]/i.test(x.lang); });
+      v.sort(function (a, b) { return (/en[-_]GB/i.test(b.lang) ? 1 : 0) - (/en[-_]GB/i.test(a.lang) ? 1 : 0); });
+      this.voice = v[0] || null; return this.voice;
+    },
+    stop: function () { if (this.ok) speechSynthesis.cancel(); },
+    say: function (text, opts) {
+      opts = opts || {};
+      if (!this.ok) { opts.onend && opts.onend(); return; }
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(text)), voice = this.voice || this.pick();
+      if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-GB';
+      u.rate = opts.rate || 0.9;
+      var ended = false, end = function () { if (!ended) { ended = true; opts.onend && opts.onend(); } };
+      u.onend = end; u.onerror = end;
+      setTimeout(end, 8000 + String(text).length * 120);
+      speechSynthesis.speak(u);
+    }
+  };
+  if (TTS.ok) { TTS.pick(); try { speechSynthesis.addEventListener('voiceschanged', function () { TTS.pick(); }); } catch (e) { } }
+  var curClip = null;
+  function stopClip() {
+    if (curClip) { try { curClip.pause(); } catch (e) { } curClip = null; }
+    TTS.stop();
+    Array.prototype.forEach.call(document.querySelectorAll('.playing'), function (el) { el.classList.remove('playing'); });
+    Array.prototype.forEach.call(document.querySelectorAll('audio'), function (el) { try { el.pause(); } catch (e) { } });
+  }
+  // phát một file ngắn: V.playClip('tu/checkout-f.mp3', {fallback: 'checkout', onend: fn})
+  function playClip(path, opts) {
+    opts = opts || {}; stopClip();
+    var a = new Audio(), finished = false, rate = isSlow() ? 0.7 : 1;
+    function end() { if (finished) return; finished = true; if (curClip === a) curClip = null; opts.onend && opts.onend(); }
+    function fail() {
+      if (finished) return;
+      if (opts.fallback && TTS.ok) { finished = true; if (curClip === a) curClip = null; TTS.say(opts.fallback, { rate: isSlow() ? 0.6 : 0.9, onend: opts.onend }); }
+      else { end(); toast('Không mở được file âm thanh. Kiểm tra thư mục audio nằm cạnh các file .html.'); }
+    }
+    a.addEventListener('ended', end); a.addEventListener('error', fail);
+    a.addEventListener('loadedmetadata', function () { a.playbackRate = rate; });
+    a.preload = 'auto'; a.src = audioUrl(path); a.defaultPlaybackRate = rate; a.playbackRate = rate;
+    curClip = a;
+    var p = a.play();
+    if (p && p.catch) p.catch(function (e) { if (e && e.name === 'AbortError') end(); else fail(); });
+  }
+  // thử mở một file âm thanh khi vào trang; nếu không mở được thì báo rõ ở đầu trang
+  function audioCheck(root) {
+    var a = new Audio(), finished = false;
+    function bad() {
+      if (finished) return; finished = true;
+      var addr = ''; try { addr = String(location.href).slice(0, 90); } catch (e) { }
+      var box = h('div', { class: 'notice bad audiowarn', role: 'alert' },
+        h('b', null, 'Trang chưa mở được file âm thanh.'),
+        h('ul', null,
+          h('li', null, 'Nếu bạn đang xem trang trong khung xem trước của một ứng dụng (ví dụ ứng dụng Claude): khung đó chỉ đọc được một file nên không lấy được âm thanh. Hãy mở bằng Chrome hoặc Edge: vào thư mục chứa trang rồi bấm đúp file index.html.'),
+          h('li', null, 'Nếu bạn đã mở bằng trình duyệt: kiểm tra thư mục audio có nằm cạnh các file .html không.')),
+        h('div', { class: 'small', style: { opacity: '.8' } }, 'Địa chỉ trang đang mở: ' + addr));
+      root.insertBefore(box, root.firstChild);
+    }
+    a.addEventListener('loadedmetadata', function () { finished = true; });
+    a.addEventListener('error', bad);
+    a.preload = 'metadata'; a.src = audioUrl('tu/available-f.mp3');
+    try { a.load(); } catch (e) { }
+  }
+  function clipButton(label, path, fallback, aria) {
+    var b = h('button', { class: 'btn small', type: 'button', 'aria-label': aria || label }, label);
+    b.addEventListener('click', function () {
+      if (b.classList.contains('playing')) { stopClip(); return; }
+      playClip(path, { fallback: fallback, onend: function () { b.classList.remove('playing'); } });
+      b.classList.add('playing');
+    });
+    return b;
+  }
+  // nút chọn tốc độ phát âm từ vựng (lưu chung cho mọi trang)
+  function speedToggle() {
+    var box = h('div', { class: 'pick' });
+    function draw() {
+      clear(box);
+      add(box, ['Tốc độ', h('div', { class: 'seg', role: 'group', 'aria-label': 'Tốc độ phát âm' }, [[false, 'Thường'], [true, 'Chậm']].map(function (o) {
+        return h('button', { type: 'button', 'aria-pressed': isSlow() === o[0] ? 'true' : 'false', onclick: function () { store.set('slow', o[0]); draw(); } }, o[1]);
+      }))]);
+    }
+    draw(); return box;
+  }
+  // thẻ từ vựng: {w, pos, ipa, vi, ex} – mỗi từ có giọng nữ, giọng nam và câu ví dụ
+  function wordCard(it) {
+    var s = slug(it.w);
+    return h('div', { class: 'word' },
+      h('div', { class: 'w', lang: 'en' }, it.w, it.pos ? h('span', { class: 'pos' }, it.pos) : null),
+      it.ipa ? h('div', { class: 'ipa' }, it.ipa) : null,
+      h('div', { class: 'vi' }, it.vi),
+      it.ex ? h('div', { class: 'ex', lang: 'en' }, it.ex) : null,
+      h('div', { class: 'say' },
+        clipButton('Giọng nữ', 'tu/' + s + '-f.mp3', it.w, 'Nghe giọng nữ đọc: ' + it.w),
+        clipButton('Giọng nam', 'tu/' + s + '-m.mp3', it.w, 'Nghe giọng nam đọc: ' + it.w),
+        it.ex ? clipButton('Câu ví dụ', 'tu/' + s + '-ex.mp3', it.ex, 'Nghe câu ví dụ: ' + it.ex) : null));
+  }
+
+  /* ---------- gửi kết quả về Google Sheet ---------- */
+  function sheetUrl() { return String(C.sheetUrl || '').trim(); }
+  function sheetOn() { return /^https:\/\/script\.google(usercontent)?\.com\//.test(sheetUrl()); }
+  // gửi bằng POST dạng form (không cần CORS); nếu fetch lỗi thì dùng form ẩn
+  function postSheet(payload, cb) {
+    var url = sheetUrl(), json = JSON.stringify(payload), finished = false;
+    var done = function (ok) { if (!finished) { finished = true; cb && cb(ok); } };
+    function formPost() {
+      try {
+        var name = 'vsend' + Date.now();
+        var ifr = h('iframe', { name: name, style: { display: 'none' } });
+        var f = h('form', { method: 'POST', action: url, target: name, style: { display: 'none' } }, h('input', { type: 'hidden', name: 'payload', value: json }));
+        document.body.appendChild(ifr); document.body.appendChild(f);
+        var t = setTimeout(function () { done(false); }, 25000);
+        ifr.addEventListener('load', function () { clearTimeout(t); done(true); setTimeout(function () { ifr.remove(); f.remove(); }, 2000); });
+        f.submit();
+      } catch (e) { done(false); }
+    }
+    try {
+      fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'payload=' + encodeURIComponent(json) })
+        .then(function () { done(true); }, formPost);
+    } catch (e) { formPost(); }
+  }
+  // gửi một dòng kết quả: V.send('nghe', {'Đề': 'Bài 1', 'Kết quả': '6/8', ...}, cb)
+  // audio (tuỳ chọn): [{name, type, b64}] – bản ghi âm bài Nói gửi kèm
+  function send(skill, row, cb, audio) {
+    if (!sheetOn()) { cb && cb(false); return; }
+    var ordered = { 'Học viên': learnerName() || '(chưa nhập tên)' };
+    Object.keys(row || {}).forEach(function (k) { ordered[k] = row[k]; });
+    var ma = uid() + '-' + Date.now().toString(36);
+    ordered['Mã'] = ma;
+    postSheet({ skill: skill, cols: Object.keys(ordered), row: ordered, audio: audio || [] }, function (ok) {
+      if (!ok) { cb && cb(false); return; }
+      confirmSent(skill, ma, cb);
+    });
+  }
+  // trang không đọc được câu trả lời của lệnh gửi, nên hỏi lại Sheet xem bài mang mã này đã vào bảng chưa
+  function confirmSent(skill, ma, cb) {
+    var waits = [0, 2500, 6000], i = 0;
+    (function ask() {
+      setTimeout(function () {
+        jsonp({ action: 'check', skill: skill, ma: ma }, function (err, d) {
+          if (!err && d && d.found === true) { cb && cb(true); return; }
+          if (!err && d && d.ok && d.found === undefined) { cb && cb(true); return; }   // mã Apps Script bản cũ chưa biết hỏi lại
+          if (++i < waits.length) ask(); else { cb && cb(false); }
+        });
+      }, waits[i]);
+    })();
+  }
+  function jsonp(params, cb) {
+    var cbName = '__vjp' + Date.now() + Math.floor(Math.random() * 1000), finished = false;
+    var q = Object.keys(params).map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
+    var sc = document.createElement('script');
+    function end(err, d) { if (finished) return; finished = true; try { delete window[cbName]; } catch (e) { window[cbName] = undefined; } sc.remove(); cb(err, d); }
+    window[cbName] = function (d) { end(null, d); };
+    sc.src = sheetUrl() + (sheetUrl().indexOf('?') >= 0 ? '&' : '?') + q + '&callback=' + cbName;
+    sc.onerror = function () { end(new Error('load')); };
+    setTimeout(function () { end(new Error('timeout')); }, 20000);
+    document.head.appendChild(sc);
+  }
+  // điểm và nhận xét giáo viên đã chấm cho học viên này (đọc từ Google Sheet)
+  function feedback(cb) {
+    var name = learnerName();
+    if (!sheetOn() || !name) { cb(null, []); return; }
+    jsonp({ action: 'feedback', name: name }, function (err, d) { cb(err, (d && d.items) || []); });
+  }
+
+  window.V = {
+    C: C, PAGE: PAGE, PAGES: PAGES, ICON: ICON, page: pageInfo(PAGE), pageInfo: pageInfo,
+    h: h, add: add, clear: clear, toast: toast, slug: slug,
+    store: store, learnerName: learnerName, setLearner: setLearner, learnerBox: learnerBox, uid: uid,
+    results: results, TARGETS: TARGETS, target: target, setTarget: setTarget, round05: round05, fmtScore: fmtScore, bandOf: bandOf, dateShort: dateShort,
+    link: link, linkFor: linkFor, linkMode: linkMode, go: go,
+    mount: mount, pageHead: pageHead, section: section, pager: pager, teacher: teacher, cap: cap,
+    audioUrl: audioUrl, isSlow: isSlow, playClip: playClip, stopClip: stopClip, clipButton: clipButton, speedToggle: speedToggle, wordCard: wordCard,
+    sheetOn: sheetOn, send: send, postSheet: postSheet, jsonp: jsonp, feedback: feedback,
+    exp: EXP, attemptNote: attemptNote, levelReport: levelReport, lvPill: lvPill, expRow: expRow
+  };
+})();
+</script>
+<script>
+/* ===== NỘI DUNG TRANG VIẾT: đề viết, bài viết mẫu và từ vựng (soạn riêng cho trang này) ===== */
+window.VIET_DATA = {
+ "tests": [
+  {
+   "id": "de1",
+   "title": "Đề 1",
+   "t1": {
+    "vi": "trả lời thư bạn sắp đến thăm thành phố của mình",
+    "kind": "thân mật",
+    "intro": "You received an email from your English friend, Jane. She is planning to visit your city next month. Read part of her email below.",
+    "msg": "I'm so excited about my trip! I'll have about four days in your city. When is the best time of the month to come? What places should I see while I'm there? And is there anything special I need to bring with me?",
+    "task": "Write an email responding to Jane.",
+    "points": [],
+    "outline": [
+     "Chào, cảm ơn thư; nói mình vui vì bạn sắp đến.",
+     "Trả lời câu 1: nên đến lúc nào trong tháng, vì sao.",
+     "Trả lời câu 2: hai, ba nơi nên đi, mỗi nơi một lý do ngắn.",
+     "Trả lời câu 3: cần mang theo gì.",
+     "Kết thư: mong gặp bạn, lời chào cuối."
+    ],
+    "b1": {
+     "text": "Dear Jane,\n\nThank you for your email. I am very happy that you are going to visit my city next month.\n\nI think you should come in the last week of the month. The weather is cooler then, and there is a food festival near the river at the weekend.\n\nThere are many interesting places to see. First, you should visit the Old Quarter, because it has a lot of small streets and good street food. You can also go to the History Museum and walk around the lake in the evening. If you like nature, we can take a day trip to the mountains.\n\nPlease bring comfortable shoes, because we will walk a lot. You should also bring a light raincoat.\n\nI am looking forward to seeing you.\n\nBest wishes,\nLan",
+     "ph": [
+      [
+       "Thank you for your email",
+       "cảm ơn bạn đã viết thư"
+      ],
+      [
+       "I think you should",
+       "mình nghĩ bạn nên"
+      ],
+      [
+       "You can also",
+       "bạn cũng có thể"
+      ],
+      [
+       "I am looking forward to seeing you",
+       "mình rất mong được gặp bạn"
+      ],
+      [
+       "Best wishes",
+       "lời chào cuối thư"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Hi Jane,\n\nIt was lovely to hear from you, and I'm thrilled that you're finally coming to visit!\n\nIf your dates are flexible, I'd suggest coming in the last week of the month. By then the rainy season is almost over, so the evenings are pleasantly cool, and you'd be just in time for the food festival by the river.\n\nFour days is enough to see the highlights. You can't leave without exploring the Old Quarter, which is famous for its narrow streets and incredible street food. I'd also recommend the History Museum, and if you fancy a break from the city, we could spend a day hiking in the mountains nearby.\n\nAs for packing, comfortable walking shoes are a must, and it's worth bringing a light raincoat just in case. Don't worry about anything else. You can borrow whatever you need from me.\n\nLet me know your flight details so I can pick you up at the airport.\n\nSee you soon,\nLan",
+     "ph": [
+      [
+       "It was lovely to hear from you",
+       "thật vui khi nhận được thư bạn"
+      ],
+      [
+       "I'd suggest",
+       "mình gợi ý"
+      ],
+      [
+       "You can't leave without",
+       "bạn không thể về mà chưa"
+      ],
+      [
+       "I'd also recommend",
+       "mình cũng khuyên bạn"
+      ],
+      [
+       "As for",
+       "còn về"
+      ],
+      [
+       "it's worth bringing",
+       "nên mang theo"
+      ],
+      [
+       "Let me know",
+       "cho mình biết"
+      ]
+     ]
+    }
+   },
+   "t2": {
+    "vi": "lợi và hại của mua sắm trên mạng",
+    "kind": "lợi và hại",
+    "text": "Nowadays, more and more people buy clothes, books and even food on the internet instead of going to shops.",
+    "q": "Write an essay to discuss the advantages and disadvantages of online shopping.",
+    "outline": [
+     "Mở bài: nêu hiện tượng, nói bài sẽ bàn cả lợi và hại.",
+     "Thân bài 1, lợi: tiện (mua lúc nào cũng được), giá rẻ hơn nhờ so sánh, nhiều hàng để chọn.",
+     "Thân bài 2, hại: không xem được hàng trước, phải chờ giao, dễ tiêu quá tay, trang web không an toàn.",
+     "Kết bài: tóm lại hai mặt và nêu ý kiến của mình."
+    ],
+    "b1": {
+     "text": "Nowadays, online shopping is very popular. Many people buy things on the internet instead of going to shops. In this essay, I will discuss the advantages and disadvantages of online shopping.\n\nOnline shopping has some clear advantages. Firstly, it is very convenient. People can buy things at any time, even at night, and they do not need to leave their house. This is very useful for busy people and for people who live far from big shops. Secondly, online shops often have lower prices. Customers can compare the prices on different websites in a few minutes and choose the cheapest one. Thirdly, there are more products to choose from. For example, I can find English books online that I cannot find in my town. Therefore, online shopping is especially helpful for people who live in small towns.\n\nHowever, online shopping also has some disadvantages. The first problem is that customers cannot see or touch the products before they buy them. Sometimes the colour or the size is different from the picture, so they have to send the product back. The second problem is that people have to wait several days for their order to arrive. In addition, it is easy to spend too much money, because buying online only takes one click. Finally, some websites are not safe, and people can lose their money.\n\nIn conclusion, online shopping saves time and money, but it also has some risks. I think it is a good way to shop if people choose good websites and think carefully before they buy.",
+     "ph": [
+      [
+       "In this essay, I will discuss",
+       "trong bài này, tôi sẽ bàn về"
+      ],
+      [
+       "Firstly",
+       "thứ nhất"
+      ],
+      [
+       "For example",
+       "ví dụ"
+      ],
+      [
+       "However",
+       "tuy nhiên"
+      ],
+      [
+       "The first problem is that",
+       "vấn đề thứ nhất là"
+      ],
+      [
+       "In addition",
+       "ngoài ra"
+      ],
+      [
+       "In conclusion",
+       "kết luận lại"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Over the past decade, online shopping has grown from a novelty into an everyday habit for millions of people. While it has undoubtedly made life easier in many ways, it also brings a number of drawbacks that are worth considering.\n\nThe most obvious benefit of shopping online is convenience. Customers can browse thousands of products at any time of day without travelling or queuing, which is particularly valuable for people with busy schedules or those living in remote areas. A second advantage is price. Because it takes only a few seconds to compare different sellers, competition is fierce, and prices are often lower than in traditional shops. Finally, the internet offers a far wider choice. Items that would never be stocked by a local store, such as specialist books or foreign brands, are only a click away.\n\nOn the other hand, online shopping has some significant disadvantages. The main one is that buyers cannot examine goods before paying for them. Clothes may not fit, and the quality of a product can be very different from what the photographs suggest, so returning items becomes a regular inconvenience. Another concern is security, since personal and financial details may be stolen if a website is not properly protected. In addition, the ease of buying with a single click encourages people to spend more than they intended. There is also a wider social cost: as more customers move online, small local shops struggle to survive, and town centres lose some of their life.\n\nIn conclusion, online shopping offers clear advantages in terms of convenience, price and choice, but these come with real risks for both individuals and communities. In my view, the sensible approach is to enjoy its benefits while continuing to support local shops whenever possible.",
+     "ph": [
+      [
+       "While it has undoubtedly",
+       "tuy rõ ràng là nó đã"
+      ],
+      [
+       "The most obvious benefit of",
+       "lợi ích dễ thấy nhất của"
+      ],
+      [
+       "which is particularly valuable for",
+       "điều này đặc biệt có giá trị với"
+      ],
+      [
+       "On the other hand",
+       "mặt khác"
+      ],
+      [
+       "Another concern is",
+       "một mối lo khác là"
+      ],
+      [
+       "in terms of",
+       "xét về"
+      ],
+      [
+       "In my view",
+       "theo quan điểm của tôi"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "de2",
+   "title": "Đề 2",
+   "t1": {
+    "vi": "hỏi thông tin về một khoá học tiếng Anh buổi tối",
+    "kind": "trang trọng",
+    "intro": "You saw an advertisement for an evening English course at Greenfield Language Centre. You are interested in the course, but you need more information.",
+    "msg": "",
+    "task": "Write a letter to the centre's manager. In your letter, you should:",
+    "points": [
+     "explain why you want to take the course",
+     "ask about the timetable and the fees",
+     "ask how you can register"
+    ],
+    "outline": [
+     "Chào trang trọng (Dear Sir or Madam,) và nêu lý do viết thư.",
+     "Giới thiệu ngắn về mình và vì sao muốn học khoá này.",
+     "Hỏi lịch học và học phí; nói mình rảnh lúc nào.",
+     "Hỏi cách đăng ký.",
+     "Kết thư: I look forward to hearing from you. Yours faithfully,"
+    ],
+    "b1": {
+     "text": "Dear Sir or Madam,\n\nI am writing to ask for some information about the evening English course which I saw in your advertisement last week.\n\nI am a second-year student at a university in Da Nang. I need a B1 certificate before I graduate, so I would like to improve my English, especially my speaking and writing skills.\n\nCould you tell me which days the classes are on and what time they start? I have lessons at university until 5 p.m., so I can only study in the evening. I would also like to know how much the course costs and if there is a discount for students.\n\nFinally, could you tell me how I can register? Can I do it online, or do I need to come to your office?\n\nI look forward to hearing from you.\n\nYours faithfully,\nTran Minh",
+     "ph": [
+      [
+       "I am writing to ask for",
+       "tôi viết thư này để hỏi xin"
+      ],
+      [
+       "I would like to",
+       "tôi muốn"
+      ],
+      [
+       "Could you tell me",
+       "xin cho tôi biết"
+      ],
+      [
+       "I would also like to know",
+       "tôi cũng muốn biết"
+      ],
+      [
+       "I look forward to hearing from you",
+       "tôi mong nhận được hồi âm"
+      ],
+      [
+       "Yours faithfully",
+       "lời chào cuối thư khi không biết tên người nhận"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Dear Sir or Madam,\n\nI am writing with regard to the evening English course advertised on your website, and I would be grateful if you could provide some further details.\n\nI am currently working as an accountant for an export company, where I am increasingly required to deal with overseas clients by email and telephone. I am therefore keen to improve my fluency and to obtain a B2 certificate by the end of the year.\n\nFirstly, could you let me know on which evenings the classes are held and how long each session lasts? As I finish work at six, a later start would suit me best. Secondly, I would appreciate it if you could confirm the total fee and whether course materials are included in the price.\n\nFinally, I would like to know what the registration procedure is and whether I need to take a placement test beforehand.\n\nI look forward to hearing from you.\n\nYours faithfully,\nTran Minh",
+     "ph": [
+      [
+       "with regard to",
+       "về việc"
+      ],
+      [
+       "I would be grateful if you could",
+       "tôi rất biết ơn nếu quý trung tâm có thể"
+      ],
+      [
+       "I am therefore keen to",
+       "vì vậy tôi rất muốn"
+      ],
+      [
+       "could you let me know",
+       "xin cho tôi biết"
+      ],
+      [
+       "would suit me best",
+       "sẽ hợp với tôi nhất"
+      ],
+      [
+       "I would appreciate it if you could",
+       "tôi rất cảm kích nếu quý trung tâm có thể"
+      ],
+      [
+       "placement test",
+       "bài kiểm tra xếp lớp"
+      ]
+     ]
+    }
+   },
+   "t2": {
+    "vi": "học sinh có đang bị giao quá nhiều bài tập về nhà không",
+    "kind": "nêu quan điểm",
+    "text": "Some people think that school children are given too much homework and that the amount should be reduced.",
+    "q": "To what extent do you agree or disagree with this opinion?",
+    "outline": [
+     "Mở bài: nhắc lại vấn đề và nói rõ mình đồng ý hay không.",
+     "Thân bài 1: lý do thứ nhất (bài tập nhiều làm trẻ mệt, thiếu ngủ) kèm ví dụ.",
+     "Thân bài 2: lý do thứ hai (trẻ cần thời gian cho việc khác; chất lượng hơn số lượng).",
+     "Đoạn nhượng bộ: bài tập vẫn có ích nếu vừa phải.",
+     "Kết bài: nhắc lại quan điểm."
+    ],
+    "b1": {
+     "text": "In many countries, children have to do homework every evening after school. Some people think that this is too much and that schools should give less. I agree with this opinion for several reasons.\n\nFirstly, too much homework makes children tired. After seven or eight hours at school, they need time to rest. However, many students have to sit at their desks until ten or eleven o'clock at night to finish their exercises. As a result, they do not get enough sleep, and they cannot pay attention in class the next day. For example, my younger brother often falls asleep during his first lesson because he goes to bed very late.\n\nSecondly, children need time for other activities. Playing sports, reading books and helping their parents at home are also important. These activities help children to stay healthy and to learn useful skills for life. If they spend all evening doing homework, they have no time to play with their friends or talk with their family. I think this is bad for their health and their happiness.\n\nOf course, homework is sometimes useful. It helps students to remember what they learned in class, and it teaches them to study alone. For this reason, I do not think schools should stop giving homework completely. Teachers should give a small amount, such as thirty minutes a day, and it should be interesting.\n\nIn conclusion, I agree that children have too much homework today. Schools should reduce it so that children have more time to rest, play and be with their families.",
+     "ph": [
+      [
+       "I agree with this opinion",
+       "tôi đồng ý với ý kiến này"
+      ],
+      [
+       "Firstly",
+       "thứ nhất"
+      ],
+      [
+       "As a result",
+       "kết quả là"
+      ],
+      [
+       "Secondly",
+       "thứ hai"
+      ],
+      [
+       "Of course",
+       "tất nhiên"
+      ],
+      [
+       "For this reason",
+       "vì lý do này"
+      ],
+      [
+       "In conclusion",
+       "kết luận lại"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Homework has long been a normal part of school life, yet a growing number of parents and teachers argue that children are now given far more than is good for them. Although I accept that some homework is valuable, I largely agree that the amount should be reduced.\n\nThe main argument for cutting homework is that an excessive workload harms children's well-being. Pupils who spend three or four hours every evening on exercises have little time left for sport, hobbies or simply relaxing with their families. Lack of sleep is a further consequence, and tired children find it difficult to concentrate the following day, which means the extra work may actually reduce what they learn rather than increase it.\n\nIn addition, more homework does not necessarily lead to better results. Much of what is set consists of repetitive tasks that are completed mechanically and quickly forgotten. A short, carefully designed assignment, such as a piece of writing or a small research project, is likely to be far more effective than pages of similar exercises. In other words, it is the quality of homework that matters, not the quantity.\n\nAdmittedly, homework does serve a purpose. It gives students the chance to practise what they have been taught, and it encourages independence and self-discipline, qualities which they will need at university and at work. Nevertheless, these benefits can be achieved with a moderate amount of well-planned work.\n\nIn conclusion, while homework should not be abolished altogether, I believe schools ought to set less of it and focus on tasks that are meaningful. This would protect children's health without damaging their academic progress.",
+     "ph": [
+      [
+       "I largely agree that",
+       "tôi phần lớn đồng ý rằng"
+      ],
+      [
+       "The main argument for",
+       "lý lẽ chính ủng hộ việc"
+      ],
+      [
+       "an excessive workload",
+       "khối lượng bài vở quá nặng"
+      ],
+      [
+       "does not necessarily lead to",
+       "không nhất thiết dẫn tới"
+      ],
+      [
+       "In other words",
+       "nói cách khác"
+      ],
+      [
+       "Admittedly",
+       "phải thừa nhận rằng"
+      ],
+      [
+       "Nevertheless",
+       "tuy vậy"
+      ],
+      [
+       "should not be abolished altogether",
+       "không nên bỏ hẳn"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "de3",
+   "title": "Đề 3",
+   "t1": {
+    "vi": "từ chối lời mời dự sinh nhật của bạn",
+    "kind": "thân mật",
+    "intro": "Your English friend, Tom, has invited you to his birthday party next Saturday. Unfortunately, you cannot go.",
+    "msg": "",
+    "task": "Write an email to Tom. In your email, you should:",
+    "points": [
+     "thank him for the invitation",
+     "explain why you cannot come",
+     "suggest another time to meet"
+    ],
+    "outline": [
+     "Chào và cảm ơn lời mời.",
+     "Xin lỗi, nói rõ vì sao không đến được (lý do cụ thể).",
+     "Đề nghị gặp vào dịp khác: ngày nào, làm gì.",
+     "Chúc bạn có buổi tiệc vui; lời chào cuối."
+    ],
+    "b1": {
+     "text": "Hi Tom,\n\nThank you very much for inviting me to your birthday party next Saturday. It sounds like a lot of fun.\n\nI am really sorry, but I cannot come. My cousin is getting married on the same day, and the wedding is in my hometown, about 200 kilometres from here. My whole family is going, so I have to be there too. We will leave on Friday afternoon and come back on Sunday evening.\n\nI feel bad about missing your party. Why don't we meet the week after? I would like to take you out for dinner at the new Korean restaurant near your office. Are you free on Wednesday or Thursday evening? I also have a small present for you.\n\nHave a great party, and say hello to everyone for me.\n\nSee you soon,\nNam",
+     "ph": [
+      [
+       "Thank you very much for inviting me",
+       "cảm ơn bạn rất nhiều vì đã mời mình"
+      ],
+      [
+       "I am really sorry, but",
+       "mình rất tiếc, nhưng"
+      ],
+      [
+       "Why don't we",
+       "hay là chúng mình"
+      ],
+      [
+       "Are you free on",
+       "bạn có rảnh vào"
+      ],
+      [
+       "say hello to everyone for me",
+       "cho mình gửi lời chào mọi người"
+      ],
+      [
+       "See you soon",
+       "hẹn sớm gặp lại"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Hi Tom,\n\nThanks so much for the invitation to your birthday party. It was really kind of you to think of me, and I know it's going to be a brilliant evening.\n\nUnfortunately, I won't be able to make it. My cousin is getting married that very Saturday in my hometown, which is a four-hour drive away, and I've promised to help my aunt with the preparations. I'm so sorry to let you down, especially since I missed your party last year as well.\n\nI'd love to make it up to you, though. How about getting together the following week? If you're free on Wednesday evening, we could try that new Korean place near your office, and dinner is on me. Alternatively, I could come over at the weekend and we could celebrate properly then.\n\nHave a fantastic time on Saturday, and give my love to everyone.\n\nAll the best,\nNam",
+     "ph": [
+      [
+       "It was really kind of you to",
+       "bạn thật tốt khi"
+      ],
+      [
+       "I won't be able to make it",
+       "mình sẽ không đến được"
+      ],
+      [
+       "to let you down",
+       "làm bạn thất vọng"
+      ],
+      [
+       "I'd love to make it up to you",
+       "mình rất muốn bù lại cho bạn"
+      ],
+      [
+       "How about getting together",
+       "hay là mình gặp nhau"
+      ],
+      [
+       "dinner is on me",
+       "bữa tối mình mời"
+      ],
+      [
+       "Alternatively",
+       "hoặc là"
+      ]
+     ]
+    }
+   },
+   "t2": {
+    "vi": "vì sao ngày càng nhiều người thừa cân và cách giải quyết",
+    "kind": "nguyên nhân và giải pháp",
+    "text": "In many countries, the number of overweight people is increasing, especially among children and young adults.",
+    "q": "What are the causes of this problem? What solutions can you suggest?",
+    "outline": [
+     "Mở bài: nêu vấn đề, nói bài sẽ bàn nguyên nhân và giải pháp.",
+     "Thân bài 1, nguyên nhân: đồ ăn không lành mạnh; ít vận động (ngồi nhiều, dùng điện thoại, đi xe máy).",
+     "Thân bài 2, giải pháp: nhà trường, gia đình, chính quyền mỗi bên làm gì.",
+     "Kết bài: tóm lại nguyên nhân chính và ai cần cùng hành động."
+    ],
+    "b1": {
+     "text": "Today, more and more people in many countries are overweight, and many of them are children and young people. This is a serious problem because it can cause many illnesses. In this essay, I will write about the causes of this problem and some solutions.\n\nThere are two main causes. The first cause is unhealthy food. Many people are busy, so they do not cook at home. Instead, they buy fast food such as fried chicken, pizza and sweet drinks. This kind of food is cheap and tasty, but it contains a lot of fat and sugar. The second cause is that people do not move enough. Adults sit in offices all day, and children spend many hours playing games on their phones or watching videos. They go everywhere by motorbike or car, so they do not walk or cycle very much.\n\nThere are some things we can do to solve this problem. Firstly, schools should teach children about healthy food and give them more time for sports. For example, students could have a PE lesson every day instead of twice a week. Secondly, parents should cook simple meals at home with more vegetables and fruit, and they should not let their children use phones for too long. Finally, the government could build more parks and swimming pools so that people have places to exercise near their homes.\n\nIn conclusion, people are getting fatter because they eat unhealthy food and do not exercise enough. I believe that schools, families and the government should work together to help people live in a healthier way.",
+     "ph": [
+      [
+       "This is a serious problem because",
+       "đây là vấn đề nghiêm trọng vì"
+      ],
+      [
+       "There are two main causes",
+       "có hai nguyên nhân chính"
+      ],
+      [
+       "The first cause is",
+       "nguyên nhân thứ nhất là"
+      ],
+      [
+       "The second cause is that",
+       "nguyên nhân thứ hai là"
+      ],
+      [
+       "to solve this problem",
+       "để giải quyết vấn đề này"
+      ],
+      [
+       "so that",
+       "để cho"
+      ],
+      [
+       "should work together",
+       "nên cùng nhau hành động"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Obesity has become one of the most serious health issues of our time, and it is particularly worrying that so many of those affected are children and young adults. This essay will examine the main causes of this trend and suggest some ways of dealing with it.\n\nPerhaps the most obvious cause is a change in diet. Processed food and sugary drinks are cheap, heavily advertised and available on every street corner, whereas fresh ingredients take time and money to prepare. As a result, many families rely on ready meals and takeaways that are high in calories but low in nutrients. A second factor is the increasingly inactive lifestyle that modern technology has brought about. People drive rather than walk, work at desks rather than in fields, and spend their free time in front of screens instead of playing sport.\n\nSeveral measures could be taken to tackle the problem. To begin with, governments could impose a tax on sugary products and restrict the advertising of junk food to children, as some countries have already done with encouraging results. Schools also have a key role to play by providing healthy lunches, teaching pupils how to cook simple meals and making physical education a daily activity. At the same time, cities should be designed to encourage movement, with safe cycle lanes, pavements and public sports facilities. Ultimately, however, individuals must take responsibility for their own habits, and public campaigns can help them to make better choices.\n\nIn conclusion, rising obesity is mainly the result of poor diet and a lack of exercise. Only a combination of government action, education and personal effort is likely to reverse the trend.",
+     "ph": [
+      [
+       "This essay will examine",
+       "bài viết này sẽ xem xét"
+      ],
+      [
+       "Perhaps the most obvious cause is",
+       "có lẽ nguyên nhân rõ nhất là"
+      ],
+      [
+       "A second factor is",
+       "yếu tố thứ hai là"
+      ],
+      [
+       "has brought about",
+       "đã gây ra, đã mang lại"
+      ],
+      [
+       "Several measures could be taken to tackle the problem",
+       "có thể áp dụng một số biện pháp để xử lý vấn đề"
+      ],
+      [
+       "have a key role to play",
+       "giữ một vai trò then chốt"
+      ],
+      [
+       "take responsibility for",
+       "chịu trách nhiệm về"
+      ],
+      [
+       "is mainly the result of",
+       "chủ yếu là hậu quả của"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "de4",
+   "title": "Đề 4",
+   "t1": {
+    "vi": "khiếu nại một cửa hàng trên mạng về món hàng bị lỗi",
+    "kind": "trang trọng",
+    "intro": "Two weeks ago, you bought a pair of headphones from an online shop called SoundWorld. When they arrived, you were not satisfied with them.",
+    "msg": "",
+    "task": "Write a letter to the customer service manager. In your letter, you should:",
+    "points": [
+     "give details of your order",
+     "explain what the problems are",
+     "say what you would like the shop to do"
+    ],
+    "outline": [
+     "Chào trang trọng; nêu lý do viết thư: khiếu nại về món hàng nào, mua ngày nào, mã đơn.",
+     "Mô tả rõ từng lỗi của món hàng.",
+     "Nói việc này ảnh hưởng đến mình thế nào.",
+     "Yêu cầu cụ thể: đổi hàng hoặc hoàn tiền.",
+     "Kết thư trang trọng."
+    ],
+    "b1": {
+     "text": "Dear Sir or Madam,\n\nI am writing to complain about a pair of headphones that I bought from your website on 3 May. My order number is SW2468.\n\nThe headphones arrived five days later. Unfortunately, there are two problems. First, I ordered black headphones, but the ones in the box are white. Second, the left side does not work. I can only hear music on the right side. I tried them with my phone and my laptop, but the result was the same.\n\nI am very disappointed because the headphones cost 900,000 dong, and I needed them for my online classes.\n\nI would like you to send me a new pair in the correct colour. If this is not possible, please give me my money back.\n\nI look forward to your reply.\n\nYours faithfully,\nLe Thu Ha",
+     "ph": [
+      [
+       "I am writing to complain about",
+       "tôi viết thư này để khiếu nại về"
+      ],
+      [
+       "My order number is",
+       "mã đơn hàng của tôi là"
+      ],
+      [
+       "Unfortunately",
+       "đáng tiếc là"
+      ],
+      [
+       "I am very disappointed because",
+       "tôi rất thất vọng vì"
+      ],
+      [
+       "I would like you to",
+       "tôi muốn quý cửa hàng"
+      ],
+      [
+       "give me my money back",
+       "trả lại tiền cho tôi"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Dear Sir or Madam,\n\nI am writing to express my dissatisfaction with a pair of wireless headphones, order number SW2468, which I purchased from your website on 3 May.\n\nWhen the parcel was delivered, I discovered that I had been sent the wrong colour: I had ordered black, whereas the headphones I received were white. To make matters worse, the left earpiece does not work. I have tested the headphones with several devices, so I am certain that the fault lies with the product itself.\n\nThis has caused me considerable inconvenience, as I rely on headphones for my online classes.\n\nI would therefore be grateful if you could send me a replacement in the correct colour as soon as possible and arrange for the faulty item to be collected at your expense. Should a replacement not be available, I would expect a full refund.\n\nI look forward to your prompt reply.\n\nYours faithfully,\nLe Thu Ha",
+     "ph": [
+      [
+       "to express my dissatisfaction with",
+       "để bày tỏ sự không hài lòng về"
+      ],
+      [
+       "To make matters worse",
+       "tệ hơn nữa"
+      ],
+      [
+       "the fault lies with",
+       "lỗi nằm ở"
+      ],
+      [
+       "considerable inconvenience",
+       "sự bất tiện đáng kể"
+      ],
+      [
+       "a replacement",
+       "món hàng thay thế"
+      ],
+      [
+       "at your expense",
+       "do phía quý cửa hàng chịu chi phí"
+      ],
+      [
+       "a full refund",
+       "hoàn lại toàn bộ tiền"
+      ]
+     ]
+    }
+   },
+   "t2": {
+    "vi": "làm cho công ty lớn hay tự kinh doanh",
+    "kind": "bàn hai quan điểm",
+    "text": "Some people prefer to work for a large company. Others think it is better to run their own business.",
+    "q": "Discuss both views and give your own opinion.",
+    "outline": [
+     "Mở bài: nêu hai lựa chọn, nói bài sẽ bàn cả hai và nêu ý kiến.",
+     "Thân bài 1, làm cho công ty lớn: lương ổn định, bảo hiểm, được đào tạo.",
+     "Thân bài 2, tự kinh doanh: tự quyết định, có thể kiếm nhiều hơn, nhưng rủi ro.",
+     "Ý kiến của mình: chọn bên nào, cho ai, vì sao.",
+     "Kết bài: tóm lại."
+    ],
+    "b1": {
+     "text": "When young people finish their studies, they have to decide how to earn money. Some people want to work for a big company, while others want to start their own business. In this essay, I will discuss both ideas and give my opinion.\n\nOn the one hand, working for a large company has some clear advantages. The first advantage is a stable salary. Employees receive money every month, so they can pay for their house and food without worrying. Big companies also give their workers health insurance and paid holidays. In addition, new employees can learn a lot from their managers and older colleagues. For example, my sister works for a bank, and she has taken many free training courses there.\n\nOn the other hand, many people prefer to be their own boss. When you have your own business, you can make all the decisions and choose your working hours. If the business is successful, you can earn much more money than an employee. However, it is also risky. You need a lot of money to start, you often have to work at weekends, and you may lose everything if customers do not come.\n\nIn my opinion, working for a large company is the better choice for young people who have just graduated. They can get experience and save money first. After some years, when they understand the market well, they can open their own business.\n\nIn conclusion, both ways of working have good and bad points. I believe people should work for a company first and start a business later.",
+     "ph": [
+      [
+       "On the one hand",
+       "một mặt"
+      ],
+      [
+       "The first advantage is",
+       "cái lợi thứ nhất là"
+      ],
+      [
+       "In addition",
+       "ngoài ra"
+      ],
+      [
+       "On the other hand",
+       "mặt khác"
+      ],
+      [
+       "be their own boss",
+       "tự làm chủ"
+      ],
+      [
+       "In my opinion",
+       "theo tôi"
+      ],
+      [
+       "have good and bad points",
+       "có mặt tốt và mặt chưa tốt"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Choosing between a job in a large organisation and setting up one's own business is one of the most important career decisions a person can make. Both paths have their supporters, and this essay will consider each of them before giving my own view.\n\nThose who favour large companies usually point to security. Employees receive a regular salary, together with benefits such as health insurance, paid leave and a pension, which makes it far easier to plan for the future or to obtain a bank loan. Large firms also offer structured training and a clear career ladder, so ambitious staff can develop their skills at the company's expense and gradually move into senior positions.\n\nEntrepreneurs, on the other hand, value independence above all. Running a business allows people to pursue their own ideas, set their own schedule and keep the profits of their hard work. There is, in theory, no limit to what they can earn. Nevertheless, the risks are considerable: a large proportion of new businesses fail within the first few years, and owners often work longer hours than any employee, with no guarantee of a stable income.\n\nIn my view, the right choice depends largely on a person's character and stage of life. For most graduates, however, I would argue that starting in a large company is the wiser option, since it provides the experience, contacts and savings that a successful business later requires.\n\nIn conclusion, while self-employment offers freedom and potentially greater rewards, employment in a large company offers stability and training. Personally, I believe the two are best seen as stages in a career rather than as competing alternatives.",
+     "ph": [
+      [
+       "Those who favour",
+       "những người ủng hộ"
+      ],
+      [
+       "usually point to",
+       "thường nêu ra"
+      ],
+      [
+       "a clear career ladder",
+       "lộ trình thăng tiến rõ ràng"
+      ],
+      [
+       "value independence above all",
+       "coi trọng sự tự chủ hơn hết"
+      ],
+      [
+       "in theory",
+       "về lý thuyết"
+      ],
+      [
+       "a large proportion of",
+       "một phần lớn"
+      ],
+      [
+       "depends largely on",
+       "phụ thuộc phần lớn vào"
+      ],
+      [
+       "I would argue that",
+       "tôi cho rằng"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "de5",
+   "title": "Đề 5",
+   "t1": {
+    "vi": "khuyên một người bạn sắp sang Việt Nam làm việc",
+    "kind": "thân mật",
+    "intro": "Your Australian friend, Sarah, is going to move to Vietnam to work as an English teacher for a year. Read part of her email below.",
+    "msg": "I'm really excited, but a bit nervous too! Where do you think I should look for a flat? How can I learn some Vietnamese quickly? And what should I know about everyday life before I arrive?",
+    "task": "Write an email responding to Sarah.",
+    "points": [],
+    "outline": [
+     "Chào, nói mình vui khi nghe tin.",
+     "Trả lời câu 1: nên thuê nhà ở đâu, vì sao.",
+     "Trả lời câu 2: cách học tiếng Việt nhanh.",
+     "Trả lời câu 3: một, hai điều về đời sống hằng ngày (thời tiết, đi lại, đồ ăn).",
+     "Kết thư thân mật."
+    ],
+    "b1": {
+     "text": "Hi Sarah,\n\nThanks for your email. It is great news that you are coming to Vietnam to teach English.\n\nFirst, I think you should look for a flat near your school. The traffic in big cities is very busy, so it is better to live close to work. You can find a nice small flat for about 300 dollars a month.\n\nSecond, the best way to learn Vietnamese is to talk to people every day. You should also join a class for foreigners at a language centre.\n\nFinally, remember that it is very hot in summer, so bring light clothes. Most people travel by motorbike, and the food is cheap and delicious.\n\nWrite to me soon if you have more questions.\n\nBest wishes,\nMai",
+     "ph": [
+      [
+       "It is great news that",
+       "thật là tin vui khi"
+      ],
+      [
+       "I think you should",
+       "mình nghĩ bạn nên"
+      ],
+      [
+       "it is better to",
+       "tốt hơn là nên"
+      ],
+      [
+       "the best way to",
+       "cách tốt nhất để"
+      ],
+      [
+       "You should also",
+       "bạn cũng nên"
+      ],
+      [
+       "remember that",
+       "hãy nhớ rằng"
+      ],
+      [
+       "Write to me soon",
+       "viết thư cho mình sớm nhé"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Hi Sarah,\n\nWhat wonderful news! I'm thrilled that you'll be spending a whole year here, and I'm sure you'll settle in quickly.\n\nAs for accommodation, I'd recommend renting somewhere within walking distance of your school. Rush-hour traffic can be a nightmare, so living nearby will save you a lot of stress. It's worth staying in a guesthouse for the first week so that you can view a few flats in person before signing anything.\n\nWhen it comes to the language, don't worry too much. The tones are tricky at first, but if you take an evening class and practise with your neighbours, you'll pick up the basics in no time.\n\nOne more thing: get used to the idea of riding a motorbike, as that's how nearly everyone gets around. Oh, and the street food is amazing, so come hungry!\n\nLet me know your flight details, and I'll meet you at the airport.\n\nTake care,\nMai",
+     "ph": [
+      [
+       "you'll settle in quickly",
+       "bạn sẽ nhanh chóng quen với nơi ở mới"
+      ],
+      [
+       "As for accommodation",
+       "còn về chỗ ở"
+      ],
+      [
+       "I'd recommend",
+       "mình khuyên bạn nên"
+      ],
+      [
+       "within walking distance of",
+       "gần đến mức đi bộ được tới"
+      ],
+      [
+       "It's worth staying",
+       "nên ở, đáng để ở"
+      ],
+      [
+       "When it comes to",
+       "nói về"
+      ],
+      [
+       "pick up the basics",
+       "học được những điều cơ bản"
+      ],
+      [
+       "gets around",
+       "đi lại"
+      ]
+     ]
+    }
+   },
+   "t2": {
+    "vi": "mạng xã hội có hại cho thanh thiếu niên hay không",
+    "kind": "nêu quan điểm",
+    "text": "Many people believe that social media has a harmful effect on teenagers.",
+    "q": "Do you agree or disagree with this view?",
+    "outline": [
+     "Mở bài: nêu hiện tượng và quan điểm của mình (đồng ý, không đồng ý, hay đồng ý một phần).",
+     "Thân bài 1, mặt hại: tốn thời gian, so sánh mình với người khác, bị bình luận ác ý.",
+     "Thân bài 2, mặt lợi: giữ liên lạc, học được nhiều điều, nhóm lớp.",
+     "Kết bài: nhắc lại quan điểm và nêu cách dùng cho đúng."
+    ],
+    "b1": {
+     "text": "Nowadays, almost every teenager has a smartphone and uses social media such as Facebook, TikTok or Instagram every day. Many people believe that this is harmful for young people. I partly agree with this idea, because social media has both bad and good effects.\n\nOn the one hand, social media can cause several problems for teenagers. The first problem is that it takes too much time. Many students spend three or four hours a day watching short videos, so they do not finish their homework and they go to bed late. Another problem is that teenagers often compare themselves with other people online. When they see photos of beautiful faces and expensive holidays, they may feel sad about their own lives. In addition, some young people receive unkind comments from strangers, and this can hurt them a lot.\n\nOn the other hand, social media is useful if teenagers use it in the right way. It helps them to keep in touch with friends and relatives who live far away. They can also learn many things from it. For example, I follow some pages that teach English, and I learn new words from them every day. Besides, class groups on social media make it easy for students to share lessons and ask their teachers questions.\n\nIn conclusion, I think social media is not always harmful for teenagers. It becomes a problem only when they use it too much. Parents and teachers should show young people how to use it carefully and help them to limit their time online, for example to one hour a day.",
+     "ph": [
+      [
+       "I partly agree with this idea",
+       "tôi đồng ý một phần với ý kiến này"
+      ],
+      [
+       "can cause several problems",
+       "có thể gây ra một số vấn đề"
+      ],
+      [
+       "Another problem is that",
+       "một vấn đề khác là"
+      ],
+      [
+       "compare themselves with",
+       "so sánh bản thân với"
+      ],
+      [
+       "in the right way",
+       "đúng cách"
+      ],
+      [
+       "keep in touch with",
+       "giữ liên lạc với"
+      ],
+      [
+       "Besides",
+       "bên cạnh đó"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Social media has become an inseparable part of teenage life, and concern about its influence has grown accordingly. While I acknowledge that these platforms bring certain benefits, I agree to a large extent that their overall effect on young people is harmful.\n\nThe most serious danger concerns mental health. Teenagers are at an age when they care deeply about what others think of them, and social media exposes them to a constant stream of carefully edited images of other people's lives. Comparing themselves with these unrealistic standards can lead to anxiety and low self-esteem. Online bullying makes matters worse, since hurtful comments can follow a young person home and remain visible to everyone they know.\n\nAnother concern is the sheer amount of time these platforms consume. They are deliberately designed to hold users' attention for as long as possible, and many teenagers find it hard to stop scrolling, even late at night. Hours that could be spent studying, exercising, sleeping or talking face to face with family are lost, and there is growing evidence that concentration suffers as a result.\n\nIt is true that social media also has its advantages. It allows young people to stay in contact with friends, to find others who share their interests and to access educational content free of charge. However, these advantages depend on mature and moderate use, which is precisely what most teenagers find difficult.\n\nIn conclusion, although social media is not harmful in itself, I believe that for the majority of teenagers its risks currently outweigh its benefits. Parents and schools therefore need to set clear limits on screen time and teach young people to use it wisely.",
+     "ph": [
+      [
+       "While I acknowledge that",
+       "dù tôi thừa nhận rằng"
+      ],
+      [
+       "The most serious danger concerns",
+       "mối nguy lớn nhất liên quan đến"
+      ],
+      [
+       "can lead to",
+       "có thể dẫn tới"
+      ],
+      [
+       "low self-esteem",
+       "sự tự ti"
+      ],
+      [
+       "Another concern is",
+       "một mối lo khác là"
+      ],
+      [
+       "there is growing evidence that",
+       "ngày càng có nhiều bằng chứng rằng"
+      ],
+      [
+       "It is true that",
+       "đúng là"
+      ],
+      [
+       "outweigh",
+       "lớn hơn, lấn át"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "de6",
+   "title": "Đề 6",
+   "t1": {
+    "vi": "xin giáo viên cho nộp bài muộn",
+    "kind": "trang trọng",
+    "intro": "You are a student on an English course. You have to hand in an important assignment this Friday, but you will not be able to finish it on time.",
+    "msg": "",
+    "task": "Write an email to your teacher, Ms Baker. In your email, you should:",
+    "points": [
+     "explain why you cannot finish the assignment on time",
+     "say how much of the work you have done so far",
+     "ask for extra time and say when you can hand it in"
+    ],
+    "outline": [
+     "Chào (Dear Ms Baker,) và nêu ngay mục đích: xin thêm thời gian.",
+     "Giải thích lý do cụ thể, trung thực.",
+     "Nói đã làm được phần nào, còn lại phần nào.",
+     "Xin nộp vào ngày nào; hứa hoặc xin lỗi.",
+     "Cảm ơn; Yours sincerely,"
+    ],
+    "b1": {
+     "text": "Dear Ms Baker,\n\nI am writing to ask if I can have more time to finish my assignment. I know that we must hand it in this Friday, but I am afraid I cannot finish it on time.\n\nLast weekend, my mother had an accident and had to stay in hospital for four days. I was with her every day to look after her, so I could not study. She is at home now and feels much better.\n\nI have already read the books and written the first two parts of the assignment. However, I still need to write the last part and check my grammar.\n\nWould it be possible to hand it in next Wednesday instead? I promise that I will not be late again.\n\nThank you for your understanding.\n\nYours sincerely,\nPham Quan",
+     "ph": [
+      [
+       "I am writing to ask if I can",
+       "em viết thư này để xin phép được"
+      ],
+      [
+       "I am afraid I cannot",
+       "em e rằng em không thể"
+      ],
+      [
+       "look after",
+       "chăm sóc"
+      ],
+      [
+       "I have already",
+       "em đã"
+      ],
+      [
+       "Would it be possible to",
+       "liệu em có thể"
+      ],
+      [
+       "Thank you for your understanding",
+       "cảm ơn cô đã thông cảm"
+      ],
+      [
+       "Yours sincerely",
+       "lời chào cuối thư khi biết tên người nhận"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Dear Ms Baker,\n\nI am writing to request a short extension to the deadline for the assignment on urban environmental problems, which is due this Friday.\n\nI am sorry to say that I have fallen behind with my work because of a family emergency. My mother was taken to hospital last weekend following an accident, and as my father is working abroad, I had to stay with her until she was discharged yesterday. I can provide a letter from the hospital if necessary.\n\nSo far, I have completed the research and drafted the introduction and the first main section, which is roughly half of the assignment. What remains is the final section, the conclusion and a careful check of the whole text.\n\nI would be very grateful if you could allow me to submit the work next Wednesday. I apologise for any inconvenience this may cause.\n\nThank you for your understanding.\n\nYours sincerely,\nPham Quan",
+     "ph": [
+      [
+       "to request a short extension",
+       "để xin gia hạn thêm ít ngày"
+      ],
+      [
+       "which is due",
+       "vốn phải nộp vào"
+      ],
+      [
+       "I have fallen behind with",
+       "em đã bị chậm so với tiến độ"
+      ],
+      [
+       "a family emergency",
+       "việc gấp của gia đình"
+      ],
+      [
+       "So far",
+       "cho đến nay"
+      ],
+      [
+       "What remains is",
+       "phần còn lại là"
+      ],
+      [
+       "I would be very grateful if you could",
+       "em rất biết ơn nếu cô có thể"
+      ],
+      [
+       "I apologise for any inconvenience",
+       "em xin lỗi vì sự bất tiện"
+      ]
+     ]
+    }
+   },
+   "t2": {
+    "vi": "lợi và hại của việc nghỉ một năm trước khi vào đại học",
+    "kind": "lợi và hại",
+    "text": "In some countries, young people take a year off between finishing school and starting university in order to work or travel.",
+    "q": "Write an essay to discuss the advantages and disadvantages of taking a year off before university.",
+    "outline": [
+     "Mở bài: giải thích ngắn \"gap year\" là gì, nói bài sẽ bàn lợi và hại.",
+     "Thân bài 1, lợi: biết đời sống thật, tự lập hơn, có thời gian nghĩ nên học gì.",
+     "Thân bài 2, hại: quên kiến thức, tốn tiền, có người không quay lại học.",
+     "Kết bài: ý kiến của mình, điều kiện để một năm nghỉ có ích."
+    ],
+    "b1": {
+     "text": "In some countries, many young people do not go to university immediately after they finish high school. They take a year off to work or travel first. This is called a gap year. It has both advantages and disadvantages, and I will discuss them in this essay.\n\nA gap year has several advantages. Firstly, young people can learn about real life. When they have a job, they learn how to work with other people, how to be on time and how to manage their money. Secondly, travelling helps them to become more independent. They have to solve problems alone, and they can learn about other cultures and practise foreign languages. Thirdly, after twelve years at school, many students feel tired. A year off gives them time to rest and to think about what they really want to study.\n\nHowever, there are also some disadvantages. The first one is that some students may forget what they learned at school, so it is harder for them when they start university. Another disadvantage is the cost. Travelling for a long time is expensive, and not every family can pay for it. Finally, some young people enjoy earning money so much that they do not want to return to studying. They may never go to university.\n\nIn conclusion, a gap year can be a useful experience, but it is not good for everyone. I think it is a good idea only if young people make a clear plan for the year and promise themselves to go back to their studies afterwards.",
+     "ph": [
+      [
+       "take a year off",
+       "nghỉ một năm"
+      ],
+      [
+       "It has both advantages and disadvantages",
+       "việc này có cả lợi và hại"
+      ],
+      [
+       "become more independent",
+       "trở nên tự lập hơn"
+      ],
+      [
+       "Thirdly",
+       "thứ ba"
+      ],
+      [
+       "there are also some disadvantages",
+       "cũng có một số điểm bất lợi"
+      ],
+      [
+       "Another disadvantage is",
+       "một điểm bất lợi khác là"
+      ],
+      [
+       "make a clear plan",
+       "lập một kế hoạch rõ ràng"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Taking a year out between school and university is a well-established tradition in some parts of the world and is becoming more common elsewhere. Like any major decision, it has both benefits and drawbacks, which this essay will consider in turn.\n\nThe principal advantage of a gap year is the maturity it can bring. Whether they spend the time working, volunteering or travelling, young people are forced to manage their own budgets, deal with unfamiliar situations and take responsibility for their decisions. Consequently, they often arrive at university more confident and more motivated than those who come straight from school. A year of work experience can also help them to confirm, or reconsider, their choice of degree, which may prevent an expensive mistake later on.\n\nOn the other hand, a gap year carries certain risks. Students may lose the habit of studying and find it difficult to return to lectures and examinations after twelve months away. There is also the financial side: long-distance travel is costly, and those from less wealthy families may simply be unable to afford it. Furthermore, an unplanned year can easily be wasted, leaving the young person a year behind their classmates with little to show for it.\n\nOn balance, I believe the value of a gap year depends on how it is used. A well-organised year with clear goals can be a real investment in a young person's future, whereas a year spent drifting is likely to do more harm than good.\n\nIn conclusion, a gap year offers independence and direction but may interrupt study and strain family finances. Careful planning is the key to making it worthwhile.",
+     "ph": [
+      [
+       "benefits and drawbacks",
+       "lợi ích và hạn chế"
+      ],
+      [
+       "in turn",
+       "lần lượt"
+      ],
+      [
+       "The principal advantage of",
+       "lợi ích chính của"
+      ],
+      [
+       "Consequently",
+       "do đó"
+      ],
+      [
+       "carries certain risks",
+       "đi kèm một số rủi ro"
+      ],
+      [
+       "Furthermore",
+       "hơn nữa"
+      ],
+      [
+       "On balance",
+       "cân nhắc mọi mặt"
+      ],
+      [
+       "do more harm than good",
+       "hại nhiều hơn lợi"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "de7",
+   "title": "Đề 7",
+   "t1": {
+    "vi": "cảm ơn gia đình chủ nhà sau một khoá học ở Anh",
+    "kind": "thân mật",
+    "intro": "You have just returned home after spending three weeks with a host family, Mr and Mrs Wilson, in Manchester, England, where you were doing a short English course.",
+    "msg": "",
+    "task": "Write a letter to Mr and Mrs Wilson. In your letter, you should:",
+    "points": [
+     "thank them for your stay",
+     "say what you enjoyed most",
+     "invite them to visit you in Vietnam"
+    ],
+    "outline": [
+     "Chào; báo mình đã về nhà an toàn.",
+     "Cảm ơn: họ đã làm gì cho mình, mình cảm thấy thế nào.",
+     "Điều mình thích nhất trong thời gian ở đó, kèm chi tiết.",
+     "Mời họ sang Việt Nam: ở đâu, mình sẽ đưa đi đâu.",
+     "Gửi lời hỏi thăm; lời chào cuối."
+    ],
+    "b1": {
+     "text": "Dear Mr and Mrs Wilson,\n\nI arrived home safely last Sunday.\n\nI am writing to thank you for everything you did for me during my three weeks in Manchester. You were so kind, and I felt like a member of your family. My room was very comfortable, and Mrs Wilson's cooking was wonderful.\n\nI really enjoyed our trip to the Lake District. The mountains and the lakes were beautiful, and I took more than two hundred photos. I also liked our talks at dinner, because they helped me to speak English more easily.\n\nI hope that you can visit Vietnam one day. You can stay at my house, and I will show you my city and cook Vietnamese food for you.\n\nPlease say hello to Lucy for me.\n\nBest wishes,\nHoa",
+     "ph": [
+      [
+       "I am writing to thank you for",
+       "cháu viết thư này để cảm ơn về"
+      ],
+      [
+       "You were so kind",
+       "cô chú thật tốt bụng"
+      ],
+      [
+       "I felt like a member of your family",
+       "cháu thấy mình như người trong nhà"
+      ],
+      [
+       "I really enjoyed",
+       "cháu rất thích"
+      ],
+      [
+       "I hope that you can",
+       "cháu mong cô chú có thể"
+      ],
+      [
+       "Please say hello to",
+       "cho cháu gửi lời chào"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Dear Mr and Mrs Wilson,\n\nI just wanted to let you know that I got home safely, and to thank you both for the wonderful three weeks I spent with you in Manchester.\n\nFrom the moment I arrived, you made me feel completely at home. I'm especially grateful for the patience you showed whenever I struggled to find the right words; my English has improved far more than I expected, and that is largely thanks to our long conversations over dinner.\n\nThe highlight of my stay was definitely our weekend in the Lake District. I had never seen such breathtaking scenery, and I've already shown the photos to everyone here.\n\nIt would be lovely if you could come to Vietnam one day. You would be very welcome to stay with us, and it would be my pleasure to show you around and introduce you to my family.\n\nPlease give my love to Lucy.\n\nWith best wishes,\nHoa",
+     "ph": [
+      [
+       "I just wanted to let you know that",
+       "cháu chỉ muốn báo để cô chú biết rằng"
+      ],
+      [
+       "you made me feel completely at home",
+       "cô chú làm cháu thấy thoải mái như ở nhà"
+      ],
+      [
+       "I'm especially grateful for",
+       "cháu đặc biệt biết ơn về"
+      ],
+      [
+       "largely thanks to",
+       "phần lớn là nhờ"
+      ],
+      [
+       "The highlight of my stay was",
+       "điều đáng nhớ nhất trong chuyến đi là"
+      ],
+      [
+       "breathtaking scenery",
+       "phong cảnh đẹp đến ngỡ ngàng"
+      ],
+      [
+       "It would be lovely if you could",
+       "thật tuyệt nếu cô chú có thể"
+      ],
+      [
+       "it would be my pleasure to",
+       "cháu rất vui được"
+      ]
+     ]
+    }
+   },
+   "t2": {
+    "vi": "vì sao sinh viên bị căng thẳng và cách giảm bớt",
+    "kind": "nguyên nhân và giải pháp",
+    "text": "Many university students today suffer from high levels of stress.",
+    "q": "What do you think are the causes of this? What can be done to reduce the problem?",
+    "outline": [
+     "Mở bài: nêu vấn đề, nói bài sẽ bàn nguyên nhân và cách giải quyết.",
+     "Thân bài 1, nguyên nhân: áp lực thi cử; tiền bạc và việc làm thêm; sống xa nhà.",
+     "Thân bài 2, giải pháp: sinh viên sắp xếp thời gian, tập thể dục; nhà trường tư vấn, cấp học bổng.",
+     "Kết bài: tóm lại nguyên nhân chính và hướng giải quyết."
+    ],
+    "b1": {
+     "text": "Nowadays, many university students feel stressed. They often look tired and worried, and some of them even become ill. In this essay, I will explain why this happens and what we can do about it.\n\nI think there are three main reasons for this problem. The first reason is the pressure of exams. Students have to study many subjects at the same time, and they are afraid of getting low marks. The second reason is money. University fees are high, and living in a big city is expensive. Therefore, a lot of students have part-time jobs in the evening, and they do not have enough time to rest. The third reason is that many students live far from their families. They feel lonely, and they have nobody to talk to when they have problems.\n\nThere are several ways to reduce stress. First of all, students should plan their time carefully. If they study a little every day, they will not have to stay up all night before an exam. They should also do some exercise, such as jogging or playing badminton, because it helps them to relax and sleep better. In addition, universities should help their students. For example, they can offer free advice from a counsellor and give more scholarships to poor students. Finally, students should call their parents often and make new friends by joining clubs.\n\nIn conclusion, exams, money problems and living away from home are the main causes of stress among students. However, good habits and support from universities and families can make student life much easier.",
+     "ph": [
+      [
+       "I will explain why this happens",
+       "tôi sẽ giải thích vì sao có chuyện này"
+      ],
+      [
+       "there are three main reasons for",
+       "có ba lý do chính cho"
+      ],
+      [
+       "the pressure of exams",
+       "áp lực thi cử"
+      ],
+      [
+       "Therefore",
+       "vì thế"
+      ],
+      [
+       "There are several ways to",
+       "có một số cách để"
+      ],
+      [
+       "First of all",
+       "trước hết"
+      ],
+      [
+       "stay up all night",
+       "thức suốt đêm"
+      ],
+      [
+       "are the main causes of",
+       "là những nguyên nhân chính của"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "University is often described as the best time of a person's life, yet surveys repeatedly show that a large number of students experience serious stress. This essay will look at the reasons behind this and propose some possible solutions.\n\nOne major source of stress is academic pressure. Students are expected to meet frequent deadlines, sit demanding examinations and maintain high grades in order to compete for a limited number of good jobs. Financial difficulties add to the burden. Tuition fees and rent have risen sharply, so many students take on part-time work, which leaves them with less time to study and even less time to rest. On top of this, those who have moved away from home for the first time may feel isolated and homesick, without the family support they have always relied on.\n\nFortunately, there is much that can be done. Universities should make counselling services easy to access and ensure that students know about them from their first week. Simply knowing that help is available can make a real difference. Lecturers could also coordinate deadlines so that several major assignments do not fall on the same day. As for students themselves, learning to manage their time is essential: a realistic weekly plan that includes exercise, sleep and social activities is far healthier than last-minute revision through the night. Finally, governments could ease financial pressure by expanding grants and low-interest loans.\n\nIn conclusion, student stress stems mainly from heavy workloads, money worries and loneliness. If universities, governments and students each play their part, the problem can be considerably reduced, allowing young people to enjoy their studies as well as succeed in them.",
+     "ph": [
+      [
+       "the reasons behind this",
+       "những lý do đằng sau việc này"
+      ],
+      [
+       "One major source of stress is",
+       "một nguồn gây căng thẳng lớn là"
+      ],
+      [
+       "meet frequent deadlines",
+       "kịp các hạn nộp bài dồn dập"
+      ],
+      [
+       "add to the burden",
+       "làm gánh nặng thêm nặng"
+      ],
+      [
+       "On top of this",
+       "thêm vào đó"
+      ],
+      [
+       "there is much that can be done",
+       "có nhiều việc có thể làm"
+      ],
+      [
+       "stems mainly from",
+       "chủ yếu bắt nguồn từ"
+      ],
+      [
+       "play their part",
+       "làm phần việc của mình"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "de8",
+   "title": "Đề 8",
+   "t1": {
+    "vi": "nhờ khách sạn tìm món đồ để quên",
+    "kind": "trang trọng",
+    "intro": "Last weekend, you stayed at the Riverside Hotel in Hoi An. After you got home, you realised that you had left something in your room.",
+    "msg": "",
+    "task": "Write an email to the hotel manager. In your email, you should:",
+    "points": [
+     "give details of your stay",
+     "describe the item you left behind",
+     "say what you would like the hotel to do"
+    ],
+    "outline": [
+     "Chào trang trọng; nêu lý do viết thư.",
+     "Thông tin lưu trú: phòng số mấy, từ ngày nào đến ngày nào, tên người đặt.",
+     "Tả món đồ: màu, chất liệu, dấu riêng; có thể để quên ở đâu; vì sao nó quan trọng.",
+     "Nhờ khách sạn tìm và gửi lại; nói mình trả phí gửi.",
+     "Cảm ơn; kết thư trang trọng."
+    ],
+    "b1": {
+     "text": "Dear Sir or Madam,\n\nI am writing to ask for your help. I stayed at your hotel last weekend, and I think I left my watch in my room.\n\nI stayed in room 305 from Friday 12 to Sunday 14 June. My name is Nguyen Van Binh.\n\nThe watch is silver with a black leather strap, and there is a small letter B on the back. I think I left it on the table next to the bed or in the bathroom. It is not very expensive, but it was a present from my father, so it is very important to me.\n\nCould you please ask your staff to look for it? If you find it, please send it to my address in Hue. I will pay for the postage.\n\nThank you very much for your help.\n\nYours faithfully,\nNguyen Van Binh",
+     "ph": [
+      [
+       "I am writing to ask for your help",
+       "tôi viết thư này để nhờ quý khách sạn giúp"
+      ],
+      [
+       "I think I left",
+       "tôi nghĩ tôi đã để quên"
+      ],
+      [
+       "next to",
+       "bên cạnh"
+      ],
+      [
+       "it is very important to me",
+       "nó rất quan trọng với tôi"
+      ],
+      [
+       "Could you please",
+       "xin vui lòng"
+      ],
+      [
+       "I will pay for the postage",
+       "tôi sẽ trả phí gửi"
+      ],
+      [
+       "Thank you very much for your help",
+       "cảm ơn quý khách sạn rất nhiều"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Dear Sir or Madam,\n\nI was a guest at your hotel last weekend, and I am writing in the hope that you can help me recover a watch which I believe I left behind.\n\nI stayed in room 305 from 12 to 14 June, and the reservation was made under the name Nguyen Van Binh.\n\nIt is a silver watch with a black leather strap, and my initial, B, is engraved on the back. I probably left it on the bedside table or beside the washbasin. Although it is not particularly valuable, it has great sentimental value, as it was a gift from my late father.\n\nI would be extremely grateful if you could ask the housekeeping staff whether it has been found. If so, could you possibly send it to me by registered post? I would, of course, be happy to cover the cost.\n\nI look forward to hearing from you.\n\nYours faithfully,\nNguyen Van Binh",
+     "ph": [
+      [
+       "in the hope that",
+       "với hy vọng rằng"
+      ],
+      [
+       "left behind",
+       "để quên lại"
+      ],
+      [
+       "under the name",
+       "dưới tên"
+      ],
+      [
+       "is engraved on",
+       "được khắc trên"
+      ],
+      [
+       "sentimental value",
+       "giá trị kỷ niệm"
+      ],
+      [
+       "I would be extremely grateful if you could",
+       "tôi vô cùng biết ơn nếu quý khách sạn có thể"
+      ],
+      [
+       "could you possibly",
+       "liệu quý khách sạn có thể"
+      ],
+      [
+       "cover the cost",
+       "chịu chi phí"
+      ]
+     ]
+    }
+   },
+   "t2": {
+    "vi": "có nên nuôi nhốt động vật hoang dã trong vườn thú",
+    "kind": "bàn hai quan điểm",
+    "text": "Some people think that keeping wild animals in zoos is cruel. Others believe that zoos play an important role in protecting animals and educating the public.",
+    "q": "Discuss both views and give your own opinion.",
+    "outline": [
+     "Mở bài: nêu hai quan điểm, nói bài sẽ bàn cả hai.",
+     "Thân bài 1, vườn thú là tàn nhẫn: thiếu không gian, sống không tự nhiên, khí hậu không hợp.",
+     "Thân bài 2, vườn thú có ích: bảo vệ loài sắp tuyệt chủng, giúp mọi người hiểu về động vật.",
+     "Ý kiến của mình: vẫn cần vườn thú, với điều kiện gì.",
+     "Kết bài: tóm lại."
+    ],
+    "b1": {
+     "text": "Zoos are popular places for families in many cities. However, people have different ideas about them. Some people say that it is cruel to keep wild animals in zoos, while others think that zoos are useful. In this essay, I will discuss both views and give my own opinion.\n\nOn the one hand, some people believe that zoos are bad for animals. Wild animals such as lions, elephants and bears need a lot of space to run and hunt. In a zoo, they have to live in small cages, and they cannot behave in a natural way. As a result, many of them become bored, unhappy or ill. In addition, some animals come from cold countries, so the hot weather in a tropical zoo is very difficult for them.\n\nOn the other hand, other people think that zoos are important. Firstly, zoos protect animals that are in danger. In the wild, many animals are killed by hunters or lose their homes when forests are cut down. In a zoo, they are safe, and they have enough food and good doctors. Secondly, zoos teach people about animals. When children see a real tiger or giraffe, they learn more than from books or television, and they understand why we must protect nature.\n\nIn my opinion, zoos are still necessary, but they must take good care of their animals. They should give the animals large areas with trees and water, not small cages.\n\nIn conclusion, zoos have both good and bad sides. I believe that good zoos can help animals and people at the same time.",
+     "ph": [
+      [
+       "people have different ideas about",
+       "mọi người có ý kiến khác nhau về"
+      ],
+      [
+       "I will discuss both views",
+       "tôi sẽ bàn về cả hai quan điểm"
+      ],
+      [
+       "some people believe that",
+       "một số người tin rằng"
+      ],
+      [
+       "in a natural way",
+       "một cách tự nhiên"
+      ],
+      [
+       "other people think that",
+       "những người khác lại nghĩ rằng"
+      ],
+      [
+       "animals that are in danger",
+       "các loài vật đang gặp nguy hiểm"
+      ],
+      [
+       "take good care of",
+       "chăm sóc tốt cho"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "The question of whether wild animals should be kept in zoos has been debated for decades. Critics regard zoos as little more than prisons, while supporters see them as centres of conservation and education. This essay will examine both positions before presenting my own.\n\nOpponents of zoos argue that captivity is fundamentally unnatural. Animals that would normally roam across vast territories are confined to enclosures a tiny fraction of that size, and many display signs of distress, such as pacing endlessly up and down. Moreover, they are deprived of the opportunity to hunt, migrate or choose a mate, behaviour that is essential to their well-being. From this point of view, using living creatures for human entertainment cannot be justified.\n\nSupporters, by contrast, emphasise the contribution that modern zoos make to conservation. Breeding programmes have saved several species from extinction, and some animals have even been successfully returned to the wild. Zoos also fund research and give millions of visitors, particularly children, a direct experience of wildlife that no documentary can match. This experience, it is argued, makes people more likely to support the protection of natural habitats.\n\nIn my view, both sides have a point, and the real issue is the quality of the zoo. Institutions that keep animals in cramped cages purely for profit should be closed, since they contribute nothing to conservation. However, well-run zoos with spacious, natural enclosures and serious conservation programmes deserve our support, at least until the threats facing wild habitats have been reduced.\n\nIn conclusion, although keeping animals in captivity is far from ideal, I believe responsible zoos do more good than harm and remain necessary in today's world.",
+     "ph": [
+      [
+       "has been debated for decades",
+       "đã được tranh luận hàng chục năm"
+      ],
+      [
+       "Opponents of zoos argue that",
+       "những người phản đối vườn thú cho rằng"
+      ],
+      [
+       "are deprived of",
+       "bị tước mất"
+      ],
+      [
+       "From this point of view",
+       "theo cách nhìn này"
+      ],
+      [
+       "by contrast",
+       "ngược lại"
+      ],
+      [
+       "saved several species from extinction",
+       "cứu một số loài khỏi tuyệt chủng"
+      ],
+      [
+       "it is argued",
+       "theo lập luận của họ"
+      ],
+      [
+       "both sides have a point",
+       "cả hai bên đều có lý"
+      ],
+      [
+       "is far from ideal",
+       "còn xa mới lý tưởng"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "de9",
+   "title": "Đề 9",
+   "t1": {
+    "vi": "khuyên bạn chuẩn bị cho buổi phỏng vấn xin việc đầu tiên",
+    "kind": "thân mật",
+    "intro": "Your English-speaking friend, David, has his first job interview next week and has written to ask for your advice. Read part of his email below.",
+    "msg": "I've got an interview at a travel company next Tuesday, and I'm really nervous because it's my first one. How should I prepare? What should I wear? And what can I do to stop feeling so nervous?",
+    "task": "Write an email responding to David.",
+    "points": [],
+    "outline": [
+     "Chào, chúc mừng bạn được gọi phỏng vấn.",
+     "Trả lời câu 1: chuẩn bị gì (tìm hiểu công ty, tập trả lời câu hỏi).",
+     "Trả lời câu 2: nên mặc gì.",
+     "Trả lời câu 3: làm gì để bớt run.",
+     "Chúc may mắn; lời chào cuối."
+    ],
+    "b1": {
+     "text": "Hi David,\n\nThanks for your email. Congratulations on getting the interview! I had my first one last year, so I understand how you feel.\n\nFirst, you should read about the company on its website. Find out what tours they sell and who their customers are. You should also practise answering common questions, such as \"Why do you want this job?\" You can practise with a friend or in front of a mirror.\n\nFor clothes, I think you should wear a white shirt and dark trousers. They look smart, and you will feel more confident.\n\nIf you feel nervous, go to bed early the night before and arrive fifteen minutes early. Before you go in, breathe slowly and smile.\n\nI am sure you will do well. Good luck, and tell me how it goes!\n\nBest wishes,\nLinh",
+     "ph": [
+      [
+       "Congratulations on",
+       "chúc mừng bạn về việc"
+      ],
+      [
+       "I understand how you feel",
+       "mình hiểu cảm giác của bạn"
+      ],
+      [
+       "you should",
+       "bạn nên"
+      ],
+      [
+       "Find out",
+       "tìm hiểu"
+      ],
+      [
+       "If you feel nervous",
+       "nếu bạn thấy hồi hộp"
+      ],
+      [
+       "I am sure you will do well",
+       "mình tin là bạn sẽ làm tốt"
+      ],
+      [
+       "Good luck",
+       "chúc may mắn"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Hi David,\n\nCongratulations on getting an interview! It's perfectly normal to be nervous before your first one, but a bit of preparation will make all the difference.\n\nIf I were you, I'd start by finding out as much as possible about the company: what kind of trips they offer, who their customers are and what makes them different from their competitors. Then think of two or three examples from your studies or part-time jobs that show you're reliable and good with people. It's also a good idea to prepare a couple of questions to ask them at the end.\n\nAs for clothes, you can't go wrong with a plain shirt and smart trousers.\n\nTo calm your nerves, try rehearsing your answers out loud with a friend, and get there early so you're not rushing. Remember, they wouldn't have invited you if they weren't interested.\n\nFingers crossed, and let me know how it goes!\n\nAll the best,\nLinh",
+     "ph": [
+      [
+       "It's perfectly normal to",
+       "hoàn toàn bình thường khi"
+      ],
+      [
+       "will make all the difference",
+       "sẽ tạo nên khác biệt lớn"
+      ],
+      [
+       "If I were you, I'd",
+       "nếu mình là bạn, mình sẽ"
+      ],
+      [
+       "It's also a good idea to",
+       "cũng nên"
+      ],
+      [
+       "you can't go wrong with",
+       "chọn cái này thì không sợ sai"
+      ],
+      [
+       "To calm your nerves",
+       "để bớt hồi hộp"
+      ],
+      [
+       "Fingers crossed",
+       "mình cầu mong bạn gặp may"
+      ]
+     ]
+    }
+   },
+   "t2": {
+    "vi": "lợi và hại khi nhiều thế hệ sống chung một nhà",
+    "kind": "lợi và hại",
+    "text": "In many countries, it is common for several generations of a family, such as grandparents, parents and children, to live together in one house.",
+    "q": "Write an essay to discuss the advantages and disadvantages of this way of living.",
+    "outline": [
+     "Mở bài: nêu hiện tượng, nói bài sẽ bàn lợi và hại.",
+     "Thân bài 1, lợi: giúp đỡ nhau (trông cháu, chăm ông bà), tiết kiệm, cháu học được từ ông bà.",
+     "Thân bài 2, hại: thiếu riêng tư, khác biệt suy nghĩ giữa các thế hệ dễ gây mâu thuẫn.",
+     "Kết bài: tóm lại và nêu ý kiến của mình."
+    ],
+    "b1": {
+     "text": "In Vietnam and many other Asian countries, grandparents, parents and children often live together in the same house. This way of living has been common for a long time. In this essay, I will discuss its advantages and disadvantages.\n\nThere are several advantages when many generations live together. First, family members can help each other. Grandparents can look after the young children when the parents are at work, and the parents can take care of the grandparents when they are old or ill. Second, it saves money. The family pays for only one house, and they share the cost of food, electricity and water. Third, children can learn a lot from their grandparents. They hear stories about the past, and they learn to respect older people. The grandparents are also happier because they do not feel lonely.\n\nHowever, this way of living also has some disadvantages. The biggest problem is that there is not much privacy. When seven or eight people live in a small house, it is noisy, and nobody has a quiet place to work or rest. Another problem is that old and young people often think differently. For example, grandparents and parents may not agree about how to bring up the children or how to spend money. These differences can cause arguments in the family.\n\nIn conclusion, living with several generations has both good and bad points. In my opinion, the advantages are greater, because family members can support each other every day. However, everyone in the house should listen to the others and respect their habits.",
+     "ph": [
+      [
+       "This way of living",
+       "cách sống này"
+      ],
+      [
+       "There are several advantages",
+       "có một số điểm lợi"
+      ],
+      [
+       "help each other",
+       "giúp đỡ lẫn nhau"
+      ],
+      [
+       "it saves money",
+       "cách này tiết kiệm tiền"
+      ],
+      [
+       "The biggest problem is that",
+       "vấn đề lớn nhất là"
+      ],
+      [
+       "bring up the children",
+       "nuôi dạy con cái"
+      ],
+      [
+       "can cause arguments",
+       "có thể gây ra cãi vã"
+      ],
+      [
+       "the advantages are greater",
+       "cái lợi nhiều hơn"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "The extended family, in which three or even four generations share a single home, remains the norm in many parts of the world, although it is gradually giving way to smaller households. This arrangement has clear strengths as well as some undeniable weaknesses.\n\nPerhaps the greatest benefit is mutual support. Grandparents frequently take on childcare, which allows both parents to work and spares the family the cost of a nursery. In return, elderly relatives are cared for at home instead of facing loneliness or being placed in a care home. There are economic advantages too: housing costs and household bills are shared, which is particularly valuable where property prices are high. Furthermore, children who grow up surrounded by older relatives tend to develop strong family bonds and absorb traditional values naturally. The older generation benefits as well, since daily contact with grandchildren keeps them active and gives them a sense of purpose.\n\nNevertheless, living at such close quarters is not without its difficulties. Privacy is limited, and young couples in particular may feel that they have little control over their own lives. Differences in attitude between the generations, for instance over how children should be raised or how money ought to be spent, can easily lead to tension. In addition, the burden of housework and caring for elderly relatives often falls unfairly on one person, usually the wife or daughter-in-law.\n\nIn conclusion, multi-generational living provides practical help, financial savings and emotional closeness, but at the cost of privacy and occasional conflict. In my view, it works well when the house is large enough to give each generation its own space and when family members are willing to compromise.",
+     "ph": [
+      [
+       "remains the norm",
+       "vẫn là điều thường thấy"
+      ],
+      [
+       "is gradually giving way to",
+       "đang dần nhường chỗ cho"
+      ],
+      [
+       "Perhaps the greatest benefit is",
+       "có lẽ lợi ích lớn nhất là"
+      ],
+      [
+       "In return",
+       "đổi lại"
+      ],
+      [
+       "tend to",
+       "thường có xu hướng"
+      ],
+      [
+       "is not without its difficulties",
+       "không phải không có khó khăn"
+      ],
+      [
+       "can easily lead to tension",
+       "dễ dẫn tới căng thẳng"
+      ],
+      [
+       "at the cost of",
+       "với cái giá là"
+      ],
+      [
+       "are willing to compromise",
+       "sẵn lòng nhường nhịn nhau"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "de10",
+   "title": "Đề 10",
+   "t1": {
+    "vi": "xin làm tình nguyện viên tại một lễ hội quốc tế",
+    "kind": "trang trọng",
+    "intro": "You have seen the following notice on your university website.",
+    "msg": "Volunteers wanted! We need English-speaking volunteers to welcome visitors and give information at the International Food Festival in Da Nang from 20 to 22 July. Write to Ms Emma Clark, Volunteer Coordinator, and tell us about yourself.",
+    "task": "Write a letter to Ms Clark. In your letter, you should:",
+    "points": [
+     "say why you want to be a volunteer at the festival",
+     "describe your English ability and any useful experience",
+     "say when you are available"
+    ],
+    "outline": [
+     "Chào (Dear Ms Clark,); nêu mục đích: xin làm tình nguyện viên, biết tin ở đâu.",
+     "Giới thiệu mình và lý do muốn tham gia.",
+     "Trình độ tiếng Anh và kinh nghiệm liên quan.",
+     "Thời gian mình có thể làm.",
+     "Kết thư: I look forward to hearing from you. Yours sincerely,"
+    ],
+    "b1": {
+     "text": "Dear Ms Clark,\n\nI am writing to apply to be a volunteer at the International Food Festival in Da Nang in July. I saw your notice on my university website yesterday.\n\nI am a third-year student of tourism at Da Nang University. I would like to be a volunteer because I love meeting people from other countries and I want to practise my English.\n\nI have studied English for ten years, and I can speak it quite well. Last summer, I worked as a waiter at a hotel near the beach for two months, so I have some experience of helping foreign visitors.\n\nI am free on all three days of the festival, from 20 to 22 July. I can work in the morning or in the evening.\n\nI look forward to hearing from you.\n\nYours sincerely,\nDo Thanh Tung",
+     "ph": [
+      [
+       "I am writing to apply to be",
+       "tôi viết thư này để xin làm"
+      ],
+      [
+       "I saw your notice",
+       "tôi đã thấy thông báo của cô"
+      ],
+      [
+       "I would like to be a volunteer because",
+       "tôi muốn làm tình nguyện viên vì"
+      ],
+      [
+       "I have some experience of",
+       "tôi có chút kinh nghiệm về"
+      ],
+      [
+       "I am free on",
+       "tôi rảnh vào"
+      ],
+      [
+       "I look forward to hearing from you",
+       "tôi mong nhận được hồi âm"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Dear Ms Clark,\n\nI am writing in response to the notice on my university website inviting applications for volunteers at the International Food Festival in July.\n\nI am a third-year tourism student at Da Nang University, and I am eager to gain practical experience of working at an international event. I am also a keen cook with a real interest in the cuisines of other countries.\n\nI have a good command of English, having recently obtained a B2 certificate, and I am used to dealing with visitors from abroad. Last summer I spent two months working at the reception desk of a beach resort, where I answered guests' enquiries and helped to organise local tours.\n\nI would be available throughout the festival, from 20 to 22 July, and could also attend any training sessions beforehand.\n\nI would welcome the opportunity to discuss my application further and look forward to hearing from you.\n\nYours sincerely,\nDo Thanh Tung",
+     "ph": [
+      [
+       "in response to",
+       "để đáp lại"
+      ],
+      [
+       "I am eager to gain practical experience",
+       "tôi rất mong có thêm kinh nghiệm thực tế"
+      ],
+      [
+       "a good command of English",
+       "khả năng tiếng Anh tốt"
+      ],
+      [
+       "I am used to dealing with",
+       "tôi đã quen làm việc với"
+      ],
+      [
+       "I would be available",
+       "tôi có thể tham gia"
+      ],
+      [
+       "I would welcome the opportunity to",
+       "tôi rất mong có cơ hội được"
+      ],
+      [
+       "Yours sincerely",
+       "lời chào cuối thư khi biết tên người nhận"
+      ]
+     ]
+    }
+   },
+   "t2": {
+    "vi": "rô-bốt và trí tuệ nhân tạo làm thay việc của con người: tốt hay xấu",
+    "kind": "nêu quan điểm",
+    "text": "In the future, more and more jobs that are done by people today will be done by robots and artificial intelligence.",
+    "q": "Do you think this is a positive or a negative development?",
+    "outline": [
+     "Mở bài: nêu xu hướng và quan điểm của mình (tốt nhiều hơn hay xấu nhiều hơn).",
+     "Thân bài 1: rô-bốt làm việc nguy hiểm, nhàm chán thay người.",
+     "Thân bài 2: làm nhanh, giá rẻ hơn, con người có thêm thời gian.",
+     "Đoạn nhượng bộ: nhiều người lo mất việc; cần đào tạo lại, dạy kỹ năng mới.",
+     "Kết bài: nhắc lại quan điểm kèm điều kiện."
+    ],
+    "b1": {
+     "text": "Today, robots and computers can do many jobs that people did in the past. For example, robots build cars in factories, and machines sell tickets at stations. In the future, they will do even more jobs. In my opinion, this change has more good points than bad points.\n\nFirstly, robots can do dangerous and boring work for us. They can work in mines, in very hot factories or with dangerous chemicals, so fewer people will be hurt at work. Robots also do not get tired, so they can do the same thing all day without making mistakes.\n\nSecondly, robots and computers work very fast, so companies can make more products at a lower cost. As a result, things such as phones, clothes and food will be cheaper for everyone. People may also work fewer hours and have more free time for their families and hobbies.\n\nHowever, I understand why many people are worried. Drivers, factory workers and shop assistants may lose their jobs, and it is not easy for older workers to find new ones. This is a serious problem. To solve it, governments and companies should give workers free training so that they can learn new skills. Schools should also teach students how to use new technology and how to think in a creative way, because robots cannot do these things well.\n\nIn conclusion, I believe that robots will make our lives better, safer and more comfortable. However, we must prepare for this change carefully so that nobody is left without a job.",
+     "ph": [
+      [
+       "this change has more good points than bad points",
+       "thay đổi này có nhiều mặt tốt hơn mặt xấu"
+      ],
+      [
+       "without making mistakes",
+       "mà không mắc lỗi"
+      ],
+      [
+       "at a lower cost",
+       "với chi phí thấp hơn"
+      ],
+      [
+       "I understand why many people are worried",
+       "tôi hiểu vì sao nhiều người lo lắng"
+      ],
+      [
+       "lose their jobs",
+       "mất việc"
+      ],
+      [
+       "learn new skills",
+       "học kỹ năng mới"
+      ],
+      [
+       "prepare for this change",
+       "chuẩn bị cho thay đổi này"
+      ]
+     ]
+    },
+    "b2": {
+     "text": "Advances in robotics and artificial intelligence mean that an increasing share of the work currently performed by humans is likely to be automated in the coming decades. Although this prospect causes understandable anxiety, I believe that it is, on the whole, a positive development, provided that it is managed sensibly.\n\nTo begin with, machines are ideally suited to tasks that are dangerous, exhausting or repetitive. Handing these over to robots will reduce workplace accidents and free people from jobs that few would choose to do. Automation also raises productivity: goods and services can be produced more quickly, more accurately and at lower cost, which ultimately benefits consumers. In fields such as medicine, artificial intelligence is already helping doctors to detect diseases earlier than was previously possible.\n\nHistory also suggests that fears of mass unemployment are exaggerated. Every major wave of technology, from the steam engine to the computer, has destroyed certain occupations while creating entirely new ones. There is little reason to think that this time will be different, and demand is already growing for people who can design, maintain and supervise intelligent systems.\n\nThat said, the transition will not be painless. Workers whose skills become outdated may struggle to find new employment, and without intervention the gap between rich and poor could widen. Governments must therefore invest heavily in retraining and ensure that education systems emphasise creativity, critical thinking and social skills, which machines cannot easily replace.\n\nIn conclusion, automation promises safer work, greater prosperity and new kinds of jobs. As long as societies support those who are affected by the change, I am convinced that its benefits will far exceed its costs.",
+     "ph": [
+      [
+       "on the whole",
+       "nhìn chung"
+      ],
+      [
+       "provided that",
+       "với điều kiện là"
+      ],
+      [
+       "To begin with",
+       "trước hết"
+      ],
+      [
+       "are ideally suited to",
+       "rất phù hợp với"
+      ],
+      [
+       "History also suggests that",
+       "lịch sử cũng cho thấy rằng"
+      ],
+      [
+       "There is little reason to think that",
+       "không có nhiều lý do để nghĩ rằng"
+      ],
+      [
+       "That said",
+       "dù vậy"
+      ],
+      [
+       "the gap between rich and poor",
+       "khoảng cách giàu nghèo"
+      ],
+      [
+       "As long as",
+       "miễn là"
+      ],
+      [
+       "I am convinced that",
+       "tôi tin chắc rằng"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "vocab": [
+  {
+   "id": "thu",
+   "title": "Viết thư",
+   "level": "B1",
+   "words": [
+    {
+     "w": "I am writing to",
+     "pos": "phr",
+     "ipa": "/aɪ əm ˈraɪtɪŋ tə/",
+     "vi": "tôi viết thư này để",
+     "ex": "I am writing to ask about your English course."
+    },
+    {
+     "w": "thank you for",
+     "pos": "phr",
+     "ipa": "/ˈθæŋk ju fə(r)/",
+     "vi": "cảm ơn bạn vì",
+     "ex": "Thank you for your invitation."
+    },
+    {
+     "w": "hear from you",
+     "pos": "phr",
+     "ipa": "/ˈhɪə frəm ju/",
+     "vi": "nhận tin của bạn",
+     "ex": "I hope to hear from you soon."
+    },
+    {
+     "w": "enquire",
+     "pos": "v",
+     "ipa": "/ɪnˈkwaɪə(r)/",
+     "vi": "hỏi thông tin",
+     "ex": "I would like to enquire about the price."
+    },
+    {
+     "w": "grateful",
+     "pos": "adj",
+     "ipa": "/ˈɡreɪtfl/",
+     "vi": "biết ơn",
+     "ex": "I would be grateful if you could send me the form."
+    },
+    {
+     "w": "I would appreciate",
+     "pos": "phr",
+     "ipa": "/aɪ wʊd əˈpriːʃieɪt/",
+     "vi": "tôi sẽ rất cảm kích",
+     "ex": "I would appreciate a quick reply."
+    },
+    {
+     "w": "inconvenience",
+     "pos": "n",
+     "ipa": "/ˌɪnkənˈviːniəns/",
+     "vi": "sự bất tiện",
+     "ex": "I am sorry for the inconvenience."
+    },
+    {
+     "w": "unfortunately",
+     "pos": "adv",
+     "ipa": "/ʌnˈfɔːtʃənətli/",
+     "vi": "thật không may",
+     "ex": "Unfortunately, I cannot come to your party."
+    },
+    {
+     "w": "let me know",
+     "pos": "phr",
+     "ipa": "/ˌlet mi ˈnəʊ/",
+     "vi": "cho tôi biết",
+     "ex": "Please let me know your decision."
+    },
+    {
+     "w": "attach",
+     "pos": "v",
+     "ipa": "/əˈtætʃ/",
+     "vi": "đính kèm",
+     "ex": "I attach a copy of the receipt."
+    },
+    {
+     "w": "refund",
+     "pos": "n",
+     "ipa": "/ˈriːfʌnd/",
+     "vi": "tiền hoàn lại",
+     "ex": "I would like a full refund."
+    },
+    {
+     "w": "best wishes",
+     "pos": "phr",
+     "ipa": "/ˌbest ˈwɪʃɪz/",
+     "vi": "lời chúc tốt đẹp (kết thư)",
+     "ex": "Best wishes to you and your family."
+    },
+    {
+     "w": "yours faithfully",
+     "pos": "phr",
+     "ipa": "/ˌjɔːz ˈfeɪθfəli/",
+     "vi": "trân trọng (kết thư trang trọng)",
+     "ex": "We write Yours faithfully after Dear Sir or Madam."
+    },
+    {
+     "w": "yours sincerely",
+     "pos": "phr",
+     "ipa": "/ˌjɔːz sɪnˈsɪəli/",
+     "vi": "trân trọng (khi biết tên người nhận)",
+     "ex": "We write Yours sincerely after Dear Mr Brown."
+    }
+   ]
+  },
+  {
+   "id": "luan",
+   "title": "Bài luận",
+   "level": "B1–B2",
+   "words": [
+    {
+     "w": "nowadays",
+     "pos": "adv",
+     "ipa": "/ˈnaʊədeɪz/",
+     "vi": "ngày nay",
+     "ex": "Nowadays, most people have a mobile phone."
+    },
+    {
+     "w": "firstly",
+     "pos": "adv",
+     "ipa": "/ˈfɜːstli/",
+     "vi": "thứ nhất",
+     "ex": "Firstly, it is cheaper."
+    },
+    {
+     "w": "furthermore",
+     "pos": "adv",
+     "ipa": "/ˌfɜːðəˈmɔː(r)/",
+     "vi": "hơn nữa",
+     "ex": "Furthermore, it saves a lot of time."
+    },
+    {
+     "w": "such as",
+     "pos": "phr",
+     "ipa": "/ˈsʌtʃ əz/",
+     "vi": "chẳng hạn như",
+     "ex": "I like sports such as football and tennis."
+    },
+    {
+     "w": "in conclusion",
+     "pos": "phr",
+     "ipa": "/ɪn kənˈkluːʒn/",
+     "vi": "kết luận lại",
+     "ex": "In conclusion, both ideas have good points."
+    },
+    {
+     "w": "one reason is that",
+     "pos": "phr",
+     "ipa": "/wʌn ˈriːzn ɪz ðət/",
+     "vi": "một lý do là",
+     "ex": "One reason is that cities have more jobs."
+    },
+    {
+     "w": "as well as",
+     "pos": "phr",
+     "ipa": "/əz ˈwel əz/",
+     "vi": "cũng như",
+     "ex": "It is good for the body as well as the mind."
+    },
+    {
+     "w": "instead of",
+     "pos": "phr",
+     "ipa": "/ɪnˈsted əv/",
+     "vi": "thay vì",
+     "ex": "Many people shop online instead of going to shops."
+    },
+    {
+     "w": "on the one hand",
+     "pos": "phr",
+     "ipa": "/ɒn ðə ˈwʌn hænd/",
+     "vi": "một mặt",
+     "ex": "On the one hand, it is very convenient."
+    },
+    {
+     "w": "disadvantage",
+     "pos": "n",
+     "ipa": "/ˌdɪsədˈvɑːntɪdʒ/",
+     "vi": "bất lợi",
+     "ex": "The main disadvantage is the cost."
+    },
+    {
+     "w": "it is clear that",
+     "pos": "phr",
+     "ipa": "/ɪt ɪz ˈklɪə ðət/",
+     "vi": "rõ ràng là",
+     "ex": "It is clear that the problem is serious."
+    },
+    {
+     "w": "due to",
+     "pos": "prep",
+     "ipa": "/ˈdjuː tə/",
+     "vi": "do, vì",
+     "ex": "The flight was late due to bad weather."
+    },
+    {
+     "w": "in other words",
+     "pos": "phr",
+     "ipa": "/ɪn ˈʌðə wɜːdz/",
+     "vi": "nói cách khác",
+     "ex": "In other words, we need to act now."
+    },
+    {
+     "w": "in my view",
+     "pos": "phr",
+     "ipa": "/ɪn ˈmaɪ vjuː/",
+     "vi": "theo quan điểm của tôi",
+     "ex": "In my view, this is the best solution."
+    }
+   ]
+  },
+  {
+   "id": "lapluan",
+   "title": "Lập luận",
+   "level": "B2–C1",
+   "words": [
+    {
+     "w": "it is often argued that",
+     "pos": "phr",
+     "ipa": "/ɪt ɪz ˌɒfn ˈɑːɡjuːd ðət/",
+     "vi": "người ta thường cho rằng",
+     "ex": "It is often argued that money cannot buy happiness."
+    },
+    {
+     "w": "there is no doubt that",
+     "pos": "phr",
+     "ipa": "/ðeər ɪz nəʊ ˈdaʊt ðət/",
+     "vi": "chắc chắn là",
+     "ex": "There is no doubt that technology has changed our lives."
+    },
+    {
+     "w": "outweigh",
+     "pos": "v",
+     "ipa": "/ˌaʊtˈweɪ/",
+     "vi": "lớn hơn, vượt trội hơn",
+     "ex": "The benefits outweigh the risks."
+    },
+    {
+     "w": "consequently",
+     "pos": "adv",
+     "ipa": "/ˈkɒnsɪkwəntli/",
+     "vi": "do đó",
+     "ex": "He did not study. Consequently, he failed the exam."
+    },
+    {
+     "w": "nevertheless",
+     "pos": "adv",
+     "ipa": "/ˌnevəðəˈles/",
+     "vi": "tuy vậy",
+     "ex": "The plan is expensive. Nevertheless, it is worth trying."
+    },
+    {
+     "w": "to a large extent",
+     "pos": "phr",
+     "ipa": "/tu ə ˌlɑːdʒ ɪkˈstent/",
+     "vi": "ở mức độ lớn",
+     "ex": "To a large extent, I agree with this view."
+    },
+    {
+     "w": "in terms of",
+     "pos": "phr",
+     "ipa": "/ɪn ˈtɜːmz əv/",
+     "vi": "xét về mặt",
+     "ex": "The city is attractive in terms of jobs."
+    },
+    {
+     "w": "lead to",
+     "pos": "phr v",
+     "ipa": "/ˈliːd tə/",
+     "vi": "dẫn tới",
+     "ex": "Too much stress can lead to health problems."
+    },
+    {
+     "w": "tackle",
+     "pos": "v",
+     "ipa": "/ˈtækl/",
+     "vi": "giải quyết",
+     "ex": "The government must tackle this problem."
+    },
+    {
+     "w": "downside",
+     "pos": "n",
+     "ipa": "/ˈdaʊnsaɪd/",
+     "vi": "mặt trái",
+     "ex": "The downside of the job is the long hours."
+    },
+    {
+     "w": "take into account",
+     "pos": "phr",
+     "ipa": "/ˌteɪk ɪntu əˈkaʊnt/",
+     "vi": "tính đến, cân nhắc",
+     "ex": "We should take the cost into account."
+    },
+    {
+     "w": "I am convinced that",
+     "pos": "phr",
+     "ipa": "/aɪ əm kənˈvɪnst ðət/",
+     "vi": "tôi tin chắc rằng",
+     "ex": "I am convinced that education is the key."
+    },
+    {
+     "w": "by contrast",
+     "pos": "phr",
+     "ipa": "/baɪ ˈkɒntrɑːst/",
+     "vi": "trái lại",
+     "ex": "The city is noisy. By contrast, the village is quiet."
+    },
+    {
+     "w": "a growing number of",
+     "pos": "phr",
+     "ipa": "/ə ˌɡrəʊɪŋ ˈnʌmbər əv/",
+     "vi": "ngày càng nhiều",
+     "ex": "A growing number of people work from home."
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script>
+/* ===== TỪ VỰNG MỚI (dùng chung cho các trang kỹ năng) =====
+   V.vocabTab(panel, { skill: 'nghe', groups: [{title, level, words:[{w,pos,ipa,vi,ex}]}], source: 'các bài nghe', listenFirst: true })
+   listenFirst = true: bài kiểm tra phát âm trước rồi mới chọn nghĩa (trang Nghe); false: hiện chữ, bấm nghe nếu muốn. */
+(function () {
+  'use strict';
+  var V = window.V, h = V.h;
+  var picked = {};
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function top() { try { window.scrollTo(0, 0); } catch (e) { } }
+
+  V.vocabTab = function (panel, o) {
+    var n = o.groups.length;
+    if (picked[o.skill] === undefined) picked[o.skill] = ({ b1: 0, b2: Math.floor((n - 1) / 2), c1: n - 1 })[V.target().key] || 0;
+    function view() {
+      V.stopClip(); V.clear(panel);
+      var g = o.groups[picked[o.skill]];
+      panel.appendChild(h('div', { class: 'vbar' },
+        h('div', { class: 'pick' }, 'Nhóm từ', h('div', { class: 'seg', role: 'group', 'aria-label': 'Nhóm từ' }, o.groups.map(function (x, i) {
+          return h('button', { type: 'button', 'aria-pressed': i === picked[o.skill] ? 'true' : 'false', title: 'Trình độ ' + x.level, onclick: function () { picked[o.skill] = i; view(); } }, x.title);
+        }))),
+        V.speedToggle()));
+      panel.appendChild(h('p', { class: 'muted', style: { margin: '12px 0 14px', maxWidth: '70ch' } },
+        g.words.length + ' từ lấy từ ' + (o.source ? o.source + ' ' : '') + g.title + ', trình độ ' + g.level + '. Nghe giọng nữ và giọng nam, đọc theo, rồi làm bài kiểm tra nhanh.'));
+      panel.appendChild(h('div', { class: 'words' }, g.words.map(V.wordCard)));
+      panel.appendChild(h('div', { class: 'row', style: { marginTop: '18px' } },
+        h('button', { class: 'btn primary', type: 'button', onclick: function () { quiz(g); } }, 'Kiểm tra nhanh ' + Math.min(10, g.words.length) + ' từ')));
+    }
+    function quiz(g) {
+      V.stopClip(); top();
+      var qs = shuffle(g.words).slice(0, 10), i = 0, right = 0, missed = [];
+      function ask() {
+        V.stopClip(); V.clear(panel);
+        var w = qs[i], voice = Math.random() < 0.5 ? 'f' : 'm';
+        var opts = shuffle([w].concat(shuffle(g.words.filter(function (x) { return x !== w; })).slice(0, 3)));
+        var fb = h('div', { class: 'qfb', role: 'status' }), box = h('div', { class: 'qopts' });
+        function listen() { V.playClip('tu/' + V.slug(w.w) + '-' + voice + '.mp3', { fallback: w.w }); }
+        opts.forEach(function (op) {
+          var b = h('button', { class: 'btn', type: 'button' }, op.vi);
+          b.addEventListener('click', function () {
+            Array.prototype.forEach.call(box.querySelectorAll('button'), function (x) { x.disabled = true; });
+            var ok = op === w; if (ok) right++; else missed.push(w);
+            b.classList.add(ok ? 'right' : 'wrong');
+            if (!ok) Array.prototype.forEach.call(box.querySelectorAll('button'), function (x, k) { if (opts[k] === w) x.classList.add('right'); });
+            V.add(fb, [h('p', null, h('b', null, ok ? 'Đúng. ' : 'Chưa đúng. '), h('span', { lang: 'en', class: 'qw' }, w.w), ' ', h('span', { class: 'ipa' }, w.ipa), ' = ' + w.vi),
+              h('button', { class: 'btn primary', type: 'button', onclick: function () { i++; if (i < qs.length) ask(); else done(); } }, i + 1 < qs.length ? 'Câu tiếp' : 'Xem kết quả')]);
+            fb.querySelector('button').focus();
+          });
+          box.appendChild(b);
+        });
+        panel.appendChild(h('div', { class: 'quiz' },
+          h('div', { class: 'qhead' }, h('b', null, 'Kiểm tra nhanh, ' + g.title), h('span', { class: 'muted' }, 'Từ ' + (i + 1) + '/' + qs.length)),
+          o.listenFirst ? h('p', null, 'Nghe rồi chọn nghĩa đúng của từ.') : [h('p', null, 'Chọn nghĩa đúng của từ.'), h('div', { class: 'qword', lang: 'en' }, w.w)],
+          h('button', { class: 'btn ' + (o.listenFirst ? 'blue' : 'small'), type: 'button', onclick: listen }, h('span', { html: V.ICON.loa, style: { display: 'inline-flex' } }), o.listenFirst ? 'Nghe lại' : 'Nghe phát âm'),
+          box, fb,
+          h('button', { class: 'btn small', type: 'button', style: { marginTop: '16px' }, onclick: view }, 'Thoát')));
+        if (o.listenFirst) listen();
+      }
+      function done() {
+        V.stopClip(); V.clear(panel);
+        var title = 'Từ vựng ' + g.title;
+        var rec = V.results.add({ skill: o.skill, kind: 'tu-vung', title: title, correct: right, total: qs.length, sent: false });
+        if (V.sheetOn()) V.send(o.skill, { 'Đề': 'Từ vựng', 'Phần': g.title, 'Kết quả': right + '/' + qs.length,
+          'Chi tiết đáp án': missed.length ? 'Sai: ' + missed.map(function (w) { return w.w; }).join(', ') : 'Đúng hết', 'Mục tiêu': V.target().t }, function (ok) { if (ok) V.results.mark(rec.ts, { sent: true }); });
+        panel.appendChild(h('div', { class: 'score' },
+          h('div', { class: 'big' }, right + '/' + qs.length, h('span', null, ' từ đúng')),
+          h('div', null, h('b', null, title), h('p', null, missed.length ? 'Xem lại các từ chưa đúng bên dưới rồi thử lại.' : 'Bạn nhớ hết các từ được hỏi.'))));
+        if (missed.length) panel.appendChild(h('div', { class: 'words', style: { marginTop: '16px' } }, missed.map(V.wordCard)));
+        panel.appendChild(h('div', { class: 'row', style: { marginTop: '18px' } },
+          h('button', { class: 'btn primary', type: 'button', onclick: function () { quiz(g); } }, 'Kiểm tra lại'),
+          h('button', { class: 'btn', type: 'button', onclick: view }, 'Về danh sách từ')));
+      }
+      ask();
+    }
+    view();
+  };
+})();
+/* ===== TRANG VIẾT ===== */
+(function () {
+  'use strict';
+  var V = window.V, h = V.h, D = window.VIET_DATA;
+  var TABS = [['luyen-tap', 'Luyện tập'], ['tu-vung', 'Từ vựng mới']];
+  function hashTab() { return location.hash === '#tu-vung' ? 'tu-vung' : 'luyen-tap'; }
+  var tab = hashTab(), bar, panel, timerId = null;
+
+  var TASKS = [
+    { id: 't1', title: 'Bài 1', name: 'Viết thư', level: 'B1–B2', min: 120, mins: 20, weight: 1, paras: 3,
+      how: 'Viết một bức thư hoặc email ít nhất 120 từ trong khoảng 20 phút. Bài 1 chiếm 1/3 điểm bài thi Viết.',
+      frame: 'Dear …, / Thank you for … / I am writing to … / I look forward to hearing from you. / Best wishes,' },
+    { id: 't2', title: 'Bài 2', name: 'Viết bài luận', level: 'B2–C1', min: 250, mins: 40, weight: 2, paras: 4,
+      how: 'Viết một bài luận ít nhất 250 từ trong khoảng 40 phút. Bài 2 chiếm 2/3 điểm bài thi Viết.',
+      frame: 'Nowadays, … / Firstly, … / In addition, … / However, … / In conclusion, …' }
+  ];
+  var CRIT = [
+    ['Hoàn thành yêu cầu', ['Thiếu nhiều ý đề yêu cầu, hoặc viết quá ngắn.', 'Trả lời đủ các ý chính và đủ số từ, nhưng mỗi ý còn sơ sài.', 'Đủ mọi ý, mỗi ý có giải thích hoặc ví dụ; giọng văn đúng với người nhận.', 'Các ý được phát triển sâu, lập luận thuyết phục; giọng văn nhất quán.'],
+      'Gạch chân từng yêu cầu trong đề, viết xong thì dò lại xem đã trả lời đủ chưa.'],
+    ['Bố cục và liên kết', ['Ý lộn xộn, không chia đoạn.', 'Có chia đoạn; nối ý bằng and, but, because, so.', 'Mở bài, thân bài, kết bài rõ; mỗi đoạn một ý chính; từ nối đa dạng.', 'Bố cục chặt chẽ, các đoạn nối với nhau tự nhiên, chuyển ý mượt.'],
+      'Lập dàn ý 3 phút trước khi viết; mỗi đoạn mở bằng một câu nêu ý chính.'],
+    ['Từ vựng', ['Vốn từ hạn chế, lặp nhiều, sai chính tả nhiều.', 'Đủ từ cho chủ đề quen thuộc; còn lặp từ, sai chính tả đôi chỗ.', 'Vốn từ khá rộng, dùng đúng các cụm từ đi với nhau; ít lỗi chính tả.', 'Từ chính xác, linh hoạt, diễn đạt tự nhiên; hầu như không sai.'],
+      'Học các cụm từ được tô vàng trong bài mẫu và dùng lại trong bài viết sau.'],
+    ['Ngữ pháp', ['Chủ yếu câu rất ngắn; sai nhiều nên khó hiểu.', 'Câu đơn và vài câu ghép khá đúng; còn lỗi thì, mạo từ nhưng vẫn hiểu được.', 'Có câu phức (mệnh đề quan hệ, câu điều kiện); lỗi không gây hiểu nhầm.', 'Câu đa dạng, linh hoạt; hiếm khi sai.'],
+      'Chép lại 3 câu dài trong bài mẫu rồi tự viết câu tương tự về chủ đề khác.']
+  ];
+  var LEVELS = [['Dưới B1', 3], ['B1', 5], ['B2', 7], ['C1', 9]];
+  var LINKS = ['firstly', 'first', 'secondly', 'second', 'thirdly', 'finally', 'however', 'moreover', 'furthermore', 'in addition', 'besides', 'for example', 'for instance', 'such as',
+    'because', 'therefore', 'as a result', 'consequently', 'although', 'while', 'whereas', 'on the other hand', 'nevertheless', 'despite', 'instead', 'also', 'in conclusion', 'to sum up', 'in my opinion', 'in my view',
+    'first of all', 'to begin with', 'as well', 'so that', 'since', 'thus', 'in other words', 'admittedly', 'by contrast', 'on balance', 'that said', 'on top of this', 'as for',
+    'at the same time', 'ultimately', 'on the one hand', 'as long as', 'provided that', 'in return', 'unfortunately', 'so', 'but', 'if', 'when'];
+
+  function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function count(text) { return (String(text || '').match(/\S+/g) || []).length; }
+  function top() { try { if (document.body.classList.contains('doing')) bar.scrollIntoView(); else window.scrollTo(0, 0); } catch (e) { } }
+  function doing(on) { document.body.classList.toggle('doing', !!on); }
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+  function shown(score) { return V.fmtScore(V.round05(score)); }
+  function draftKey(test, tk) { return 'viet.nhap.' + test.id + '.' + tk.id; }
+  function draft(test, tk) { return String(V.store.get(draftKey(test, tk), '') || ''); }
+  function lastResult(title) {
+    var r = V.results.of('viet').filter(function (x) { return x.title === title && typeof x.score10 === 'number'; })[0];
+    if (r && V.exp) {
+      var f = V.results.first('viet', title, function (x) { return typeof x.score10 === 'number'; }), n = V.results.count('viet', title);
+      return 'lần đầu tự chấm ' + shown(f.score10) + ' điểm (' + V.dateShort(f.ts) + ')' + (n > 1 ? '; đã làm ' + n + ' lần, gần nhất ' + shown(r.score10) : '');
+    }
+    return r ? 'tự chấm ' + shown(r.score10) + ' điểm (' + V.dateShort(r.ts) + ')' : '';
+  }
+  function seg(label, key, def, opts, onchange) {
+    var box = h('div', { class: 'pick' });
+    function draw() {
+      var cur = V.store.get(key, def);
+      V.add(V.clear(box), [label, h('div', { class: 'seg', role: 'group', 'aria-label': label }, opts.map(function (o) {
+        return h('button', { type: 'button', 'aria-pressed': cur === o[0] ? 'true' : 'false', onclick: function () { V.store.set(key, o[0]); draw(); if (onchange) onchange(o[0]); } }, o[1]);
+      }))]);
+    }
+    draw();
+    return box;
+  }
+  function hint(title, lines, frame) {
+    return h('details', { class: 'hint' }, h('summary', null, title),
+      lines && lines.length ? h('ul', null, lines.map(function (x) { return h('li', null, x); })) : null,
+      frame ? h('div', { class: 'frame', lang: 'en' }, frame) : null);
+  }
+  // đề bài, trình bày như trên giấy thi
+  function prompt(test, tk) {
+    var t = test[tk.id];
+    if (tk.id === 't1') return h('div', { class: 'prompt', lang: 'en' }, h('p', null, t.intro), t.msg ? h('blockquote', { class: 'msg' }, t.msg) : null,
+      h('p', { class: 'ask' }, t.task), t.points && t.points.length ? h('ul', null, t.points.map(function (x) { return h('li', null, x); })) : null,
+      h('p', { class: 'req' }, 'You should write at least 120 words. You do not need to include your name or addresses.'));
+    return h('div', { class: 'prompt', lang: 'en' }, h('p', null, t.text), h('p', { class: 'ask' }, t.q),
+      h('p', { class: 'req' }, 'Include reasons and any relevant examples to support your answer. You should write at least 250 words.'));
+  }
+
+  /* ---------- máy soát nhanh: chỉ đếm và soát lỗi hình thức ---------- */
+  function quick(text, tk) {
+    var out = [], n = count(text), paras = text.split(/\n/).filter(function (s) { return s.trim().length > 25; }).length;
+    out.push([n >= tk.min, n + ' từ' + (n >= tk.min ? ', đủ yêu cầu ít nhất ' + tk.min + ' từ.' : ', còn thiếu ' + (tk.min - n) + ' từ so với yêu cầu ' + tk.min + ' từ.')]);
+    out.push([paras >= tk.paras, paras + ' đoạn. ' + (paras >= tk.paras ? 'Bài có chia đoạn.' : tk.id === 't1' ? 'Thư nên có ít nhất 3 đoạn: mở đầu, nội dung, kết thư. Xuống dòng để tách đoạn.' : 'Bài luận nên có ít nhất 4 đoạn: mở bài, hai đoạn thân bài, kết bài. Xuống dòng để tách đoạn.')]);
+    if (tk.id === 't1') {
+      var hi = /^\s*(dear|hi|hello)\b/i.test(text), bye = /(best wishes|all the best|regards|yours sincerely|yours faithfully|yours|love|see you|take care|cheers)\b[^\n]*(\n[^\n]*)?\s*$/i.test(text.slice(-160));
+      out.push([hi, hi ? 'Có lời chào đầu thư.' : 'Chưa thấy lời chào đầu thư (Dear …, hoặc Hi …,).']);
+      out.push([bye, bye ? 'Có lời chào cuối thư.' : 'Chưa thấy lời chào cuối thư (Best wishes, Yours sincerely, …).']);
+    }
+    var low = ' ' + text.toLowerCase().replace(/\s+/g, ' ') + ' ', found = LINKS.filter(function (w) { return new RegExp('[^a-z]' + w + '[^a-z]').test(low); }), need = tk.id === 't1' ? 2 : 5;
+    out.push([found.length >= need ? true : tk.id === 't1' ? null : false, 'Từ nối đã dùng (' + found.length + '): ' + (found.length ? found.join(', ') : 'chưa có') + '.' + (found.length >= need ? '' : ' Hãy thêm từ nối như however, in addition, for example.')]);
+    var bad = [];
+    if (/(^|[^A-Za-z'’])i(?=[\s'’,.!?]|$)/.test(text)) bad.push('chữ “I” (tôi) phải viết hoa');
+    if (/[.!?]\s+[a-z]/.test(text.replace(/(^|[^A-Za-z'’])i(?=[\s'’,.!?]|$)/g, '$1I').replace(/\b(e\.g|i\.e|etc|a\.m|p\.m)\.\s+/gi, ' ')) || /^\s*[a-z]/.test(text)) bad.push('có câu chưa viết hoa chữ đầu');
+    if (/[,;!?][A-Za-z]/.test(text)) bad.push('thiếu dấu cách sau dấu câu');
+    var chat = text.match(/\b(u|ur|pls|plz|thx|bc|gonna|wanna|im|dont|cant|wont)\b/gi);
+    if (chat) bad.push('có từ viết tắt kiểu tin nhắn (' + chat.slice(0, 3).join(', ') + ')');
+    var rep = text.match(/\b([A-Za-z]+)\s+\1\b/i);
+    if (rep && !/^(that|had|very)$/i.test(rep[1])) bad.push('từ bị lặp liền nhau (“' + rep[0] + '”)');
+    out.push([!bad.length, bad.length ? 'Cần sửa: ' + bad.join('; ') + '.' : 'Không thấy lỗi viết hoa, dấu cách hay viết tắt kiểu tin nhắn.']);
+    if (tk.id === 't2') {
+      var short = text.match(/\b[A-Za-z]+n['’]t\b|\b(I|it|they|we|you|he|she|that|there)['’](m|s|re|ve|d|ll)\b/g);
+      if (short) out.push([null, 'Bài luận nên viết đầy đủ (do not, it is) thay cho dạng rút gọn: ' + short.slice(0, 3).join(', ') + '.']);
+    }
+    return out;
+  }
+
+  /* ================= DANH SÁCH ĐỀ ================= */
+  function listView() {
+    stopTimer(); doing(false); V.clear(panel);
+    var tg = V.target();
+    var tip = { b1: 'Với mục tiêu B1, hãy viết đủ số từ, trả lời đủ các ý đề hỏi và chia đoạn rõ. Đọc bài mẫu mức B1 để học cách mở đầu, nối ý và kết bài.',
+      b2: 'Với mục tiêu B2, mỗi ý cần có giải thích hoặc ví dụ; bài luận có mở bài, thân bài, kết bài rõ. So bài của mình với bài mẫu mức B2–C1.',
+      c1: 'Với mục tiêu C1, hãy luyện cả đề trong 60 phút; chú ý lập luận, cách nhượng bộ và dùng từ chính xác ở Bài 2.' }[tg.key];
+    panel.appendChild(h('p', { class: 'notice', style: { marginBottom: '16px' } }, tip));
+    var cur = Math.min(V.store.get('viet.de', 0), D.tests.length - 1);
+    panel.appendChild(h('div', { class: 'testpick' }, 'Chọn đề', h('div', { class: 'chips', role: 'group', 'aria-label': 'Chọn đề' }, D.tests.map(function (t, i) {
+      var w = V.exp ? V.results.first('viet', t.title + ', cả đề', function (x) { return typeof x.score10 === 'number'; }) : V.results.of('viet').filter(function (x) { return x.title === t.title + ', cả đề' && typeof x.score10 === 'number'; })[0];
+      return h('button', { type: 'button', 'aria-pressed': i === cur ? 'true' : 'false', onclick: function () { V.store.set('viet.de', i); listView(); } },
+        t.title, w ? h('span', { class: 'done' }, shown(w.score10)) : null);
+    }))));
+    var t = D.tests[cur];
+    function extra(title, tks) {
+      var last = lastResult(title), n = 0;
+      tks.forEach(function (tk) { n += count(draft(t, tk)); });
+      return [last ? h('span', { class: 'last' }, (V.exp ? 'Điểm tính: ' : 'Lần gần nhất: ') + last) : null, n ? h('span', { class: 'last' }, 'Đang có bản nháp ' + n + ' từ.') : null];
+    }
+    var rows = TASKS.map(function (tk) {
+      var title = t.title + ', ' + tk.title, x = t[tk.id];
+      return h('li', null,
+        h('div', { class: 'pt' }, h('b', null, tk.title), h('span', { class: 'pill blue' }, tk.level)),
+        h('div', { class: 'pd' }, h('b', { style: { color: 'var(--ink)' } }, tk.name + '. '),
+          (tk.id === 't1' ? 'Thư ' + x.kind + ': ' : 'Bài luận ' + x.kind + ': ') + x.vi + '. Ít nhất ' + tk.min + ' từ, ' + tk.mins + ' phút.', extra(title, [tk])),
+        h('button', { class: 'btn blue', type: 'button', onclick: function () { start(t, [tk], title); } }, 'Viết ' + tk.title));
+    });
+    var whole = t.title + ', cả đề';
+    rows.push(h('li', null,
+      h('div', { class: 'pt' }, h('b', null, 'Cả đề'), h('span', { class: 'pill blue' }, 'B1–C1')),
+      h('div', { class: 'pd' }, 'Viết liền hai bài trong 60 phút như thi thật. Nộp bài xong thì so với bài mẫu và tự chấm theo 4 tiêu chí.', extra(whole, [])),
+      h('button', { class: 'btn primary', type: 'button', onclick: function () { start(t, TASKS, whole); } }, 'Viết cả đề')));
+    panel.appendChild(h('section', { class: 'test' }, h('h2', null, t.title), h('ul', { class: 'parts' }, rows)));
+    panel.appendChild(h('div', { class: 'row', style: { margin: '-4px 0 18px' } },
+      h('button', { class: 'btn', type: 'button', onclick: function () { reviewView(t, TASKS, whole, null, 0); } }, 'Chỉ xem bài mẫu của ' + t.title)));
+    panel.appendChild(h('p', { class: 'small muted', style: { maxWidth: '74ch' } },
+      'Bài đang viết được lưu nháp trên máy này, thoát ra vào lại vẫn còn.' + (V.sheetOn() ? ' Khi lưu kết quả, bạn có thể gửi bài cho ' + V.teacher() + ' chấm.' : ' Muốn ' + V.teacher() + ' chấm, hãy chép bài viết gửi cho ' + V.teacher() + '.')));
+    panel.appendChild(fbBlock());
+  }
+  // điểm và nhận xét giáo viên đã chấm cho các bài viết đã gửi
+  function fbBlock() {
+    var box = h('div');
+    if (!V.sheetOn() || !V.learnerName()) return box;
+    V.feedback(function (err, items) {
+      items = (items || []).filter(function (it) { return V.slug(it.skill) === 'viet'; });
+      if (err || !items.length) return;
+      box.appendChild(h('section', { class: 'test', style: { marginTop: '18px' } }, h('h2', null, V.cap(V.teacher()) + ' đã chấm'),
+        h('ul', { class: 'fb' }, items.slice(0, 5).map(function (it) {
+          return h('li', null, h('span', { class: 'when' }, String(it.time || '').slice(0, 10)), h('b', null, [it.de, it.part].filter(Boolean).join(', ')),
+            it.diem !== '' ? h('span', { class: 'pill ok', style: { marginLeft: '8px' } }, it.diem + ' điểm') : null,
+            it.nhanxet ? h('div', null, it.nhanxet) : null);
+        }))));
+    });
+    return box;
+  }
+
+  /* ================= VIẾT BÀI ================= */
+  function start(test, tasks, title) {
+    stopTimer(); V.clear(panel); doing(true);
+    var total = 0, boxes = {}, t0 = Date.now(), armed = 0;
+    tasks.forEach(function (tk) { total += tk.mins * 60; });
+    var clock = h('span', { class: 'clock', role: 'timer' }), cnt = h('span', { class: 'count' }), warn = h('div');
+    function tick() {
+      var left = total - (Date.now() - t0) / 1000;
+      clock.textContent = left > 0 ? mmss(left) : 'Hết giờ';
+      if (left <= 0 && !clock.classList.contains('late')) { clock.classList.add('late'); V.toast('Đã hết ' + Math.round(total / 60) + ' phút. Bạn vẫn viết tiếp được, nhưng khi thi thật thì phải dừng bút.'); }
+    }
+    function upd() {
+      var n = 0; tasks.forEach(function (tk) { if (boxes[tk.id]) n += count(boxes[tk.id].value); });
+      V.add(V.clear(cnt), [n + ' ', h('span', { class: 'long' }, 'từ')]);
+    }
+    function submit() {
+      var short = [], all = 0;
+      tasks.forEach(function (tk) { var n = count(boxes[tk.id].value); all += n; if (n < tk.min) short.push(tk.title + ' mới có ' + n + '/' + tk.min + ' từ'); });
+      if (!all) { V.toast('Bạn chưa viết gì. Hãy viết bài rồi mới nộp.'); return; }
+      if (short.length && Date.now() - armed > 8000) {
+        armed = Date.now();
+        V.clear(warn).appendChild(h('div', { class: 'notice warn', style: { marginBottom: '14px' }, role: 'alert' }, short.join('; ') + '. Bấm Nộp bài lần nữa nếu bạn vẫn muốn nộp.'));
+        return;
+      }
+      var texts = {}; tasks.forEach(function (tk) { texts[tk.id] = boxes[tk.id].value.trim(); });
+      reviewView(test, tasks, title, texts, Math.max(1, Math.round((Date.now() - t0) / 60000)));
+    }
+    panel.appendChild(h('div', { class: 'dobar' },
+      h('div', null, h('b', null, title), cnt, clock),
+      h('div', { class: 'row' }, h('button', { class: 'btn small', type: 'button', onclick: function () { V.toast('Bài đang viết đã được lưu nháp.'); listView(); top(); } }, 'Thoát'),
+        h('button', { class: 'btn primary', type: 'button', onclick: submit }, 'Nộp bài'))));
+    panel.appendChild(warn);
+    tasks.forEach(function (tk) {
+      var t = test[tk.id], num = h('b', null, '0 từ'), state = h('span');
+      var ta = h('textarea', { class: 'wbox' + (tk.id === 't2' ? ' long' : ''), lang: 'en', spellcheck: 'false', autocapitalize: 'sentences', 'aria-label': tk.title + ', ô viết bài',
+        placeholder: tk.id === 't1' ? 'Dear …,' : 'Viết bài luận của bạn ở đây…' });
+      ta.value = draft(test, tk); boxes[tk.id] = ta;
+      var saveT = null;
+      function draw() {
+        var n = count(ta.value);
+        num.textContent = n + ' từ';
+        V.clear(state).appendChild(n >= tk.min ? h('span', { class: 'pill ok' }, 'Đủ số từ') : h('span', { class: 'need' }, 'cần ít nhất ' + tk.min + ' từ, còn thiếu ' + (tk.min - n)));
+        upd();
+      }
+      ta.addEventListener('input', function () {
+        draw(); V.clear(warn);
+        clearTimeout(saveT); saveT = setTimeout(function () { V.store.set(draftKey(test, tk), ta.value); }, 400);
+      });
+      ta.addEventListener('blur', function () { V.store.set(draftKey(test, tk), ta.value); });
+      panel.appendChild(h('h2', { class: 'parthead' }, tk.title + ': ' + tk.name, h('span', { class: 'pill blue' }, tk.level)));
+      panel.appendChild(h('p', { class: 'muted', style: { margin: '-6px 0 12px', maxWidth: '74ch' } }, tk.how));
+      panel.appendChild(h('article', { class: 'item' }, h('h3', null, 'Đề bài'), prompt(test, tk), ta, h('div', { class: 'wcount' }, num, state),
+        hint('Gợi ý dàn ý', t.outline, tk.frame)));
+      draw();
+    });
+    panel.appendChild(h('div', { class: 'row', style: { marginTop: '18px' } }, h('button', { class: 'btn primary', type: 'button', onclick: submit }, 'Nộp bài')));
+    tick(); timerId = setInterval(tick, 1000); top();
+  }
+
+  /* ================= BÀI MẪU, MÁY SOÁT NHANH, TỰ CHẤM ================= */
+  function mark(text, ph) {
+    if (!ph || !ph.length) return text;
+    var list = ph.map(function (x) { return x[0]; }).sort(function (a, b) { return b.length - a.length; })
+      .map(function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+    var out = [];
+    text.split(new RegExp('\\b(' + list.join('|') + ')\\b', 'gi')).forEach(function (s, i) { if (s) out.push(i % 2 ? h('mark', { class: 'hl' }, s) : s); });
+    return out;
+  }
+  // texts = null: chỉ xem bài mẫu
+  function reviewView(test, tasks, title, texts, mins) {
+    stopTimer(); V.clear(panel); doing(false); top();
+    var viewOnly = !texts, models = [], whole = tasks.length === TASKS.length;
+    function level() { return V.store.get('viet.lv', V.target().key === 'b1' ? 'b1' : 'b2'); }
+    function edit() { start(test, tasks, title); }
+    function back() { listView(); top(); }
+    var fresh = h('button', { class: 'btn', type: 'button' }, 'Viết lại từ đầu'), armed = 0;
+    fresh.addEventListener('click', function () {
+      if (Date.now() - armed > 5000) { armed = Date.now(); fresh.textContent = 'Bấm lần nữa để xoá bài cũ'; setTimeout(function () { fresh.textContent = 'Viết lại từ đầu'; }, 5000); return; }
+      tasks.forEach(function (tk) { V.store.set(draftKey(test, tk), ''); });
+      edit();
+    });
+
+    if (viewOnly) panel.appendChild(h('p', { class: 'notice', style: { marginBottom: '14px' } }, 'Bạn đang xem bài mẫu của ' + test.title + '. Tự viết trước rồi mới so với bài mẫu thì nhớ lâu hơn.'));
+    else {
+      var sum = 0; tasks.forEach(function (tk) { sum += count(texts[tk.id]); });
+      panel.appendChild(h('div', { class: 'score' },
+        h('div', { class: 'big' }, String(sum), h('span', null, ' từ')),
+        h('div', null, h('b', null, title), h('p', null, tasks.map(function (tk) { return tk.title + ': ' + count(texts[tk.id]) + ' từ (yêu cầu ít nhất ' + tk.min + ')'; }).join('. ') + '. Thời gian viết: ' + mins + ' phút.'))));
+      panel.appendChild(h('ol', { class: 'steps', style: { marginTop: '14px' } },
+        h('li', null, 'Xem máy soát nhanh số từ, số đoạn và lỗi hình thức.'),
+        h('li', null, 'Đọc bài mẫu và các cụm từ được tô vàng, so với bài của bạn.'),
+        h('li', null, 'Tự chấm theo 4 tiêu chí ở cuối trang rồi lưu kết quả.')));
+    }
+    panel.appendChild(h('div', { class: 'row', style: { margin: '14px 0 6px' } },
+      viewOnly ? h('button', { class: 'btn primary', type: 'button', onclick: edit }, 'Viết đề này') : [h('button', { class: 'btn', type: 'button', onclick: edit }, 'Sửa bài viết'), fresh],
+      h('button', { class: 'btn', type: 'button', onclick: back }, 'Về danh sách đề')));
+
+    function modelBox(tk) {
+      var box = h('div', { class: 'model' }), t = test[tk.id];
+      function draw() {
+        var lv = level(), m = t[lv];
+        V.clear(box).appendChild(h('div', { class: 'mh' },
+          h('b', null, 'Bài viết mẫu (' + count(m.text) + ' từ)'),
+          h('div', { class: 'seg', role: 'group', 'aria-label': 'Mức của bài mẫu' }, [['b1', 'Mức B1'], ['b2', 'Mức B2–C1']].map(function (o) {
+            return h('button', { type: 'button', 'aria-pressed': lv === o[0] ? 'true' : 'false', onclick: function () { V.store.set('viet.lv', o[0]); models.forEach(function (f) { f(); }); } }, o[1]);
+          }))));
+        box.appendChild(h('div', { class: 'mtext', lang: 'en' }, m.text.split(/\n\s*\n/).map(function (para) { return h('p', null, mark(para, m.ph)); })));
+        box.appendChild(h('ul', { class: 'phr' }, m.ph.map(function (x) { return h('li', null, h('b', { lang: 'en' }, x[0]), ' ' + x[1]); })));
+      }
+      models.push(draw); draw();
+      return box;
+    }
+    tasks.forEach(function (tk) {
+      var t = test[tk.id], mine = null;
+      if (!viewOnly) {
+        var text = texts[tk.id];
+        mine = [h('span', { class: 'lab2' }, 'Bài viết của bạn'),
+          text ? h('div', { class: 'mytext', lang: 'en' }, text) : h('div', { class: 'mytext none' }, 'Bạn chưa viết bài này.'),
+          text ? [h('span', { class: 'lab2' }, 'Máy soát nhanh'),
+            h('ul', { class: 'qc' }, quick(text, tk).map(function (r) { return h('li', { class: r[0] === null ? 'tip' : r[0] ? 'ok' : 'no' }, r[1]); })),
+            h('p', { class: 'small muted', style: { marginTop: '6px' } }, 'Máy chỉ đếm và soát lỗi hình thức; nội dung, từ vựng và ngữ pháp do bạn tự chấm hoặc ' + V.teacher() + ' chấm.')] : null];
+      }
+      panel.appendChild(h('h2', { class: 'parthead' }, tk.title + ': ' + tk.name, h('span', { class: 'pill blue' }, tk.level)));
+      panel.appendChild(h('article', { class: 'item' }, h('h3', null, 'Đề bài'), prompt(test, tk), mine, modelBox(tk), hint('Dàn ý của bài mẫu', t.outline)));
+    });
+    var done = viewOnly ? [] : tasks.filter(function (tk) { return texts[tk.id]; });
+    if (done.length) panel.appendChild(assess());
+    panel.appendChild(h('div', { class: 'row', style: { marginTop: '18px' } },
+      h('button', { class: 'btn primary', type: 'button', onclick: edit }, viewOnly ? 'Viết đề này' : 'Sửa bài viết'),
+      h('button', { class: 'btn', type: 'button', onclick: back }, 'Về danh sách đề')));
+
+    /* ---------- tự chấm theo 4 tiêu chí của bài thi Viết ---------- */
+    function assess() {
+      var box = h('section', { class: 'assess' }), pick = {}, warn = h('div');
+      var sendText = h('input', { type: 'checkbox', id: 'viet-send-text', checked: true });
+      box.appendChild(h('h2', null, 'Tự chấm bài viết'));
+      box.appendChild(h('p', { class: 'muted', style: { maxWidth: '72ch' } }, 'Bài thi Viết được chấm theo 4 tiêu chí. Ở mỗi tiêu chí, chọn dòng giống bài viết của bạn nhất.' + (done.length > 1 ? ' Bài 2 được tính gấp đôi Bài 1.' : '')));
+      done.forEach(function (tk) {
+        if (done.length > 1) box.appendChild(h('h3', null, tk.title + ': ' + tk.name));
+        CRIT.forEach(function (c, ci) {
+          var name = tk.id + 'c' + ci, fs = h('fieldset', { class: 'q' }, h('legend', null, (ci + 1) + '. ' + c[0]));
+          c[1].forEach(function (text, li) {
+            var id = name + '-' + li, r = h('input', { type: 'radio', name: name, id: id });
+            r.addEventListener('change', function () { pick[name] = li; V.clear(warn); });
+            fs.appendChild(h('label', { class: 'opt', for: id }, r, h('span', { class: 'lv' }, LEVELS[li][0]), h('span', null, text)));
+          });
+          box.appendChild(fs);
+        });
+      });
+      if (V.sheetOn()) box.appendChild(h('label', { class: 'send', for: 'viet-send-text' }, sendText,
+        h('span', null, 'Gửi kèm bài viết để ' + V.teacher() + ' đọc và chấm. Bỏ chọn nếu bạn chỉ muốn gửi điểm tự chấm.')));
+      box.appendChild(warn);
+      box.appendChild(h('div', { class: 'row', style: { marginTop: '16px' } }, h('button', { class: 'btn primary', type: 'button', onclick: save }, 'Lưu kết quả')));
+      function save() {
+        var left = done.length * CRIT.length - Object.keys(pick).length;
+        if (left > 0) {
+          V.clear(warn).appendChild(h('div', { class: 'notice warn', style: { marginTop: '14px' }, role: 'alert' }, 'Còn ' + left + ' tiêu chí chưa chọn.'));
+          return;
+        }
+        var num = 0, den = 0, crit = CRIT.map(function () { return 0; }), detail = [];
+        done.forEach(function (tk) {
+          var s = 0;
+          CRIT.forEach(function (c, ci) { var v = LEVELS[pick[tk.id + 'c' + ci]][1]; s += v; crit[ci] += v * tk.weight; });
+          num += s / CRIT.length * tk.weight; den += tk.weight;
+          detail.push(tk.title + ': ' + CRIT.map(function (c, ci) { return c[0] + ' ' + LEVELS[pick[tk.id + 'c' + ci]][0]; }).join(', '));
+        });
+        var low = 0; crit.forEach(function (v, i) { if (v < crit[low]) low = i; });
+        var score10 = Math.round(num / den * 10) / 10, full = whole && done.length === TASKS.length;
+        var rec = V.results.add({ skill: 'viet', kind: 'luyen-tap', title: title, score10: score10, full: full, self: true, sent: false });
+        var band = V.bandOf(score10), tg = V.target(), s05 = V.round05(score10), sendBox = h('p', { class: 'small muted', role: 'status' });
+        var verdict = 'Điểm Viết tự chấm: ' + V.fmtScore(s05) + '/10, ' + (band.key === 'none' ? 'chưa tới mốc B1' : 'tương đương ' + band.t) + '. ' +
+          (s05 >= tg.min ? 'Theo tự chấm, bạn đã ở mốc mục tiêu ' + tg.t + '.' : 'Mốc mục tiêu ' + tg.t + ' cần từ ' + V.fmtScore(tg.min) + ' điểm.') +
+          ' Tiêu chí nên luyện trước: ' + CRIT[low][0] + '. ' + CRIT[low][2];
+        V.clear(box).classList.remove('assess'); box.style.marginTop = '26px';
+        box.appendChild(h('div', { class: 'score' },
+          h('div', { class: 'big' }, V.fmtScore(s05), h('span', null, ' /10 tự chấm')),
+          h('div', null, h('b', null, title), h('p', null, verdict), V.attemptNote(rec, 'viet', function (r) { return 'tự chấm ' + shown(r.score10) + ' điểm'; }), sendBox)));
+        box.scrollIntoView({ block: 'center' });
+        var row = { 'Đề': test.title, 'Phần': whole ? 'Cả đề' : tasks[0].title, 'Số từ': done.map(function (tk) { return tk.title + ': ' + count(texts[tk.id]); }).join('; '),
+          'Thời gian viết': mins + ' phút', 'Tự chấm /10': V.fmtScore(score10), 'Chi tiết tự chấm': detail.join('. '), 'Mục tiêu': tg.t };
+        V.expRow(row, rec);
+        if (sendText.checked) row['Bài viết'] = done.map(function (tk) { return (done.length > 1 ? tk.title.toUpperCase() + '\n' : '') + texts[tk.id]; }).join('\n\n');
+        function send() {
+          if (!V.sheetOn()) { sendBox.textContent = 'Kết quả đã được lưu trên máy này. Điểm thật do giám khảo chấm; hãy chép bài viết gửi cho ' + V.teacher() + ' để được chấm và nhận xét.'; return; }
+          sendBox.textContent = 'Đang gửi cho ' + V.teacher() + '…';
+          V.send('viet', row, function (ok) {
+            V.clear(sendBox);
+            if (ok) {
+              V.results.mark(rec.ts, { sent: true });
+              sendBox.textContent = 'Đã lưu và gửi cho ' + V.teacher() + (row['Bài viết'] ? ' kèm bài viết.' : '.') + ' Điểm và nhận xét của ' + V.teacher() + ' sẽ hiện ở danh sách đề.';
+            } else V.add(sendBox, ['Đã lưu trên máy này nhưng chưa gửi được cho ' + V.teacher() + '. ', h('button', { class: 'btn small', type: 'button', onclick: send }, 'Gửi lại')]);
+          });
+        }
+        send();
+      }
+      return box;
+    }
+  }
+
+  /* ================= KHUNG TRANG ================= */
+  function draw() {
+    V.clear(bar);
+    TABS.forEach(function (t) {
+      bar.appendChild(h('button', { class: 'tab' + (t[0] === tab ? ' on' : ''), type: 'button', role: 'tab', 'aria-selected': t[0] === tab ? 'true' : 'false',
+        onclick: function () { tab = t[0]; try { history.replaceState(null, '', '#' + tab); } catch (e) { } draw(); } }, t[1]));
+    });
+    if (tab === 'tu-vung') { stopTimer(); doing(false); V.vocabTab(panel, { skill: 'viet', groups: D.vocab, source: 'nhóm cụm từ', listenFirst: false }); } else listView();
+  }
+  V.mount(function (root) {
+    bar = h('div', { class: 'tabs', role: 'tablist' }); panel = h('div', { role: 'tabpanel' });
+    window.addEventListener('hashchange', function () { tab = hashTab(); draw(); });
+    root.appendChild(V.pageHead('Viết', 'Writing', 'Bài viết theo đúng định dạng VSTEP.3-5: một bức thư và một bài luận trong 60 phút. Viết có bấm giờ và đếm từ, rồi so với bài viết mẫu.'));
+    root.appendChild(h('div', { style: { marginTop: '14px' } }, V.learnerBox(function () { draw(); })));
+    root.appendChild(bar); root.appendChild(panel);
+    draw();
+    root.appendChild(V.pager());
+  });
+})();
+</script>
+</body>
+</html>
