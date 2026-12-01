@@ -379,6 +379,8 @@ mark.hl{background:#ffec99;color:inherit;padding:0 2px;border-radius:3px}
     { key: 'doc', t: 'Đọc', en: 'Reading' },
     { key: 'viet', t: 'Viết', en: 'Writing' }
   ];
+  // bản thử nghiệm có thêm trang Thi thử
+  if (C.exp) { PAGES.push({ key: 'thithu', t: 'Thi thử', en: 'Mock test' }); C.files = C.files || {}; if (!C.files.thithu) C.files.thithu = 'thi-thu.html'; }
   var ICON = {
     nghe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6"/></svg>',
     noi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg>',

@@ -8,6 +8,7 @@
  *      · Thực thi với tư cách: Tôi   · Người có quyền truy cập: Bất kỳ ai
  *   4. Copy "URL ứng dụng web" (…/exec) → dán vào sheetUrl ở đầu cả 5 file index, nghe, noi, doc, viet.
  *
+ * Bản 3 (01/12/2026): thêm trang tính "Thi thử" nhận điểm tổng hợp mỗi buổi thi thử.
  * Bản 2 (16/11/2026): điểm không còn bị đổi thành ngày tháng; trang hỏi lại để biết chắc bài đã vào bảng.
  *
  * Mỗi kỹ năng có một trang tính riêng (Nghe, Đọc, Viết, Nói), mỗi lần học viên gửi là 1 dòng.
@@ -15,7 +16,7 @@
  * Học viên sẽ thấy điểm + nhận xét ở mục "Giáo viên đã chấm" trên trang tương ứng.
  */
 
-var SHEET_NAMES = { nghe: 'Nghe', doc: 'Đọc', viet: 'Viết', noi: 'Nói' };
+var SHEET_NAMES = { nghe: 'Nghe', doc: 'Đọc', viet: 'Viết', noi: 'Nói', thithu: 'Thi thử' };
 var TEACHER_COLS = ['Điểm GV', 'Nhận xét GV'];
 var WIDE_COLS = ['Bài viết', 'Lời nói (chữ)', 'Chi tiết đáp án', 'Lỗi máy tìm (chi tiết)', 'Nhận xét GV', 'File ghi âm'];
 // Bản ghi âm bài Nói được lưu vào thư mục con này, nằm cùng thư mục với file Sheet
@@ -168,14 +169,14 @@ function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
-/* Chạy thử hàm này 1 lần trong trình soạn Apps Script để cấp quyền và tạo sẵn 4 trang tính. */
+/* Chạy thử hàm này 1 lần trong trình soạn Apps Script để cấp quyền và tạo sẵn các trang tính. */
 function taoBangDiem() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   Object.keys(SHEET_NAMES).forEach(function (k) { if (!ss.getSheetByName(SHEET_NAMES[k])) ss.insertSheet(SHEET_NAMES[k]); });
   // xoá trang tính trống mặc định (Trang tính1 / Sheet1) nếu còn
   ss.getSheets().forEach(function (sh) {
     var n = sh.getName();
-    if (!/^(Nghe|Đọc|Viết|Nói)$/.test(n) && sh.getLastRow() === 0 && ss.getSheets().length > 4) ss.deleteSheet(sh);
+    if (!/^(Nghe|Đọc|Viết|Nói|Thi thử)$/.test(n) && sh.getLastRow() === 0 && ss.getSheets().length > 5) ss.deleteSheet(sh);
   });
   getAudioFolder_();
 }
