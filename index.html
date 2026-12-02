@@ -280,6 +280,9 @@ h1,h2,h3,p{margin:0}
 .tips li{padding:7px 0}
 .srsline{margin:10px 0 0;font-size:.92rem;color:var(--muted)}
 .srsline.due a{font-weight:600}
+@media(min-width:1000px){.plan.p3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.plan .dates{margin:-4px 0 10px;font-size:.9rem;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.plan .week.now{border-color:var(--blue-600);box-shadow:0 0 0 2px var(--blue-50)}
 </style>
 </head>
 <body>
@@ -832,27 +835,27 @@ h1,h2,h3,p{margin:0}
     ['doc', '60 phút', '4 bài, 40 câu', 'Mỗi bài đọc 10 câu trắc nghiệm: ý chính, chi tiết, nghĩa của từ trong ngữ cảnh, thái độ của tác giả, suy luận. Bài sau khó hơn bài trước.'],
     ['viet', '60 phút', '2 bài', 'Bài 1: viết thư hoặc email khoảng 120 từ, chiếm 1/3 điểm. Bài 2: viết bài luận khoảng 250 từ về một chủ đề cho sẵn, chiếm 2/3 điểm.']
   ];
-  // lộ trình 4 tuần theo bậc mục tiêu
+  // lộ trình rút gọn tới ngày đích (02/12/2026: người dùng muốn đẩy nhanh, đích 22/12) – [tên chặng, từ ngày, đến ngày, việc]
   var PLAN = {
     b1: [
-      ['Tuần 1', ['Xem cấu trúc 4 phần thi ở trang chủ', 'Nghe Phần 1: các đoạn ngắn', 'Thuộc 50 từ cơ bản, bấm nghe phát âm từng từ', 'Nói Phần 1: giới thiệu bản thân']],
-      ['Tuần 2', ['Nghe Phần 2: hội thoại', 'Đọc bài 1 và bài 2', 'Viết thư 120 từ theo khung mẫu', 'Từ vựng chủ đề du lịch, mua sắm']],
-      ['Tuần 3', ['Nghe Phần 3: bài giảng', 'Đọc bài 3 và bài 4', 'Viết bài luận 4 đoạn theo khung mẫu', 'Nói Phần 2: chọn giải pháp']],
-      ['Tuần 4', ['Làm trọn đề Nghe và Đọc có bấm giờ', 'Viết đủ 2 bài trong 60 phút', 'Nói Phần 3 và thi thử đủ 12 phút', 'Ôn lại các từ đã làm sai']]
+      ['Chặng 1: nắm dạng bài', '2026-12-02', '2026-12-09', ['Thi thử 1 buổi đủ 4 kỹ năng để biết điểm xuất phát', 'Nghe Đề 1–4: mỗi ngày 1 phần, xem lại câu bậc 3 làm sai', 'Đọc Đề 1–4: mỗi ngày 1–2 bài có bấm giờ', 'Mỗi ngày học 10 từ của đề vừa làm và ôn hết thẻ đến hạn', 'Viết 2 thư (Bài 1) đủ 120 từ, soát lỗi 3 phút, nộp bản sửa', 'Nói Phần 1 và Phần 2 của 3 đề, ghi âm rồi nghe lại']],
+      ['Chặng 2: tăng tốc', '2026-12-10', '2026-12-16', ['Nghe và Đọc trọn Đề 5–8 có bấm giờ, đích đúng từ 80% câu bậc 3', 'Viết 2 bài luận 250 từ trong 40 phút, nộp bản sửa theo mã lỗi', 'Nói đủ 3 phần (12 phút) của 3 đề', 'Ôn thẻ từ mỗi ngày, không bỏ ngày nào', 'Thi thử buổi 2, so điểm với buổi 1']],
+      ['Chặng cuối: thi thử và tổng ôn', '2026-12-17', '2026-12-22', ['Thi thử thêm 2 buổi (17/12 và 19/12)', 'Làm nốt Nghe, Đọc Đề 9–10; xem lại mọi câu sai', 'Sửa các lỗi Viết hay gặp theo mã lỗi giáo viên đã ghi', 'Từ 20/12 không học từ mới, chỉ ôn thẻ và từ đã quên', '21/12 ôn nhẹ, ngủ đủ; 22/12 về đích']]
     ],
     b2: [
-      ['Tuần 1', ['Làm một đề Nghe và Đọc để biết điểm xuất phát', 'Nghe Phần 2: ghi từ khoá khi nghe hội thoại', 'Đọc bài 1 và bài 2 trong 25 phút', 'Từ vựng B2: 15 từ mỗi ngày']],
-      ['Tuần 2', ['Nghe Phần 3: câu hỏi ý chính và suy luận', 'Đọc bài 3: suy luận và thái độ của tác giả', 'Viết thư 120 từ đúng giọng trang trọng hoặc thân mật', 'Nói Phần 2: so sánh ba giải pháp, nêu lý do']],
-      ['Tuần 3', ['Viết bài luận 250 từ có luận điểm, ví dụ, từ nối', 'Nói Phần 3: nói 3–4 phút theo sơ đồ gợi ý', 'Đọc bài 4 có bấm giờ', 'Ôn câu phức: mệnh đề quan hệ, câu điều kiện']],
-      ['Tuần 4', ['Thi thử đủ 4 kỹ năng theo đúng thời gian', 'Chữa bài Viết theo nhận xét của giáo viên', 'Luyện lại dạng câu Nghe và Đọc hay sai', 'Ôn lại các từ đã làm sai']]
+      ['Chặng 1: nắm dạng bài', '2026-12-02', '2026-12-09', ['Thi thử 1 buổi đủ 4 kỹ năng để biết điểm xuất phát', 'Nghe và Đọc trọn Đề 1–4 có bấm giờ, xem lại câu bậc 4 làm sai', 'Mỗi ngày học 15 từ theo đề và ôn hết thẻ đến hạn', 'Viết 1 thư và 2 bài luận, soát lỗi 3 phút, nộp bản sửa', 'Nói đủ 3 phần của 3 đề, so với bài mẫu B2']],
+      ['Chặng 2: tăng tốc', '2026-12-10', '2026-12-16', ['Nghe và Đọc trọn Đề 5–8, đích Nghe từ 25/35, Đọc từ 28/40', 'Viết đủ 2 bài trong 60 phút, nộp bản sửa theo mã lỗi', 'Nói Phần 3: nói đủ 3–4 phút, có phản biện', 'Ôn thẻ từ mỗi ngày, không bỏ ngày nào', 'Thi thử buổi 2, so điểm với buổi 1']],
+      ['Chặng cuối: thi thử và tổng ôn', '2026-12-17', '2026-12-22', ['Thi thử thêm 2 buổi (17/12 và 19/12)', 'Làm nốt Đề 9–10; luyện lại dạng câu hay sai', 'Sửa các lỗi Viết hay gặp theo mã lỗi giáo viên đã ghi', 'Từ 20/12 không học từ mới, chỉ ôn thẻ và từ đã quên', '21/12 ôn nhẹ, ngủ đủ; 22/12 về đích']]
     ],
     c1: [
-      ['Tuần 1', ['Làm trọn một đề để biết điểm xuất phát', 'Nghe Phần 3: nghe một lần rồi tóm tắt ý chính', 'Đọc bài 3 và bài 4: câu suy luận, hàm ý', 'Từ vựng học thuật: 15 từ mỗi ngày']],
-      ['Tuần 2', ['Viết bài luận có quan điểm rõ và đoạn phản biện', 'Nói Phần 3: phát triển ý sâu, trả lời câu hỏi mở rộng', 'Nghe trọn đề, mục tiêu đúng 30/35 câu', 'Đọc trọn đề trong 55 phút']],
-      ['Tuần 3', ['Viết đủ 2 bài trong 60 phút, tự soát lỗi', 'Nói Phần 2: phản biện hai giải pháp không chọn', 'Luyện diễn đạt lại đề bài bằng từ của mình', 'Ôn cụm từ hay đi cùng nhau theo chủ đề']],
-      ['Tuần 4', ['Thi thử đủ 4 kỹ năng, làm hai lần', 'Chữa bài Viết và Nói theo nhận xét của giáo viên', 'Luyện lại câu khó ở bài đọc 4 và Nghe Phần 3', 'Mỗi ngày một bài nghe và một bài đọc']]
+      ['Chặng 1: nắm dạng bài', '2026-12-02', '2026-12-09', ['Thi thử 1 buổi đủ 4 kỹ năng để biết điểm xuất phát', 'Nghe và Đọc trọn Đề 1–5 có bấm giờ, chú ý câu bậc 5', 'Mỗi ngày học 15 từ theo đề và ôn hết thẻ đến hạn', 'Viết 2 bài luận có đoạn phản biện, nộp bản sửa', 'Nói Phần 3 của 3 đề: phát triển ý sâu, ví dụ cụ thể']],
+      ['Chặng 2: tăng tốc', '2026-12-10', '2026-12-16', ['Nghe và Đọc trọn Đề 6–10, đích Nghe từ 30/35, Đọc từ 35/40', 'Viết đủ 2 bài trong 60 phút, không quá 2 mã lỗi mỗi bài', 'Nói đủ 12 phút, trả lời trọn câu hỏi mở rộng', 'Ôn thẻ từ mỗi ngày, không bỏ ngày nào', 'Thi thử buổi 2, so điểm với buổi 1']],
+      ['Chặng cuối: thi thử và tổng ôn', '2026-12-17', '2026-12-22', ['Thi thử thêm 2–3 buổi', 'Luyện lại câu khó ở Đọc bài 4 và Nghe Phần 3', 'Sửa các lỗi Viết hay gặp theo mã lỗi giáo viên đã ghi', 'Từ 20/12 không học từ mới, chỉ ôn thẻ và từ đã quên', '21/12 ôn nhẹ, ngủ đủ; 22/12 về đích']]
     ]
   };
+  var PLAN_END = (V.cfg && V.cfg.planEnd) || '2026-12-22';
+  function dayNum(iso) { var p = String(iso).split('-'); return Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000); }
+  function dm(iso) { var p = String(iso).split('-'); return (+p[2]) + '/' + (+p[1]); }
   // mỗi bậc cần đạt gì: [bậc, điểm trung bình, Nghe, Đọc, Nói và Viết]
   var GOALS = [
     ['b1', '4.0 – 5.5', 'khoảng 14/35 câu', 'khoảng 16/40 câu', 'Bám khung mẫu, nói và viết đủ ý, câu đơn giản và đúng.'],
@@ -1073,17 +1076,25 @@ h1,h2,h3,p{margin:0}
 
   /* ---------- lộ trình ---------- */
   function planBlock() {
-    var done = V.store.get('plan', {}), tk = V.target().key;
-    return h('div', { class: 'plan' }, (PLAN[tk] || PLAN.b1).map(function (w, wi) {
-      var cnt = h('span', { class: 'cnt' });
-      var upd = function () { var c = 0; w[1].forEach(function (_, ii) { if (done[tk + '-' + wi + '-' + ii]) c++; }); cnt.textContent = c + '/' + w[1].length; };
+    var done = V.store.get('plan2', {}), tk = V.target().key, today = V.srs ? V.srs.today() : dayNum(new Date().toISOString().slice(0, 10));
+    return h('div', { class: 'plan p3' }, (PLAN[tk] || PLAN.b1).map(function (w, wi) {
+      var cnt = h('span', { class: 'cnt' }), now = today >= dayNum(w[1]) && today <= dayNum(w[2]);
+      var upd = function () { var c = 0; w[3].forEach(function (_, ii) { if (done[tk + '-' + wi + '-' + ii]) c++; }); cnt.textContent = c + '/' + w[3].length; };
       upd();
-      return h('div', { class: 'week' }, h('h3', null, w[0], cnt), w[1].map(function (it, ii) {
-        var k = tk + '-' + wi + '-' + ii, cb = h('input', { type: 'checkbox' }); cb.checked = !!done[k];
-        cb.addEventListener('change', function () { done[k] = cb.checked; V.store.set('plan', done); upd(); });
-        return h('label', { class: 'chk' }, cb, h('span', null, it));
-      }));
+      return h('div', { class: 'week' + (now ? ' now' : '') }, h('h3', null, w[0], cnt),
+        h('p', { class: 'dates' }, dm(w[1]) + ' – ' + dm(w[2]), now ? h('span', { class: 'pill blue' }, 'Đang ở chặng này') : null),
+        w[3].map(function (it, ii) {
+          var k = tk + '-' + wi + '-' + ii, cb = h('input', { type: 'checkbox' }); cb.checked = !!done[k];
+          cb.addEventListener('change', function () { done[k] = cb.checked; V.store.set('plan2', done); upd(); });
+          return h('label', { class: 'chk' }, cb, h('span', null, it));
+        }));
     }));
+  }
+  function planNote() {
+    var left = dayNum(PLAN_END) - (V.srs ? V.srs.today() : dayNum(new Date().toISOString().slice(0, 10)));
+    return 'Lộ trình rút gọn cho mục tiêu ' + V.target().t + ', về đích ngày ' + dm(PLAN_END) + '. ' +
+      (left > 0 ? 'Còn ' + left + ' ngày. ' : left === 0 ? 'Hôm nay là ngày về đích. ' : 'Đã qua ngày về đích. ') +
+      'Mỗi ngày khoảng 90 phút: 15 phút ôn thẻ từ, phần còn lại làm đề. Đổi mục tiêu ở thước điểm phía trên thì lộ trình đổi theo. Đánh dấu khi học xong, phần đánh dấu được lưu trên máy này.';
   }
 
   /* ---------- mỗi bậc cần đạt gì ---------- */
@@ -1109,7 +1120,7 @@ h1,h2,h3,p{margin:0}
     V.clear(live.words).appendChild(todayWords());
     V.clear(live.goals).appendChild(goalsBlock());
     V.clear(live.plan).appendChild(planBlock());
-    live.planSub.textContent = 'Lộ trình cho mục tiêu ' + V.target().t + '. Đổi mục tiêu ở thước điểm phía trên thì lộ trình đổi theo. Đánh dấu khi học xong, phần đánh dấu được lưu trên máy này.';
+    live.planSub.textContent = planNote();
   }
   function loadRemote() {
     if (!V.sheetOn() || !V.learnerName()) { remote = []; remoteState = ''; redraw(); return; }
@@ -1141,7 +1152,7 @@ h1,h2,h3,p{margin:0}
       h('h3', { style: { fontSize: '1.1rem', fontWeight: '800', margin: '22px 0 8px' } }, 'Mỗi bậc cần đạt gì'),
       live.goals,
       h('p', { class: 'small muted', style: { marginTop: '10px', maxWidth: '74ch' } }, 'Số câu Nghe và Đọc là ước chừng, tính theo tỉ lệ câu đúng. Điểm một kỹ năng thấp có thể được kỹ năng khác kéo lên vì bậc xét theo điểm trung bình.')));
-    var planSec = V.section('Lộ trình 4 tuần', ' ', live.plan); live.planSub = planSec.querySelector('.sub');
+    var planSec = V.section('Lộ trình đến ' + dm(PLAN_END), ' ', live.plan); live.planSub = planSec.querySelector('.sub');
     root.appendChild(planSec);
     root.appendChild(V.section('Trước ngày thi', null,
       h('ul', { class: 'tips' },
