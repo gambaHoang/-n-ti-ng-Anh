@@ -3016,6 +3016,11 @@ window.VIET_DATA = {
       else picked[o.skill] = ({ b1: 0, b2: Math.floor((n - 1) / 2), c1: n - 1 })[V.target().key] || 0;
     }
     // từ màn chữa bài bấm "Học từ vựng của đề này": mở đúng nhóm của đề
+    // bộ từ đổi (02/12: bỏ nhóm từ chung) → bỏ các thẻ ôn của từ không còn trên trang để số thẻ đến hạn khớp
+    if (V.exp && V.srs) (function () {
+      var d = V.srs.get(o.skill), m = byWord(), gone = Object.keys(d).filter(function (k) { return !m[k]; });
+      if (gone.length) { gone.forEach(function (k) { delete d[k]; }); V.srs.save(o.skill, d); }
+    })();
     var go = V.store.get('tv.go.' + o.skill, 0);
     if (go) { V.store.set('tv.go.' + o.skill, 0); o.groups.forEach(function (g, i) { if (g.de === go) picked[o.skill] = i; }); }
     function view() {
@@ -3024,13 +3029,13 @@ window.VIET_DATA = {
       panel.appendChild(h('div', { class: 'vbar' },
         byDe.length ? h('label', { class: 'pick tvde' }, 'Từ theo đề', (function () {
           var sel = h('select', { class: 'field', 'aria-label': 'Chọn từ vựng theo đề' },
-            h('option', { value: '' }, '— chọn đề —'),
+            common.length ? h('option', { value: '' }, '— chọn đề —') : null,
             o.groups.map(function (x, i) { return x.de ? h('option', { value: String(i) }, x.title + ' (' + x.words.length + ' từ)') : null; }));
           sel.value = o.groups[picked[o.skill]].de ? String(picked[o.skill]) : '';
           sel.addEventListener('change', function () { if (sel.value !== '') { picked[o.skill] = +sel.value; view(); } });
           return sel;
         })()) : null,
-        h('div', { class: 'pick' }, byDe.length ? 'Từ chung theo phần thi' : 'Nhóm từ', h('div', { class: 'seg', role: 'group', 'aria-label': 'Nhóm từ chung' }, o.groups.map(function (x, i) {
+        !common.length ? null : h('div', { class: 'pick' }, byDe.length ? 'Từ chung theo phần thi' : 'Nhóm từ', h('div', { class: 'seg', role: 'group', 'aria-label': 'Nhóm từ chung' }, o.groups.map(function (x, i) {
           return x.de ? null : h('button', { type: 'button', 'aria-pressed': i === picked[o.skill] ? 'true' : 'false', title: 'Trình độ ' + x.level, onclick: function () { picked[o.skill] = i; view(); } }, x.title);
         }))),
         V.speedToggle()));
