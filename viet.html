@@ -4380,7 +4380,14 @@ window.VIET_DATA = {
     function tick() {
       var left = total - (Date.now() - t0) / 1000;
       clock.textContent = left > 0 ? mmss(left) : 'Hết giờ';
-      if (left <= 0 && !clock.classList.contains('late')) { clock.classList.add('late'); V.toast('Đã hết ' + Math.round(total / 60) + ' phút. Bạn vẫn viết tiếp được, nhưng khi thi thật thì phải dừng bút.'); }
+      if (left <= 0 && !clock.classList.contains('late')) {
+        clock.classList.add('late');
+        if (V.exp) {   // 02/12: hết giờ tự nộp và tự lưu bài viết
+          var any = 0; tasks.forEach(function (tk) { any += count(boxes[tk.id].value); });
+          if (any) { stopTimer(); V.toast('Đã hết ' + Math.round(total / 60) + ' phút. Bài viết được tự nộp và gửi cho ' + V.teacher() + '.'); finish('Hết giờ, máy tự nộp'); return; }
+        }
+        V.toast('Đã hết ' + Math.round(total / 60) + ' phút. Bạn vẫn viết tiếp được, nhưng khi thi thật thì phải dừng bút.');
+      }
     }
     function upd() {
       var n = 0; tasks.forEach(function (tk) { if (boxes[tk.id]) n += count(boxes[tk.id].value); });
@@ -4580,8 +4587,26 @@ window.VIET_DATA = {
         h('span', null, 'Gửi kèm bài viết để ' + V.teacher() + ' đọc và chấm. Bỏ chọn nếu bạn chỉ muốn gửi điểm tự chấm.')));
       box.appendChild(warn);
       var saveBtn = h('button', { class: 'btn primary', type: 'button', onclick: save }, 'Lưu kết quả');
+      var autoMa = /Hết giờ/.test(chk || '') && V.exp ? autoSave() : '';
       box.appendChild(h('div', { class: 'row', style: { marginTop: '16px' } }, saveBtn));
-      if (V.pending) V.pending.set('Hãy chấm các tiêu chí rồi bấm “Lưu kết quả” để ' + V.teacher() + ' nhận được bài viết.', saveBtn);
+      if (V.pending) V.pending.set(autoMa ? 'Bài viết đã được gửi. Hãy tự chấm rồi bấm “Lưu kết quả” để lưu điểm tự chấm.' : 'Hãy chấm các tiêu chí rồi bấm “Lưu kết quả” để ' + V.teacher() + ' nhận được bài viết.', saveBtn);
+      // gửi ngay bài viết khi máy tự nộp do hết giờ (giáo viên luôn nhận được bài, kể cả khi học viên không tự chấm)
+      function autoSave() {
+        var ma = V.uid() + '-' + Date.now().toString(36), st = h('p', { class: 'notice', role: 'status', style: { marginTop: '10px' } }, 'Hết giờ: bài viết đang được tự lưu và gửi cho ' + V.teacher() + '…');
+        box.insertBefore(st, box.children[1] || null);
+        var row = { 'Đề': test.title, 'Phần': whole ? 'Cả đề' : tasks[0].title, 'Số từ': done.map(function (tk) { return tk.title + ': ' + count(texts[tk.id]); }).join('; '),
+          'Thời gian viết': mins + ' phút', 'Tự chấm /10': '', 'Chi tiết tự chấm': 'Chưa tự chấm (hết giờ, máy tự nộp)', 'Mục tiêu': V.target().t, 'Mã': ma,
+          'Soát lỗi trước khi nộp': chk, 'Bài viết': done.map(function (tk) { return (done.length > 1 ? tk.title.toUpperCase() + '\n' : '') + texts[tk.id]; }).join('\n\n') };
+        V.expRow(row, null);
+        var kt = {}; done.forEach(function (tk) { kt[tk.id] = texts[tk.id]; });
+        keepSaved({ ma: ma, ts: Date.now(), de: test.title, part: row['Phần'], testId: test.id, tasks: done.map(function (tk) { return tk.id; }), texts: kt, self: null });
+        if (!V.sheetOn()) { st.textContent = 'Hết giờ: bài viết đã được lưu trên máy này.'; return ma; }
+        V.send('viet', row, function (ok) {
+          st.textContent = ok ? 'Hết giờ: bài viết đã được tự lưu và gửi cho ' + V.teacher() + '. Bạn vẫn nên tự chấm bên dưới để biết điểm của mình.'
+            : 'Hết giờ: bài viết đã lưu trên máy này nhưng chưa gửi được. Hãy tự chấm rồi bấm “Lưu kết quả” để gửi lại.';
+        });
+        return ma;
+      }
       function save() {
         var left = done.length * CRIT.length - Object.keys(pick).length;
         if (left > 0) {
@@ -4613,7 +4638,7 @@ window.VIET_DATA = {
         V.expRow(row, rec);
         if (V.exp) {
           if (chk) row['Soát lỗi trước khi nộp'] = chk;
-          row['Mã'] = V.uid() + '-' + Date.now().toString(36);
+          row['Mã'] = autoMa || (V.uid() + '-' + Date.now().toString(36));   // cùng Mã với bản tự lưu khi hết giờ → Sheet (Apps Script bản 5) cập nhật đúng dòng đó
           var keep = { ma: row['Mã'], ts: Date.now(), de: test.title, part: row['Phần'], testId: test.id, tasks: done.map(function (tk) { return tk.id; }), texts: {}, self: score10 };
           done.forEach(function (tk) { keep.texts[tk.id] = texts[tk.id]; });
           keepSaved(keep);

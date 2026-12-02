@@ -8,6 +8,8 @@
  *      · Thực thi với tư cách: Tôi   · Người có quyền truy cập: Bất kỳ ai
  *   4. Copy "URL ứng dụng web" (…/exec) → dán vào sheetUrl ở đầu cả 5 file index, nghe, noi, doc, viet.
  *
+ * Bản 5 (02/12/2026): dòng gửi lên có "Mã" trùng một dòng đã có thì CẬP NHẬT dòng đó thay vì thêm dòng mới
+ *         (bài Viết tự lưu khi hết giờ, học viên tự chấm sau đó). Có thêm cột "Cập nhật lúc".
  * Bản 4 (01/12/2026): trang Viết có cột "Mã lỗi GV" (thầy ghi 2–3 mã lỗi trọng tâm, xem trang tính "Mã lỗi Viết");
  *         học viên nộp bản sửa thì dòng bài gốc được đánh dấu ở cột "Bản sửa đã nộp".
  * Bản 3 (01/12/2026): thêm trang tính "Thi thử" nhận điểm tổng hợp mỗi buổi thi thử.
@@ -84,6 +86,26 @@ function doPost(e) {
     sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold').setBackground('#e6f0ff');
     if (isNew) formatSheet_(sh, headers);
     else tail.forEach(function (c) { var i = headers.indexOf(c); sh.getRange(2, i + 1, Math.max(sh.getMaxRows() - 1, 1), 1).setBackground('#fff8e1'); });
+
+    // bản 5: cùng Mã với một dòng đã có → cập nhật dòng đó (không đụng cột của giáo viên và cột Thời gian)
+    var iMa0 = headers.indexOf('Mã'), ma0 = String(row['Mã'] || ''), upd = 0;
+    if (ma0 && iMa0 >= 0 && sh.getLastRow() > 1) {
+      var n0 = Math.min(300, sh.getLastRow() - 1), s0 = sh.getLastRow() - n0 + 1;
+      var codes0 = sh.getRange(s0, iMa0 + 1, n0, 1).getDisplayValues();
+      for (var k0 = codes0.length - 1; k0 >= 0; k0--) if (codes0[k0][0] === ma0) { upd = s0 + k0; break; }
+    }
+    if (upd) {
+      if (headers.indexOf('Cập nhật lúc') < 0) { headers.push('Cập nhật lúc'); sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold').setBackground('#e6f0ff'); }
+      row['Cập nhật lúc'] = new Date();
+      headers.forEach(function (hd, i) {
+        if (hd === 'Thời gian' || hd === 'Mã' || hd === 'Học viên' || tcols.indexOf(hd) >= 0) return;
+        var v = row[hd]; if (v === undefined || v === null || v === '') return;
+        var cv = hd === 'Cập nhật lúc' ? v : cell_(hd, v), c = sh.getRange(upd, i + 1);
+        c.setNumberFormat(hd === 'Cập nhật lúc' ? 'dd/MM/yyyy HH:mm' : (typeof cv === 'number' ? '0.0' : '@'));
+        c.setValue(cv);
+      });
+      return json_({ ok: true, ma: ma0, updated: true });
+    }
 
     row['Thời gian'] = new Date();
     var values = headers.map(function (hd) { return cell_(hd, row[hd]); });

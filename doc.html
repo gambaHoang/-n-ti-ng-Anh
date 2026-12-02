@@ -9142,7 +9142,11 @@ window.DOC_DATA = {
       var left = limit - (Date.now() - t0) / 1000;
       clock.textContent = left > 0 ? mmss(left) : 'Hết giờ';
       clock.classList.toggle('late', left <= 0);
-      if (left <= 0 && !warned) { warned = true; V.toast('Đã hết ' + minutes + ' phút. Bạn vẫn có thể làm tiếp rồi nộp bài.'); }
+      if (left <= 0 && !warned) {
+        warned = true;
+        if (V.exp) { stopTimer(); V.toast('Đã hết ' + minutes + ' phút. Bài được tự nộp và lưu kết quả.'); trySubmit(true); }   // 02/12: hết giờ tự lưu
+        else V.toast('Đã hết ' + minutes + ' phút. Bạn vẫn có thể làm tiếp rồi nộp bài.');
+      }
     }
     panel.appendChild(h('div', { class: 'dobar' },
       h('div', null, h('b', null, title), count, clock),
