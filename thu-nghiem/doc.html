@@ -296,6 +296,8 @@ body.doing .nav{position:static}
 .srs-form{display:grid;gap:10px;margin-top:12px}
 .srs-in{font-size:1.15rem;padding:10px 12px;max-width:420px;width:100%}
 .srs-hint{min-height:1em}
+.vbar .tvde{display:flex;align-items:center;gap:8px}
+.vbar .tvde select{min-height:38px;padding:6px 10px;border-radius:10px;font-weight:600}
 /* ===== TRANG ĐỌC ===== */
 .wrap.wide{max-width:1280px}
 .dobar .clock{margin-left:14px;font-weight:700;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);padding:3px 10px;border-radius:8px;white-space:nowrap}
@@ -776,7 +778,7 @@ body.doing .nav{position:static}
       h('div', { class: 'say' },
         clipButton('Giọng nữ', 'tu/' + s + '-f.mp3', it.w, 'Nghe giọng nữ đọc: ' + it.w),
         clipButton('Giọng nam', 'tu/' + s + '-m.mp3', it.w, 'Nghe giọng nam đọc: ' + it.w),
-        it.ex ? clipButton('Câu ví dụ', 'tu/' + s + '-ex.mp3', it.ex, 'Nghe câu ví dụ: ' + it.ex) : null));
+        it.ex ? clipButton('Câu ví dụ', 'tu/' + (it.exa || s + '-ex') + '.mp3', it.ex, 'Nghe câu ví dụ: ' + it.ex) : null));
   }
 
   /* ---------- gửi kết quả về Google Sheet ---------- */
@@ -7969,19 +7971,37 @@ window.DOC_DATA = {
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function top() { try { window.scrollTo(0, 0); } catch (e) { } }
 
+  // nút "Học từ vựng của Đề N" ở màn chữa bài (chỉ hiện khi đề đó có nhóm từ riêng)
+  V.tvButton = function (skill, groups, testId) {
+    var n = +String(testId || '').replace(/\D+/g, '');
+    if (!n || !(groups || []).some(function (g) { return g.de === n; })) return null;
+    return h('button', { class: 'btn blue', type: 'button', onclick: function () { V.store.set('tv.go.' + skill, n); location.hash = 'tu-vung'; try { window.scrollTo(0, 0); } catch (e) { } } }, 'Học từ vựng của Đề ' + n);
+  };
   V.vocabTab = function (panel, o) {
-    var n = o.groups.length;
+    var common = o.groups.filter(function (g) { return !g.de; }), byDe = o.groups.filter(function (g) { return g.de; }), n = common.length;
     if (picked[o.skill] === undefined) picked[o.skill] = ({ b1: 0, b2: Math.floor((n - 1) / 2), c1: n - 1 })[V.target().key] || 0;
+    // từ màn chữa bài bấm "Học từ vựng của đề này": mở đúng nhóm của đề
+    var go = V.store.get('tv.go.' + o.skill, 0);
+    if (go) { V.store.set('tv.go.' + o.skill, 0); o.groups.forEach(function (g, i) { if (g.de === go) picked[o.skill] = i; }); }
     function view() {
       V.stopClip(); V.clear(panel);
       var g = o.groups[picked[o.skill]];
       panel.appendChild(h('div', { class: 'vbar' },
-        h('div', { class: 'pick' }, 'Nhóm từ', h('div', { class: 'seg', role: 'group', 'aria-label': 'Nhóm từ' }, o.groups.map(function (x, i) {
-          return h('button', { type: 'button', 'aria-pressed': i === picked[o.skill] ? 'true' : 'false', title: 'Trình độ ' + x.level, onclick: function () { picked[o.skill] = i; view(); } }, x.title);
+        h('div', { class: 'pick' }, byDe.length ? 'Từ chung' : 'Nhóm từ', h('div', { class: 'seg', role: 'group', 'aria-label': 'Nhóm từ chung' }, o.groups.map(function (x, i) {
+          return x.de ? null : h('button', { type: 'button', 'aria-pressed': i === picked[o.skill] ? 'true' : 'false', title: 'Trình độ ' + x.level, onclick: function () { picked[o.skill] = i; view(); } }, x.title);
         }))),
+        byDe.length ? h('label', { class: 'pick tvde' }, 'Từ của đề', (function () {
+          var sel = h('select', { class: 'field', 'aria-label': 'Chọn từ vựng theo đề' },
+            h('option', { value: '' }, '— chọn đề —'),
+            o.groups.map(function (x, i) { return x.de ? h('option', { value: String(i) }, x.title + ' (' + x.words.length + ' từ)') : null; }));
+          sel.value = o.groups[picked[o.skill]].de ? String(picked[o.skill]) : '';
+          sel.addEventListener('change', function () { if (sel.value !== '') { picked[o.skill] = +sel.value; view(); } });
+          return sel;
+        })()) : null,
         V.speedToggle()));
       if (V.exp && V.srs) panel.appendChild(srsBox());
       panel.appendChild(h('p', { class: 'muted', style: { margin: '12px 0 14px', maxWidth: '70ch' } },
+        g.de ? g.words.length + ' từ lấy từ chính ' + g.title + ' của phần luyện tập; câu ví dụ là câu trong đề. Học sau khi làm đề để nhớ từ trong ngữ cảnh vừa gặp.' :
         g.words.length + ' từ lấy từ ' + (o.source ? o.source + ' ' : '') + g.title + ', trình độ ' + g.level + '. Nghe giọng nữ và giọng nam, đọc theo, rồi làm bài kiểm tra nhanh.'));
       panel.appendChild(h('div', { class: 'words' }, g.words.map(V.wordCard)));
       panel.appendChild(h('div', { class: 'row', style: { marginTop: '18px' } },
@@ -8061,7 +8081,7 @@ window.DOC_DATA = {
       Object.keys(d).forEach(function (w) { if (d[w].due > t && (next === null || d[w].due < next)) next = d[w].due; });
       var line = st.due ? h('b', null, 'Hôm nay có ' + st.due + ' thẻ đến hạn ôn.') :
         st.total - st.fresh ? h('b', null, 'Hôm nay không còn thẻ nào đến hạn.' + (next !== null ? ' Lần ôn tới: ' + (next - t === 1 ? 'ngày mai' : 'sau ' + (next - t) + ' ngày') + '.' : '')) :
-        h('b', null, 'Bạn chưa học thẻ nào ở phần này.');
+        h('b', null, 'Bạn chưa học thẻ nào ở kỹ năng này.');
       return h('section', { class: 'srs' },
         h('div', { class: 'srs-h' }, h('h2', null, 'Ôn thẻ từ mỗi ngày'), V.trial ? h('span', { class: 'pill exp' }, 'Thử nghiệm') : null),
         h('p', { class: 'muted' }, 'Mỗi từ được hỏi theo ba cách: nghe rồi chọn nghĩa, nhìn nghĩa rồi gõ từ, nghe rồi chép lại. Nhớ đúng thì lần ôn sau giãn ra 1, 3, 7, 14, 21 ngày; quên thì ôn lại từ ngày mai. Mỗi ngày 15–20 phút là đủ.'),

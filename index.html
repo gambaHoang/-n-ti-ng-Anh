@@ -731,7 +731,7 @@ h1,h2,h3,p{margin:0}
       h('div', { class: 'say' },
         clipButton('Giọng nữ', 'tu/' + s + '-f.mp3', it.w, 'Nghe giọng nữ đọc: ' + it.w),
         clipButton('Giọng nam', 'tu/' + s + '-m.mp3', it.w, 'Nghe giọng nam đọc: ' + it.w),
-        it.ex ? clipButton('Câu ví dụ', 'tu/' + s + '-ex.mp3', it.ex, 'Nghe câu ví dụ: ' + it.ex) : null));
+        it.ex ? clipButton('Câu ví dụ', 'tu/' + (it.exa || s + '-ex') + '.mp3', it.ex, 'Nghe câu ví dụ: ' + it.ex) : null));
   }
 
   /* ---------- gửi kết quả về Google Sheet ---------- */

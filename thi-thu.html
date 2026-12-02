@@ -296,6 +296,8 @@ body.doing .nav{position:static}
 .srs-form{display:grid;gap:10px;margin-top:12px}
 .srs-in{font-size:1.15rem;padding:10px 12px;max-width:420px;width:100%}
 .srs-hint{min-height:1em}
+.vbar .tvde{display:flex;align-items:center;gap:8px}
+.vbar .tvde select{min-height:38px;padding:6px 10px;border-radius:10px;font-weight:600}
 /* ===== TRANG ĐỌC ===== */
 .wrap.wide{max-width:1280px}
 .dobar .clock{margin-left:14px;font-weight:700;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);padding:3px 10px;border-radius:8px;white-space:nowrap}
@@ -957,7 +959,7 @@ mark.hl{background:#ffec99;color:inherit;padding:0 2px;border-radius:3px}
       h('div', { class: 'say' },
         clipButton('Giọng nữ', 'tu/' + s + '-f.mp3', it.w, 'Nghe giọng nữ đọc: ' + it.w),
         clipButton('Giọng nam', 'tu/' + s + '-m.mp3', it.w, 'Nghe giọng nam đọc: ' + it.w),
-        it.ex ? clipButton('Câu ví dụ', 'tu/' + s + '-ex.mp3', it.ex, 'Nghe câu ví dụ: ' + it.ex) : null));
+        it.ex ? clipButton('Câu ví dụ', 'tu/' + (it.exa || s + '-ex') + '.mp3', it.ex, 'Nghe câu ví dụ: ' + it.ex) : null));
   }
 
   /* ---------- gửi kết quả về Google Sheet ---------- */
