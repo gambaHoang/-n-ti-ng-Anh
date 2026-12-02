@@ -194,6 +194,22 @@ h1,h2,h3,p{margin:0}
 .pill.lv3.ok,.pill.lv4.ok,.pill.lv5.ok{box-shadow:inset 0 0 0 1.5px var(--ok)}
 .q .qt .pill + .pill{margin-left:6px}
 .chips .first{font-size:.75rem;opacity:.8;margin-left:2px}
+/* hộp bắt buộc nhập tên */
+.gate{position:fixed;inset:0;z-index:1000;background:rgba(15,20,35,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+html.gated,html.gated body{overflow:hidden}
+.gate-card{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:22px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:grid;gap:8px}
+.gate-card h2{margin:0;font-size:1.3rem}
+.gate-card p{margin:0 0 6px;color:var(--muted)}
+.gate-lb{font-weight:700;margin-top:4px}
+.gate-card .field{font-size:1.1rem;padding:10px 12px;width:100%}
+.gate-err{color:var(--bad,#b42318);font-weight:600;margin:0;min-height:0}
+.gate-card .btn{justify-self:start;margin-top:6px}
+/* thanh nhắc lưu kết quả */
+.pendbar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:900;max-width:min(760px,calc(100% - 24px));width:max-content;
+  background:var(--warn-soft,#fff4d6);border:1.5px solid #e6b84a;color:var(--ink);border-radius:14px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.15);
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.95rem}
+html.pending #app{padding-bottom:90px}
+@media print{.pendbar{display:none}}
 /* ===== LUYỆN TẬP: danh sách bài, làm bài, chấm, chữa (dùng chung cho Nghe và Đọc) ===== */
 .test{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px 8px;margin-bottom:18px}
 .test h2{font-size:1.35rem;font-weight:800;margin-bottom:4px}
@@ -698,8 +714,66 @@ mark.hl{background:#ffec99;color:inherit;padding:0 2px;border-radius:3px}
       'Điểm tính tiến độ là điểm lần làm đầu tiên của mỗi đề; câu Nghe và Đọc có gắn bậc 3, 4, 5. Kết quả ở bản này lưu riêng, không lẫn với trang chính.'));
     render(root);
     audioCheck(root);
+    if (sheetOn() && !learnerName()) nameGate();
     root.appendChild(h('footer', { class: 'foot' },
       (C.brand || 'Luyện thi VSTEP') + ' ' + (C.level || 'B1–C1') + '. Kết quả làm bài được lưu trên máy này' + (sheetOn() ? ' và gửi về bảng điểm của ' + teacher() + '.' : '.')));
+  }
+
+  /* ---------- nhắc lưu kết quả (02/12/2026) ----------
+     pending.set(lời nhắc, nút cần bấm): hiện thanh nhắc dính ở cuối màn hình, hỏi lại khi rời trang hoặc bấm menu.
+     pending.clear(): khi đã nộp/lưu xong.                                                               */
+  var pending = (function () {
+    var msg = '', target = null, bar = null;
+    function draw() {
+      if (!document.body) return;
+      if (!bar) { bar = h('div', { class: 'pendbar', role: 'status', 'aria-live': 'polite' }); document.body.appendChild(bar); }
+      clear(bar);
+      if (!msg) { bar.hidden = true; document.documentElement.classList.remove('pending'); return; }
+      bar.hidden = false; document.documentElement.classList.add('pending');
+      add(bar, [h('span', null, h('b', null, 'Chưa lưu kết quả. '), msg),
+        target ? h('button', { class: 'btn small primary', type: 'button', onclick: function () {
+          try { target.scrollIntoView({ block: 'center' }); target.focus(); } catch (e) { }
+        } }, 'Đến nút lưu') : null]);
+    }
+    window.addEventListener('beforeunload', function (e) { if (msg) { e.preventDefault(); e.returnValue = ''; return ''; } });
+    // bấm menu, đổi thẻ, về danh sách khi chưa lưu: hỏi lại
+    document.addEventListener('click', function (e) {
+      if (!msg) return;
+      var el = e.target && e.target.closest ? e.target.closest('nav a, .tabs a, .tabs button, a[href]') : null;
+      if (!el || (bar && bar.contains(el))) return;
+      if (!window.confirm('Bạn chưa lưu kết quả, rời đi thì ' + teacher() + ' sẽ không nhận được bài. Vẫn rời đi?')) { e.preventDefault(); e.stopPropagation(); }
+      else { msg = ''; target = null; draw(); }
+    }, true);
+    return {
+      set: function (m, t) { msg = m || ''; target = t || null; draw(); },
+      clear: function () { msg = ''; target = null; draw(); },
+      on: function () { return !!msg; }
+    };
+  })();
+
+  /* ---------- bắt buộc nhập tên (02/12/2026) ----------
+     Có Sheet mà chưa có tên thì che trang bằng hộp nhập họ tên; nhập xong mới làm bài được,
+     để giáo viên nhận kết quả có tên (trước đó có nhiều dòng "(chưa nhập tên)").            */
+  function nameGate() {
+    if (window.__noGate) return;   // chỉ dùng trong kiểm thử tự động
+    var inp = h('input', { class: 'field', type: 'text', id: 'gate-name', autocomplete: 'name', autocapitalize: 'words', maxlength: '60',
+      placeholder: 'Ví dụ: Nguyễn Văn An', 'aria-describedby': 'gate-note' });
+    var err = h('p', { class: 'gate-err', role: 'alert' });
+    var form = h('form', { class: 'gate-card', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'gate-title',
+      onsubmit: function (e) {
+        e.preventDefault();
+        var n = inp.value.trim().replace(/\s+/g, ' ');
+        if (n.length < 4 || n.split(' ').length < 2) { err.textContent = 'Hãy nhập đủ họ và tên (ít nhất hai chữ), để ' + teacher() + ' biết bài là của ai.'; inp.focus(); return; }
+        setLearner(n); location.reload();
+      } },
+      h('h2', { id: 'gate-title' }, 'Nhập họ tên để bắt đầu'),
+      h('p', { id: 'gate-note' }, 'Kết quả làm bài sẽ được gửi cho ' + teacher() + ' kèm họ tên của bạn. Hãy nhập đúng họ tên thật; trên mỗi máy chỉ cần nhập một lần.'),
+      h('label', { for: 'gate-name', class: 'gate-lb' }, 'Họ và tên'), inp, err,
+      h('button', { class: 'btn primary', type: 'submit' }, 'Bắt đầu học'));
+    var ov = h('div', { class: 'gate' }, form);
+    document.body.appendChild(ov);
+    document.documentElement.classList.add('gated');
+    try { inp.focus(); } catch (e) { }
   }
 
   /* ---------- ô nhập tên học viên ---------- */
@@ -908,7 +982,7 @@ mark.hl{background:#ffec99;color:inherit;padding:0 2px;border-radius:3px}
     mount: mount, pageHead: pageHead, section: section, pager: pager, teacher: teacher, cap: cap,
     audioUrl: audioUrl, isSlow: isSlow, playClip: playClip, stopClip: stopClip, clipButton: clipButton, speedToggle: speedToggle, wordCard: wordCard,
     sheetOn: sheetOn, send: send, postSheet: postSheet, jsonp: jsonp, feedback: feedback,
-    srs: srs, exp: EXP, trial: TRIAL, attemptNote: attemptNote, levelReport: levelReport, lvPill: lvPill, expRow: expRow
+    srs: srs, pending: pending, exp: EXP, trial: TRIAL, attemptNote: attemptNote, levelReport: levelReport, lvPill: lvPill, expRow: expRow
   };
 })();
 </script>
@@ -5224,7 +5298,10 @@ window.NOI_DATA = {
   function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
   function dura(s) { s = Math.round(s); var m = Math.floor(s / 60); return (m ? m + ' phút ' : '') + (s % 60) + ' giây'; }
   function top() { try { if (document.body.classList.contains('doing')) bar.scrollIntoView(); else window.scrollTo(0, 0); } catch (e) { } }
-  function doing(on) { document.body.classList.toggle('doing', !!on); }
+  function doing(on) {
+    document.body.classList.toggle('doing', !!on);
+    if (V.pending) { if (on) V.pending.set('Bài nói đang làm dở. Làm hết các phần rồi tự chấm và bấm “Lưu kết quả” để gửi cho ' + V.teacher() + '.'); else V.pending.clear(); }   // nhắc lưu kết quả
+  }
   function shown(score) { return V.fmtScore(V.round05(score)); }
   function lastResult(title) {
     var r = V.results.of('noi').filter(function (x) { return x.title === title && typeof x.score10 === 'number'; })[0];
@@ -5685,13 +5762,16 @@ window.NOI_DATA = {
       if (V.sheetOn() && hasAudio) box.appendChild(h('label', { class: 'send', for: 'noi-send-audio' }, sendAudio,
         h('span', null, 'Gửi kèm các bản ghi âm để ' + V.teacher() + ' nghe và chấm. Bỏ chọn nếu bạn chỉ muốn gửi điểm tự chấm.')));
       box.appendChild(warn);
-      box.appendChild(h('div', { class: 'row', style: { marginTop: '16px' } }, h('button', { class: 'btn primary', type: 'button', onclick: save }, 'Lưu kết quả')));
+      var saveBtn = h('button', { class: 'btn primary', type: 'button', onclick: save }, 'Lưu kết quả');
+      box.appendChild(h('div', { class: 'row', style: { marginTop: '16px' } }, saveBtn));
+      if (V.pending) V.pending.set('Hãy chấm các tiêu chí rồi bấm “Lưu kết quả” để ' + V.teacher() + ' nhận được bài nói.', saveBtn);
       function save() {
         var left = CRIT.length - Object.keys(pick).length;
         if (left > 0) {
           V.clear(warn).appendChild(h('div', { class: 'notice warn', style: { marginTop: '14px' }, role: 'alert' }, 'Còn ' + left + ' tiêu chí chưa chọn.'));
           return;
         }
+        if (V.pending) V.pending.clear();
         var sum = 0, low = 0;
         CRIT.forEach(function (c, ci) { sum += LEVELS[pick[ci]][1]; if (pick[ci] < pick[low]) low = ci; });
         var score10 = Math.round(sum / CRIT.length * 10) / 10, whole = parts.length === PARTS.length;
