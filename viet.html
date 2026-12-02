@@ -3011,7 +3011,10 @@ window.VIET_DATA = {
   };
   V.vocabTab = function (panel, o) {
     var common = o.groups.filter(function (g) { return !g.de; }), byDe = o.groups.filter(function (g) { return g.de; }), n = common.length;
-    if (picked[o.skill] === undefined) picked[o.skill] = ({ b1: 0, b2: Math.floor((n - 1) / 2), c1: n - 1 })[V.target().key] || 0;
+    if (picked[o.skill] === undefined) {
+      if (byDe.length) picked[o.skill] = o.groups.indexOf(byDe[0]);     // có từ theo đề: mở sẵn Đề 1
+      else picked[o.skill] = ({ b1: 0, b2: Math.floor((n - 1) / 2), c1: n - 1 })[V.target().key] || 0;
+    }
     // từ màn chữa bài bấm "Học từ vựng của đề này": mở đúng nhóm của đề
     var go = V.store.get('tv.go.' + o.skill, 0);
     if (go) { V.store.set('tv.go.' + o.skill, 0); o.groups.forEach(function (g, i) { if (g.de === go) picked[o.skill] = i; }); }
@@ -3019,10 +3022,7 @@ window.VIET_DATA = {
       V.stopClip(); V.clear(panel);
       var g = o.groups[picked[o.skill]];
       panel.appendChild(h('div', { class: 'vbar' },
-        h('div', { class: 'pick' }, byDe.length ? 'Từ chung' : 'Nhóm từ', h('div', { class: 'seg', role: 'group', 'aria-label': 'Nhóm từ chung' }, o.groups.map(function (x, i) {
-          return x.de ? null : h('button', { type: 'button', 'aria-pressed': i === picked[o.skill] ? 'true' : 'false', title: 'Trình độ ' + x.level, onclick: function () { picked[o.skill] = i; view(); } }, x.title);
-        }))),
-        byDe.length ? h('label', { class: 'pick tvde' }, 'Từ của đề', (function () {
+        byDe.length ? h('label', { class: 'pick tvde' }, 'Từ theo đề', (function () {
           var sel = h('select', { class: 'field', 'aria-label': 'Chọn từ vựng theo đề' },
             h('option', { value: '' }, '— chọn đề —'),
             o.groups.map(function (x, i) { return x.de ? h('option', { value: String(i) }, x.title + ' (' + x.words.length + ' từ)') : null; }));
@@ -3030,6 +3030,9 @@ window.VIET_DATA = {
           sel.addEventListener('change', function () { if (sel.value !== '') { picked[o.skill] = +sel.value; view(); } });
           return sel;
         })()) : null,
+        h('div', { class: 'pick' }, byDe.length ? 'Từ chung theo phần thi' : 'Nhóm từ', h('div', { class: 'seg', role: 'group', 'aria-label': 'Nhóm từ chung' }, o.groups.map(function (x, i) {
+          return x.de ? null : h('button', { type: 'button', 'aria-pressed': i === picked[o.skill] ? 'true' : 'false', title: 'Trình độ ' + x.level, onclick: function () { picked[o.skill] = i; view(); } }, x.title);
+        }))),
         V.speedToggle()));
       if (V.exp && V.srs) panel.appendChild(srsBox());
       panel.appendChild(h('p', { class: 'muted', style: { margin: '12px 0 14px', maxWidth: '70ch' } },
@@ -3747,7 +3750,8 @@ window.VIET_DATA = {
     }
     panel.appendChild(h('div', { class: 'row', style: { margin: '14px 0 6px' } },
       viewOnly ? h('button', { class: 'btn primary', type: 'button', onclick: edit }, 'Viết đề này') : [h('button', { class: 'btn', type: 'button', onclick: edit }, 'Sửa bài viết'), fresh],
-      h('button', { class: 'btn', type: 'button', onclick: back }, 'Về danh sách đề')));
+      h('button', { class: 'btn', type: 'button', onclick: back }, 'Về danh sách đề'),
+      V.exp ? V.tvButton('viet', D.vocab, test.id) : null));
 
     function modelBox(tk) {
       var box = h('div', { class: 'model' }), t = test[tk.id];
@@ -3781,7 +3785,8 @@ window.VIET_DATA = {
     if (done.length) panel.appendChild(assess());
     panel.appendChild(h('div', { class: 'row', style: { marginTop: '18px' } },
       h('button', { class: 'btn primary', type: 'button', onclick: edit }, viewOnly ? 'Viết đề này' : 'Sửa bài viết'),
-      h('button', { class: 'btn', type: 'button', onclick: back }, 'Về danh sách đề')));
+      h('button', { class: 'btn', type: 'button', onclick: back }, 'Về danh sách đề'),
+      V.exp ? V.tvButton('viet', D.vocab, test.id) : null));
 
     /* ---------- tự chấm theo 4 tiêu chí của bài thi Viết ---------- */
     function assess() {
