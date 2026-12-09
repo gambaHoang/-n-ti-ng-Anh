@@ -8819,7 +8819,7 @@ window.DOC_DATA = {
       if (V.exp && V.srs) panel.appendChild(srsBox());
       panel.appendChild(h('p', { class: 'muted', style: { margin: '12px 0 14px', maxWidth: '70ch' } },
         g.de ? g.words.length + ' từ lấy từ chính ' + g.title + ' của phần luyện tập; câu ví dụ là câu trong đề. Học sau khi làm đề để nhớ từ trong ngữ cảnh vừa gặp.' :
-        g.words.length + ' từ lấy từ ' + (o.source ? o.source + ' ' : '') + g.title + ', trình độ ' + g.level + '. Nghe giọng nữ và giọng nam, đọc theo, rồi làm bài kiểm tra nhanh.'));
+        g.words.length + ' từ lấy từ ' + (o.source ? o.source + ' ' : '') + g.title + (g.level && g.level !== 'theo đề' ? ', trình độ ' + g.level : '') + '. Nghe giọng nữ và giọng nam, đọc theo, rồi làm bài kiểm tra nhanh.'));
       panel.appendChild(h('div', { class: 'words' }, g.words.map(V.wordCard)));
       panel.appendChild(h('div', { class: 'row', style: { marginTop: '18px' } },
         h('button', { class: 'btn primary', type: 'button', onclick: function () { quiz(g); } }, 'Kiểm tra nhanh ' + Math.min(10, g.words.length) + ' từ')));
@@ -9097,7 +9097,7 @@ window.DOC_DATA = {
   function listView() {
     stopTimer(); wide(false); doing(false); V.clear(panel);
     var tg = V.target();
-    var tip = { b1: 'Với mục tiêu B1, hãy làm chắc Bài đọc 1 và 2. Bài 3 và 4 làm được câu nào hay câu đó, nhưng đừng bỏ trống.',
+    var tip = { b1: 'Với mục tiêu B1, hãy làm đủ cả bốn bài và không bỏ trống câu nào: câu ở bài nào cũng tính điểm như nhau. Gặp bài khó, đọc câu hỏi trước rồi tìm ý trong bài.',
       b2: 'Với mục tiêu B2, ba bài đầu cần đúng phần lớn. Tập giữ đúng thời gian cho từng bài.',
       c1: 'Với mục tiêu C1, hãy làm cả đề trong 60 phút như thi thật và nhắm đúng từ 34/40 câu.' }[tg.key];
     panel.appendChild(h('p', { class: 'notice', style: { marginBottom: '16px' } }, tip));
@@ -9111,13 +9111,13 @@ window.DOC_DATA = {
       var rows = t.passages.map(function (p) {
         var title = t.title + ', ' + p.title, last = lastResult(title);
         return h('li', null,
-          h('div', { class: 'pt' }, h('b', null, p.title), h('span', { class: 'pill blue' }, p.level)),
+          h('div', { class: 'pt' }, h('b', null, p.title)),
           h('div', { class: 'pd' }, h('span', { lang: 'en' }, p.name), '. Khoảng ' + (Math.round(p.words / 10) * 10) + ' từ, 10 câu, ' + p.minutes + ' phút.', last ? h('span', { class: 'last' }, lastLabel() + last) : null),
           h('button', { class: 'btn blue', type: 'button', onclick: function () { start(t, [p], title, p.minutes); } }, 'Làm ' + p.title));
       });
       var whole = t.title + ', cả đề', lastW = lastResult(whole);
       rows.push(h('li', null,
-        h('div', { class: 'pt' }, h('b', null, 'Cả đề'), h('span', { class: 'pill blue' }, 'B1–C1')),
+        h('div', { class: 'pt' }, h('b', null, 'Cả đề')),
         h('div', { class: 'pd' }, 'Làm liền bốn bài, ' + t.count + ' câu trong ' + t.minutes + ' phút. Kết quả được quy ra thang điểm 10.', lastW ? h('span', { class: 'last' }, lastLabel() + lastW) : null),
         h('button', { class: 'btn primary', type: 'button', onclick: function () { start(t, t.passages, whole, t.minutes); } }, 'Làm cả đề')));
       panel.appendChild(h('section', { class: 'test' }, h('h2', null, t.title), h('ul', { class: 'parts' }, rows)));
@@ -9164,7 +9164,7 @@ window.DOC_DATA = {
         qcol.appendChild(fs);
       });
       panel.appendChild(h('section', { class: 'read' },
-        h('h2', { class: 'parthead' }, p.title, h('span', { class: 'pill blue' }, p.level), h('span', { class: 'muted small', style: { fontWeight: '400' } }, 'Câu ' + p.first + '–' + (p.first + p.count - 1))),
+        h('h2', { class: 'parthead' }, p.title, h('span', { class: 'muted small', style: { fontWeight: '400' } }, 'Câu ' + p.first + '–' + (p.first + p.count - 1))),
         h('div', { class: 'readgrid' }, passageBox(p), qcol)));
     });
     panel.appendChild(warn);
@@ -9258,7 +9258,7 @@ window.DOC_DATA = {
         qcol.appendChild(box);
       });
       panel.appendChild(h('section', { class: 'read' },
-        h('h2', { class: 'parthead' }, 'Chữa ' + p.title, h('span', { class: 'pill blue' }, p.level)),
+        h('h2', { class: 'parthead' }, 'Chữa ' + p.title),
         h('div', { class: 'readgrid' }, pbox, qcol)));
     });
     panel.appendChild(h('div', { class: 'row', style: { marginTop: '18px' } },
@@ -9281,7 +9281,7 @@ window.DOC_DATA = {
     root = r;
     bar = h('div', { class: 'tabs', role: 'tablist' }); panel = h('div', { role: 'tabpanel' });
     window.addEventListener('hashchange', function () { tab = hashTab(); draw(); });
-    root.appendChild(V.pageHead('Đọc', 'Reading', 'Bài đọc theo đúng định dạng VSTEP.3-5: 4 bài, 40 câu, 60 phút, độ khó tăng dần từ B1 đến C1.'));
+    root.appendChild(V.pageHead('Đọc', 'Reading', 'Bài đọc theo đúng định dạng VSTEP.3-5: 4 bài, 40 câu, 60 phút, độ khó tăng dần qua từng bài.'));
     root.appendChild(h('div', { style: { marginTop: '14px' } }, V.learnerBox(function () { draw(); })));
     root.appendChild(bar); root.appendChild(panel);
     draw();

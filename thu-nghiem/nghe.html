@@ -10294,7 +10294,7 @@ window.NGHE_DATA = {
       if (V.exp && V.srs) panel.appendChild(srsBox());
       panel.appendChild(h('p', { class: 'muted', style: { margin: '12px 0 14px', maxWidth: '70ch' } },
         g.de ? g.words.length + ' từ lấy từ chính ' + g.title + ' của phần luyện tập; câu ví dụ là câu trong đề. Học sau khi làm đề để nhớ từ trong ngữ cảnh vừa gặp.' :
-        g.words.length + ' từ lấy từ ' + (o.source ? o.source + ' ' : '') + g.title + ', trình độ ' + g.level + '. Nghe giọng nữ và giọng nam, đọc theo, rồi làm bài kiểm tra nhanh.'));
+        g.words.length + ' từ lấy từ ' + (o.source ? o.source + ' ' : '') + g.title + (g.level && g.level !== 'theo đề' ? ', trình độ ' + g.level : '') + '. Nghe giọng nữ và giọng nam, đọc theo, rồi làm bài kiểm tra nhanh.'));
       panel.appendChild(h('div', { class: 'words' }, g.words.map(V.wordCard)));
       panel.appendChild(h('div', { class: 'row', style: { marginTop: '18px' } },
         h('button', { class: 'btn primary', type: 'button', onclick: function () { quiz(g); } }, 'Kiểm tra nhanh ' + Math.min(10, g.words.length) + ' từ')));
@@ -10568,7 +10568,7 @@ window.NGHE_DATA = {
   function listView() {
     V.stopClip(); doing(false); V.clear(panel);
     var tg = V.target();
-    var tip = { b1: 'Với mục tiêu B1, hãy làm chắc Phần 1 trước rồi sang Phần 2. Phần 3 làm được câu nào hay câu đó.',
+    var tip = { b1: 'Với mục tiêu B1, hãy làm đủ cả ba phần và không bỏ trống câu nào: câu ở phần nào cũng tính điểm như nhau. Làm xong, nghe lại những câu sai.',
       b2: 'Với mục tiêu B2, Phần 1 và Phần 2 cần đúng gần hết. Dành thời gian luyện thêm Phần 3.',
       c1: 'Với mục tiêu C1, hãy làm cả đề một mạch như thi thật và nhắm đúng từ 30/35 câu.' }[tg.key];
     panel.appendChild(h('p', { class: 'notice', style: { marginBottom: '16px' } }, tip + ' Trong phòng thi mỗi bài chỉ được nghe một lần.'));
@@ -10582,13 +10582,13 @@ window.NGHE_DATA = {
       var rows = t.parts.map(function (p) {
         var title = t.title + ', ' + p.title, last = lastResult(title);
         return h('li', null,
-          h('div', { class: 'pt' }, h('b', null, p.title), h('span', { class: 'pill blue' }, p.level)),
+          h('div', { class: 'pt' }, h('b', null, p.title)),
           h('div', { class: 'pd' }, p.intro + ' Câu ' + p.first + '–' + (p.first + p.count - 1) + '.', last ? h('span', { class: 'last' }, lastLabel() + last) : null),
           h('button', { class: 'btn blue', type: 'button', onclick: function () { start(t, [p], title); } }, 'Làm ' + p.title));
       });
       var whole = t.title + ', cả đề', lastW = lastResult(whole);
       rows.push(h('li', null,
-        h('div', { class: 'pt' }, h('b', null, 'Cả đề'), h('span', { class: 'pill blue' }, 'B1–C1')),
+        h('div', { class: 'pt' }, h('b', null, 'Cả đề')),
         h('div', { class: 'pd' }, 'Làm liền ba phần, ' + t.count + ' câu, khoảng 20 phút. Kết quả được quy ra thang điểm 10.', lastW ? h('span', { class: 'last' }, lastLabel() + lastW) : null),
         h('button', { class: 'btn primary', type: 'button', onclick: function () { start(t, t.parts, whole); } }, 'Làm cả đề')));
       panel.appendChild(h('section', { class: 'test' }, h('h2', null, t.title), h('ul', { class: 'parts' }, rows)));
@@ -10606,7 +10606,7 @@ window.NGHE_DATA = {
       h('div', null, h('b', null, title), count),
       h('div', { class: 'row' }, h('button', { class: 'btn small', type: 'button', onclick: function () { listView(); top(); } }, 'Thoát'), submitBtn)));
     parts.forEach(function (p) {
-      if (parts.length > 1) panel.appendChild(h('h2', { class: 'parthead' }, p.title, h('span', { class: 'pill blue' }, p.level)));
+      if (parts.length > 1) panel.appendChild(h('h2', { class: 'parthead' }, p.title));
       p.items.forEach(function (it) {
         var q0 = it.qs[0].n, q1 = it.qs[it.qs.length - 1].n;
         var head = it.qs.length > 1 ? 'Bài nghe cho câu ' + q0 + '–' + q1 : 'Bài nghe cho câu ' + q0;
@@ -10730,7 +10730,7 @@ window.NGHE_DATA = {
   V.mount(function (root) {
     bar = h('div', { class: 'tabs', role: 'tablist' }); panel = h('div', { role: 'tabpanel' });
     window.addEventListener('hashchange', function () { tab = hashTab(); draw(); });
-    root.appendChild(V.pageHead('Nghe', 'Listening', 'Bài nghe theo đúng định dạng VSTEP.3-5: 3 phần, 35 câu, độ khó tăng dần từ B1 đến C1.'));
+    root.appendChild(V.pageHead('Nghe', 'Listening', 'Bài nghe theo đúng định dạng VSTEP.3-5: 3 phần, 35 câu, độ khó tăng dần qua từng phần.'));
     root.appendChild(h('div', { style: { marginTop: '14px' } }, V.learnerBox(function () { draw(); })));
     root.appendChild(bar); root.appendChild(panel);
     draw();

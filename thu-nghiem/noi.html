@@ -5002,7 +5002,7 @@ window.NOI_DATA = {
       if (V.exp && V.srs) panel.appendChild(srsBox());
       panel.appendChild(h('p', { class: 'muted', style: { margin: '12px 0 14px', maxWidth: '70ch' } },
         g.de ? g.words.length + ' từ lấy từ chính ' + g.title + ' của phần luyện tập; câu ví dụ là câu trong đề. Học sau khi làm đề để nhớ từ trong ngữ cảnh vừa gặp.' :
-        g.words.length + ' từ lấy từ ' + (o.source ? o.source + ' ' : '') + g.title + ', trình độ ' + g.level + '. Nghe giọng nữ và giọng nam, đọc theo, rồi làm bài kiểm tra nhanh.'));
+        g.words.length + ' từ lấy từ ' + (o.source ? o.source + ' ' : '') + g.title + (g.level && g.level !== 'theo đề' ? ', trình độ ' + g.level : '') + '. Nghe giọng nữ và giọng nam, đọc theo, rồi làm bài kiểm tra nhanh.'));
       panel.appendChild(h('div', { class: 'words' }, g.words.map(V.wordCard)));
       panel.appendChild(h('div', { class: 'row', style: { marginTop: '18px' } },
         h('button', { class: 'btn primary', type: 'button', onclick: function () { quiz(g); } }, 'Kiểm tra nhanh ' + Math.min(10, g.words.length) + ' từ')));
@@ -5519,7 +5519,7 @@ window.NOI_DATA = {
   function listView() {
     cleanup(); doing(false); V.clear(panel);
     var tg = V.target();
-    var tip = { b1: 'Với mục tiêu B1, hãy luyện chắc Phần 1 và Phần 2: trả lời đủ ý và có lý do. Nghe bài mẫu mức B1 rồi nói lại theo.',
+    var tip = { b1: 'Với mục tiêu B1, hãy luyện đủ cả ba phần: trả lời đủ ý và có lý do. Nghe bài mẫu mức B1 rồi nói lại theo.',
       b2: 'Với mục tiêu B2, mỗi phần cần nói đủ thời lượng, mỗi ý có lý do và ví dụ. So bài của mình với bài mẫu mức B2–C1.',
       c1: 'Với mục tiêu C1, hãy luyện cả đề liền 12 phút; chú ý lập luận, cách chuyển ý và cách diễn đạt tự nhiên ở Phần 3.' }[tg.key];
     panel.appendChild(h('p', { class: 'notice', style: { marginBottom: '16px' } }, tip));
@@ -5533,13 +5533,13 @@ window.NOI_DATA = {
     var rows = PARTS.map(function (p) {
       var title = t.title + ', ' + p.title, last = lastResult(title);
       return h('li', null,
-        h('div', { class: 'pt' }, h('b', null, p.title), h('span', { class: 'pill blue' }, p.level)),
+        h('div', { class: 'pt' }, h('b', null, p.title)),
         h('div', { class: 'pd' }, h('b', { style: { color: 'var(--ink)' } }, p.name + '. '), partDesc(t, p), last ? h('span', { class: 'last' }, (V.trial ? 'Điểm tính: ' : 'Lần gần nhất: ') + last) : null),
         h('button', { class: 'btn blue', type: 'button', onclick: function () { start(t, [p], title); } }, 'Luyện ' + p.title));
     });
     var whole = t.title + ', cả đề', lastW = lastResult(whole);
     rows.push(h('li', null,
-      h('div', { class: 'pt' }, h('b', null, 'Cả đề'), h('span', { class: 'pill blue' }, 'B1–C1')),
+      h('div', { class: 'pt' }, h('b', null, 'Cả đề')),
       h('div', { class: 'pd' }, 'Nói liền ba phần như thi thật, khoảng 12 phút. Xong thì nghe lại, so với bài mẫu và tự chấm theo 5 tiêu chí.', lastW ? h('span', { class: 'last' }, (V.trial ? 'Điểm tính: ' : 'Lần gần nhất: ') + lastW) : null),
       h('button', { class: 'btn primary', type: 'button', onclick: function () { start(t, PARTS, whole); } }, 'Luyện cả đề')));
     panel.appendChild(h('section', { class: 'test' }, h('h2', null, t.title), h('ul', { class: 'parts' }, rows)));
@@ -5628,7 +5628,7 @@ window.NOI_DATA = {
         sb, hint('Gợi ý dàn ý', it.outline, hintFrame));
     }
     parts.forEach(function (p) {
-      panel.appendChild(h('h2', { class: 'parthead' }, p.title + ': ' + p.name, h('span', { class: 'pill blue' }, p.level)));
+      panel.appendChild(h('h2', { class: 'parthead' }, p.title + ': ' + p.name));
       panel.appendChild(h('p', { class: 'muted', style: { margin: '-6px 0 12px', maxWidth: '74ch' } }, p.how));
       if (p.id === 'p1') test.p1.forEach(function (tp, ti) {
         var card = h('article', { class: 'item' }, h('h3', null, 'Chủ đề ' + (ti + 1) + ': ', h('span', { lang: 'en' }, tp.topic), ' (' + tp.vi + ')'));
@@ -5724,7 +5724,7 @@ window.NOI_DATA = {
         h('div', { class: 'acts' }, askBtn(test, it, 'Nghe giám khảo đọc')), mine(it), modelBox(it), hint('Dàn ý của bài mẫu', it.outline));
     }
     parts.forEach(function (p) {
-      panel.appendChild(h('h2', { class: 'parthead' }, p.title + ': ' + p.name, h('span', { class: 'pill blue' }, p.level)));
+      panel.appendChild(h('h2', { class: 'parthead' }, p.title + ': ' + p.name));
       if (p.id === 'p1') test.p1.forEach(function (tp, ti) {
         var card = h('article', { class: 'item' }, h('h3', null, 'Chủ đề ' + (ti + 1) + ': ', h('span', { lang: 'en' }, tp.topic), ' (' + tp.vi + ')'));
         test.items.p1.forEach(function (it) { if (it.topic === ti) card.appendChild(qRev(it)); });

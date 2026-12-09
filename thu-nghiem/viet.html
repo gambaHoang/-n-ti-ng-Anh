@@ -3804,7 +3804,7 @@ window.VIET_DATA = {
       if (V.exp && V.srs) panel.appendChild(srsBox());
       panel.appendChild(h('p', { class: 'muted', style: { margin: '12px 0 14px', maxWidth: '70ch' } },
         g.de ? g.words.length + ' từ lấy từ chính ' + g.title + ' của phần luyện tập; câu ví dụ là câu trong đề. Học sau khi làm đề để nhớ từ trong ngữ cảnh vừa gặp.' :
-        g.words.length + ' từ lấy từ ' + (o.source ? o.source + ' ' : '') + g.title + ', trình độ ' + g.level + '. Nghe giọng nữ và giọng nam, đọc theo, rồi làm bài kiểm tra nhanh.'));
+        g.words.length + ' từ lấy từ ' + (o.source ? o.source + ' ' : '') + g.title + (g.level && g.level !== 'theo đề' ? ', trình độ ' + g.level : '') + '. Nghe giọng nữ và giọng nam, đọc theo, rồi làm bài kiểm tra nhanh.'));
       panel.appendChild(h('div', { class: 'words' }, g.words.map(V.wordCard)));
       panel.appendChild(h('div', { class: 'row', style: { marginTop: '18px' } },
         h('button', { class: 'btn primary', type: 'button', onclick: function () { quiz(g); } }, 'Kiểm tra nhanh ' + Math.min(10, g.words.length) + ' từ')));
@@ -4228,14 +4228,14 @@ window.VIET_DATA = {
     var rows = TASKS.map(function (tk) {
       var title = t.title + ', ' + tk.title, x = t[tk.id];
       return h('li', null,
-        h('div', { class: 'pt' }, h('b', null, tk.title), h('span', { class: 'pill blue' }, tk.level)),
+        h('div', { class: 'pt' }, h('b', null, tk.title)),
         h('div', { class: 'pd' }, h('b', { style: { color: 'var(--ink)' } }, tk.name + '. '),
           (tk.id === 't1' ? 'Thư ' + x.kind + ': ' : 'Bài luận ' + x.kind + ': ') + x.vi + '. Ít nhất ' + tk.min + ' từ, ' + tk.mins + ' phút.', extra(title, [tk])),
         h('button', { class: 'btn blue', type: 'button', onclick: function () { start(t, [tk], title); } }, 'Viết ' + tk.title));
     });
     var whole = t.title + ', cả đề';
     rows.push(h('li', null,
-      h('div', { class: 'pt' }, h('b', null, 'Cả đề'), h('span', { class: 'pill blue' }, 'B1–C1')),
+      h('div', { class: 'pt' }, h('b', null, 'Cả đề')),
       h('div', { class: 'pd' }, 'Viết liền hai bài trong 60 phút như thi thật. Nộp bài xong thì so với bài mẫu và tự chấm theo 4 tiêu chí.', extra(whole, [])),
       h('button', { class: 'btn primary', type: 'button', onclick: function () { start(t, TASKS, whole); } }, 'Viết cả đề')));
     panel.appendChild(h('section', { class: 'test' }, h('h2', null, t.title), h('ul', { class: 'parts' }, rows)));
@@ -4481,7 +4481,7 @@ window.VIET_DATA = {
         clearTimeout(saveT); saveT = setTimeout(function () { V.store.set(draftKey(test, tk), ta.value); }, 400);
       });
       ta.addEventListener('blur', function () { V.store.set(draftKey(test, tk), ta.value); });
-      panel.appendChild(h('h2', { class: 'parthead' }, tk.title + ': ' + tk.name, h('span', { class: 'pill blue' }, tk.level)));
+      panel.appendChild(h('h2', { class: 'parthead' }, tk.title + ': ' + tk.name));
       panel.appendChild(h('p', { class: 'muted', style: { margin: '-6px 0 12px', maxWidth: '74ch' } }, tk.how));
       panel.appendChild(h('article', { class: 'item' }, h('h3', null, 'Đề bài'), prompt(test, tk), ta, h('div', { class: 'wcount' }, num, state),
         hint('Gợi ý dàn ý', t.outline, tk.frame)));
@@ -4555,7 +4555,7 @@ window.VIET_DATA = {
             h('ul', { class: 'qc' }, quick(text, tk).map(function (r) { return h('li', { class: r[0] === null ? 'tip' : r[0] ? 'ok' : 'no' }, r[1]); })),
             h('p', { class: 'small muted', style: { marginTop: '6px' } }, 'Máy chỉ đếm và soát lỗi hình thức; nội dung, từ vựng và ngữ pháp do bạn tự chấm hoặc ' + V.teacher() + ' chấm.')] : null];
       }
-      panel.appendChild(h('h2', { class: 'parthead' }, tk.title + ': ' + tk.name, h('span', { class: 'pill blue' }, tk.level)));
+      panel.appendChild(h('h2', { class: 'parthead' }, tk.title + ': ' + tk.name));
       panel.appendChild(h('article', { class: 'item' }, h('h3', null, 'Đề bài'), prompt(test, tk), mine, modelBox(tk), hint('Dàn ý của bài mẫu', t.outline)));
     });
     var done = viewOnly ? [] : tasks.filter(function (tk) { return texts[tk.id]; });
